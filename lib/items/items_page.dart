@@ -2,13 +2,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../reminders/reminder_dialog.dart';
+import '../reminders/reminders.dart';
 import 'item_entries.dart';
 import 'item_expiry.dart';
 import 'item_expiry_dialog.dart';
 import 'item_form.dart';
 import 'item_photo_picker.dart';
-import 'reminder_dialog.dart';
-import 'reminders.dart';
 
 class ItemsPage extends StatefulWidget {
   const ItemsPage({

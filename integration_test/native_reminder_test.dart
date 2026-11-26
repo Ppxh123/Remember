@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:remember/notification_delivery.dart';
-import 'package:remember/remember_database.dart';
-import 'package:remember/reminders.dart';
+import 'package:remember/reminders/notification_delivery.dart';
+import 'package:remember/reminders/reminders.dart';
+import 'package:remember/storage/remember_database.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

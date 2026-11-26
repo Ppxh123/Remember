@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:remember/date_entries.dart';
-import 'package:remember/main.dart';
-import 'package:remember/remember_database.dart';
+import 'package:remember/app/remember_app.dart';
+import 'package:remember/dates/date_entries.dart';
+import 'package:remember/storage/remember_database.dart';
 import 'package:sqflite/sqflite.dart';
 
 void main() {

@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:remember/app_calendar.dart';
-import 'package:remember/date_entries.dart';
-import 'package:remember/device_clock.dart';
-import 'package:remember/lunar_date.dart';
-import 'package:remember/notification_delivery.dart';
-import 'package:remember/reminders.dart';
+import 'package:remember/calendar/app_time_zone.dart';
+import 'package:remember/calendar/device_clock.dart';
+import 'package:remember/dates/date_entries.dart';
+import 'package:remember/dates/lunar_date.dart';
+import 'package:remember/reminders/notification_delivery.dart';
+import 'package:remember/reminders/reminders.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

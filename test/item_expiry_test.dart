@@ -2,9 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:remember/item_entries.dart';
-import 'package:remember/item_expiry.dart';
-import 'package:remember/items_page.dart';
+import 'package:remember/items/item_entries.dart';
+import 'package:remember/items/item_expiry.dart';
+import 'package:remember/items/items_page.dart';
 
 void main() {
   test('保质期跨月、闰年和跨年按自然日推算', () {

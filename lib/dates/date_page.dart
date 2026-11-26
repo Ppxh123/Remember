@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'app_calendar.dart';
+import '../calendar/app_time_zone.dart';
+import '../reminders/reminder_dialog.dart';
+import '../reminders/reminders.dart';
 import 'date_entries.dart';
 import 'date_form.dart';
-import 'reminder_dialog.dart';
-import 'reminders.dart';
 
 class DatePage extends StatefulWidget {
   const DatePage({

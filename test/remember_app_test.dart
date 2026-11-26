@@ -3,13 +3,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:remember/app_calendar.dart';
-import 'package:remember/date_entries.dart';
-import 'package:remember/item_entries.dart';
-import 'package:remember/item_expiry.dart';
-import 'package:remember/main.dart';
-import 'package:remember/lunar_date.dart';
-import 'package:remember/reminders.dart';
+import 'package:remember/app/remember_app.dart';
+import 'package:remember/calendar/app_time_zone.dart';
+import 'package:remember/dates/date_entries.dart';
+import 'package:remember/dates/lunar_date.dart';
+import 'package:remember/items/item_entries.dart';
+import 'package:remember/items/item_expiry.dart';
+import 'package:remember/reminders/reminders.dart';
 
 void main() {
   test('清除到期日与已开始的提醒保存串行，清除后没有残留计划', () async {

@@ -1,6 +1,6 @@
-import 'app_calendar.dart';
-import 'date_entries.dart';
-import 'item_entries.dart';
+import '../calendar/app_time_zone.dart';
+import '../dates/date_entries.dart';
+import '../items/item_entries.dart';
 
 enum ReminderScope { date, item }
 

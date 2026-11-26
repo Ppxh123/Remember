@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 
-import 'app_calendar.dart';
+import 'app_time_zone.dart';
 
 const _calendar = MethodChannel('io.github.ppxh123.remember/device_calendar');
 const _clockEvents = EventChannel('io.github.ppxh123.remember/clock_changes');

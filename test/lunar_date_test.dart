@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:remember/date_entries.dart';
-import 'package:remember/lunar_date.dart';
+import 'package:remember/dates/date_entries.dart';
+import 'package:remember/dates/lunar_date.dart';
 
 void main() {
   // Independent fixtures from the Hong Kong Observatory conversion tables:

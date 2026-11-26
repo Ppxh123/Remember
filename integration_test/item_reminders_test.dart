@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:remember/device_clock.dart';
-import 'package:remember/item_entries.dart';
-import 'package:remember/item_expiry.dart';
-import 'package:remember/main.dart';
-import 'package:remember/notification_delivery.dart';
-import 'package:remember/remember_database.dart';
-import 'package:remember/reminders.dart';
+import 'package:remember/app/remember_app.dart';
+import 'package:remember/calendar/device_clock.dart';
+import 'package:remember/items/item_entries.dart';
+import 'package:remember/items/item_expiry.dart';
+import 'package:remember/reminders/notification_delivery.dart';
+import 'package:remember/reminders/reminders.dart';
+import 'package:remember/storage/remember_database.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

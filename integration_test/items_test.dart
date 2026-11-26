@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:remember/item_photo_picker.dart';
-import 'package:remember/main.dart';
-import 'package:remember/remember_database.dart';
+import 'package:remember/app/remember_app.dart';
+import 'package:remember/items/item_photo_picker.dart';
+import 'package:remember/storage/remember_database.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
