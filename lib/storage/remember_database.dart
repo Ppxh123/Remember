@@ -8,6 +8,7 @@ import '../dates/lunar_date.dart';
 import '../items/item_entries.dart';
 import '../items/item_expiry.dart';
 import '../reminders/reminders.dart';
+import '../vault/credential_vault.dart';
 import 'open_remember_database.dart';
 
 final class RememberDatabase
@@ -16,7 +17,8 @@ final class RememberDatabase
         ItemEntries,
         AppTimeZoneStore,
         ReminderStore,
-        ReminderHistory {
+        ReminderHistory,
+        CredentialCiphertextStore {
   const RememberDatabase({this.databaseName = 'remember.db'});
 
   final String databaseName;
@@ -214,6 +216,23 @@ final class RememberDatabase
       'key': 'time_zone',
       'value': timeZone.name,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+
+  @override
+  Future<List<Uint8List>> readCredentialCiphertexts() async {
+    final database = await _open();
+    final rows = await database.query(
+      'credential_vault',
+      columns: ['ciphertext'],
+      orderBy: 'id DESC',
+    );
+    return [for (final row in rows) row['ciphertext'] as Uint8List];
+  }
+
+  @override
+  Future<void> addCredentialCiphertext(Uint8List ciphertext) async {
+    final database = await _open();
+    await database.insert('credential_vault', {'ciphertext': ciphertext});
   }
 
   Future<void> close() async {

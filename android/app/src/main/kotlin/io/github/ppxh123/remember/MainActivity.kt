@@ -13,6 +13,7 @@ import android.icu.util.GregorianCalendar
 import android.icu.util.TimeZone
 
 class MainActivity : FlutterActivity() {
+    private var vault: DeviceVault? = null
     private var clockReceiver: BroadcastReceiver? = null
     private val calendarChannel = "io.github.ppxh123.remember/device_calendar"
     private val eventsChannel = "io.github.ppxh123.remember/clock_changes"
@@ -20,6 +21,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        vault = DeviceVault(this, messenger)
 
         MethodChannel(messenger, calendarChannel).setMethodCallHandler { call, result ->
             val zone = TimeZone.getTimeZone(java.util.TimeZone.getDefault().id)
@@ -81,7 +83,30 @@ class MainActivity : FlutterActivity() {
         })
     }
 
+    @Deprecated("Receives legacy system lock-screen validation results")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        vault?.onActivityResult(requestCode, resultCode)
+    }
+
+    override fun onPause() {
+        vault?.lock()
+        super.onPause()
+    }
+
+    override fun onPostResume() {
+        super.onPostResume()
+        vault?.onPostResume()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) vault?.releaseScreenProtection()
+    }
+
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        vault?.dispose()
+        vault = null
         unregisterClockReceiver()
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         EventChannel(messenger, eventsChannel).setStreamHandler(null)

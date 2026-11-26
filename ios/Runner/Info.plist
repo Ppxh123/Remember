@@ -26,6 +26,8 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>用于验证身份以打开凭据保险箱。</string>
 	<key>NSCameraUsageDescription</key>
 	<string>用于为物品记录拍照。</string>
 	<key>NSPhotoLibraryUsageDescription</key>

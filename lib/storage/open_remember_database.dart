@@ -64,6 +64,13 @@ const _createReminderHistory = '''
   )
 ''';
 
+const _createCredentialVault = '''
+  CREATE TABLE credential_vault (
+    id INTEGER PRIMARY KEY,
+    ciphertext BLOB NOT NULL
+  )
+''';
+
 Future<Database> openRememberDatabase(String databaseName) async {
   var path = databaseName;
   if (Platform.isIOS) {
@@ -76,7 +83,7 @@ Future<Database> openRememberDatabase(String databaseName) async {
 
   return openDatabase(
     path,
-    version: 8,
+    version: 9,
     onCreate: (database, _) async {
       await database.execute('''
         CREATE TABLE date_entries (
@@ -92,6 +99,7 @@ Future<Database> openRememberDatabase(String databaseName) async {
       await database.execute(_createPhotoChunks);
       await database.execute(_createReminders);
       await database.execute(_createReminderHistory);
+      await database.execute(_createCredentialVault);
     },
     onUpgrade: (database, oldVersion, _) async {
       if (oldVersion < 2) await database.execute(_createSettings);
@@ -113,6 +121,7 @@ Future<Database> openRememberDatabase(String databaseName) async {
       }
       if (oldVersion < 7) await database.execute(_createReminders);
       if (oldVersion < 8) await database.execute(_createReminderHistory);
+      if (oldVersion < 9) await database.execute(_createCredentialVault);
     },
   );
 }

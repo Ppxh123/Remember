@@ -9,6 +9,8 @@ import '../items/item_entries.dart';
 import '../items/item_photo_picker.dart';
 import '../items/items_page.dart';
 import '../reminders/reminders.dart';
+import '../vault/credential_vault.dart';
+import '../vault/vault_page.dart';
 import 'app_calendar.dart';
 import 'time_zone_dialog.dart';
 
@@ -18,6 +20,7 @@ class HomePage extends StatefulWidget {
     required this.entries,
     required this.items,
     required this.reminders,
+    required this.vault,
     required this.pickPhotos,
     required this.calendarStore,
     required this.now,
@@ -28,6 +31,7 @@ class HomePage extends StatefulWidget {
   final DateEntries entries;
   final ItemEntries items;
   final Reminders? reminders;
+  final CredentialVault? vault;
   final PickItemPhotos pickPhotos;
   final AppTimeZoneStore calendarStore;
   final DeviceDayAt deviceDayAt;
@@ -133,7 +137,10 @@ class _HomePageState extends State<HomePage> {
         )
       else
         const SizedBox.shrink(),
-      const _ModuleEntry(icon: Icons.lock_outline_rounded, label: '凭据保险箱'),
+      if (_index == 2 && !_choosingTimeZone)
+        VaultPage(vault: widget.vault)
+      else
+        const SizedBox.shrink(),
     ];
 
     return Scaffold(
@@ -173,33 +180,6 @@ class _HomePageState extends State<HomePage> {
             label: '凭据保险箱',
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ModuleEntry extends StatelessWidget {
-  const _ModuleEntry({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            Icon(icon, size: 40, color: theme.colorScheme.primary),
-            const SizedBox(height: 16),
-            Text(label, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text('$label将在后续版本开放'),
-          ],
-        ),
       ),
     );
   }

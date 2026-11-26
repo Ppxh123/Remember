@@ -1,7 +1,8 @@
 import 'dart:async';
-import 'dart:typed_data';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remember/app/remember_app.dart';
 import 'package:remember/calendar/app_time_zone.dart';
@@ -10,6 +11,7 @@ import 'package:remember/dates/lunar_date.dart';
 import 'package:remember/items/item_entries.dart';
 import 'package:remember/items/item_expiry.dart';
 import 'package:remember/reminders/reminders.dart';
+import 'package:remember/vault/credential_vault.dart';
 
 void main() {
   test('清除到期日与已开始的提醒保存串行，清除后没有残留计划', () async {
@@ -514,11 +516,85 @@ void main() {
 
     await tester.tap(find.widgetWithText(NavigationDestination, '凭据保险箱'));
     await tester.pumpAndSettle();
-    expect(find.text('凭据保险箱将在后续版本开放'), findsOneWidget);
+    expect(find.text('保险箱已上锁'), findsOneWidget);
+    expect(find.text('验证身份'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(NavigationDestination, '日期'));
     await tester.pumpAndSettle();
     expect(find.text('还没有日期条目'), findsOneWidget);
+  });
+
+  testWidgets('取消设备验证保持上锁，切换页面和进入后台后重新验证', (tester) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    var outcome = 'cancelled';
+    var session = 0;
+    messenger.setMockMethodCallHandler(CredentialVault.channel, (call) async {
+      if (call.method == 'lock' || call.method == 'redacted') return null;
+      if (call.method == 'decrypt') {
+        return Uint8List.fromList(utf8.encode('["测试服务","虚构账号","虚构密码"]'));
+      }
+      if (call.method == 'unlock') {
+        if (outcome == 'success') return ++session;
+        throw PlatformException(code: outcome);
+      }
+      throw MissingPluginException(call.method);
+    });
+    addTearDown(() {
+      messenger.setMockMethodCallHandler(CredentialVault.channel, null);
+    });
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: _MemoryDateEntries(),
+        items: const _EmptyItems(),
+        timeZones: _MemoryTimeZones(),
+        vault: const CredentialVault(_StoredCredentialFixture()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final tab = find.widgetWithText(NavigationDestination, '凭据保险箱');
+    final unlock = find.text('验证身份');
+    final locked = find.text('保险箱已上锁');
+    final add = find.text('添加凭据');
+    await tester.tap(tab);
+    await tester.pumpAndSettle();
+    await tester.tap(unlock);
+    await tester.pumpAndSettle();
+    expect(locked, findsOneWidget);
+    expect(add, findsNothing);
+
+    outcome = 'no_device_lock';
+    await tester.tap(unlock);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('启用锁屏密码'), findsOneWidget);
+    expect(add, findsNothing);
+
+    outcome = 'success';
+    await tester.tap(unlock);
+    await tester.pumpAndSettle();
+    expect(add, findsOneWidget);
+    expect(find.text('测试服务'), findsOneWidget);
+    await tester.tap(find.widgetWithText(NavigationDestination, '物品'));
+    await tester.pumpAndSettle();
+    await tester.tap(tab);
+    await tester.pumpAndSettle();
+    expect(locked, findsOneWidget);
+
+    await tester.tap(unlock);
+    await tester.pumpAndSettle();
+    expect(add, findsOneWidget);
+    expect(find.text('测试服务'), findsOneWidget);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(locked, findsOneWidget);
+    expect(add, findsNothing);
   });
 
   testWidgets('保存一次性日期，按北京时间跨日更新且保留条目', (tester) async {
@@ -556,6 +632,20 @@ void main() {
     expect(find.text('已过 1 天'), findsOneWidget);
     expect(find.text('搬家'), findsOneWidget);
   });
+}
+
+class _StoredCredentialFixture implements CredentialCiphertextStore {
+  const _StoredCredentialFixture();
+
+  @override
+  Future<List<Uint8List>> readCredentialCiphertexts() async => [
+    Uint8List.fromList([42]),
+  ];
+
+  @override
+  Future<void> addCredentialCiphertext(Uint8List ciphertext) async {
+    throw UnsupportedError('The flow does not save credentials');
+  }
 }
 
 Future<void> _chooseTimeZone(WidgetTester tester, String label) async {

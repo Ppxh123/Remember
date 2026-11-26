@@ -7,6 +7,7 @@ import '../dates/date_entries.dart';
 import '../items/item_entries.dart';
 import '../items/item_photo_picker.dart';
 import '../reminders/reminders.dart';
+import '../vault/credential_vault.dart';
 import 'home_page.dart';
 
 class MainApp extends StatelessWidget {
@@ -16,6 +17,7 @@ class MainApp extends StatelessWidget {
     required this.items,
     required this.timeZones,
     this.reminders,
+    this.vault,
     this.pickPhotos = pickItemPhotos,
     this.now = DateTime.now,
     this.deviceDayAt = device_clock.deviceDayAt,
@@ -25,6 +27,7 @@ class MainApp extends StatelessWidget {
   final DateEntries dateEntries;
   final ItemEntries items;
   final Reminders? reminders;
+  final CredentialVault? vault;
   final PickItemPhotos pickPhotos;
   final AppTimeZoneStore timeZones;
   final DeviceDayAt deviceDayAt;
@@ -68,6 +71,7 @@ class MainApp extends StatelessWidget {
         entries: dateEntries,
         items: items,
         reminders: reminders,
+        vault: vault,
         pickPhotos: pickPhotos,
         calendarStore: timeZones,
         now: now,
