@@ -46,13 +46,19 @@ final class BackupImporter {
         (records) async => (hasCredentials: records.credentials.isNotEmpty),
       );
 
+  Future<bool> hasLocalData() async =>
+      _hasData(await openRememberDatabase(databaseName));
+
   Future<void> restore(
     File file,
     String passphrase, {
     required bool hasCredentials,
+    bool replaceExisting = false,
   }) async {
     final database = await openRememberDatabase(databaseName);
-    if (await _hasData(database)) throw const ExistingBackupData();
+    if (!replaceExisting && await _hasData(database)) {
+      throw const ExistingBackupData();
+    }
     final session = hasCredentials
         ? await vault.unlock(reason: '验证身份以保护恢复的账号凭据')
         : null;
@@ -66,7 +72,9 @@ final class BackupImporter {
 
     try {
       await database.transaction((transaction) async {
-        if (await _hasData(transaction)) throw const ExistingBackupData();
+        if (!replaceExisting && await _hasData(transaction)) {
+          throw const ExistingBackupData();
+        }
         await _read(
           file,
           passphrase,
@@ -74,6 +82,18 @@ final class BackupImporter {
             if (records.credentials.isNotEmpty && session == null) {
               throw const VaultException(VaultIssue.unavailable);
             }
+            if (replaceExisting) {
+              for (final table in [
+                'reminders',
+                'item_photo_chunks',
+                'items',
+                'date_entries',
+                'credential_vault',
+              ]) {
+                await transaction.delete(table);
+              }
+            }
+            await transaction.delete('reminder_history');
             for (final credential in records.credentials.reversed) {
               await transaction.insert('credential_vault', {
                 'ciphertext': await session!.encrypt(credential),
@@ -160,6 +180,8 @@ Future<bool> _hasData(DatabaseExecutor database) async {
   final rows = await database.rawQuery('''
     SELECT EXISTS(SELECT 1 FROM date_entries)
         OR EXISTS(SELECT 1 FROM items)
+        OR EXISTS(SELECT 1 FROM app_settings)
+        OR EXISTS(SELECT 1 FROM reminders)
         OR EXISTS(SELECT 1 FROM credential_vault) AS has_data
   ''');
   return rows.single['has_data'] == 1;

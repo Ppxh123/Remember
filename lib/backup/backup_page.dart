@@ -73,7 +73,7 @@ class _BackupPageState extends State<BackupPage> {
   Widget build(BuildContext context) => PopScope(
     canPop: !_exporting,
     child: Scaffold(
-      appBar: AppBar(title: const Text('备份与恢复')),
+      appBar: AppBar(title: Text(widget.importer == null ? '导出当前数据' : '备份与恢复')),
       body: Form(
         key: _form,
         child: ListView(
@@ -111,7 +111,17 @@ class _BackupPageState extends State<BackupPage> {
                     : () async {
                         final restored = await Navigator.of(context).push<bool>(
                           MaterialPageRoute(
-                            builder: (_) => RestorePage(importer: importer),
+                            builder: (_) => RestorePage(
+                              importer: importer,
+                              openExport: (context) async {
+                                await Navigator.of(context).push<void>(
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        BackupPage(exporter: widget.exporter),
+                                  ),
+                                );
+                              },
+                            ),
                           ),
                         );
                         if (context.mounted && restored == true) {
