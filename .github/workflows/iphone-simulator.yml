@@ -7,12 +7,18 @@ on:
         description: Base64 of a public synthetic Android test backup. Never submit personal data.
         required: false
         type: string
+      native_files_only:
+        description: Run the iPhone system Files flow separately
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   ios-simulator:
+    if: inputs.native_files_only != true
     runs-on: macos-15
     timeout-minutes: 38
     steps:
@@ -134,3 +140,45 @@ jobs:
             sleep 1
           done
           wait "$test_pid"
+
+  ios-files:
+    if: inputs.native_files_only
+    runs-on: macos-15
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Start iPhone Simulator
+        id: simulator
+        run: |
+          simulator_id="$(xcrun simctl list devices available --json |
+            jq -er '[.devices | to_entries | sort_by(.key) | reverse | .[].value[] |
+              select(.name | startswith("iPhone"))][0].udid')"
+          xcrun simctl boot "$simulator_id"
+          echo "id=$simulator_id" >> "$GITHUB_OUTPUT"
+
+      - name: Build the simulator app
+        run: |
+          git clone --depth 1 --branch 3.44.6 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          export PATH="$RUNNER_TEMP/flutter/bin:$PATH"
+          flutter pub get --enforce-lockfile
+          flutter build ios --debug --simulator --no-pub
+
+      - name: Test native export and import through the Files picker
+        timeout-minutes: 10
+        env:
+          SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          MAESTRO_CLI_NO_ANALYTICS: '1'
+        run: |
+          brew install mobile-dev-inc/tap/maestro
+          xcrun simctl bootstatus "$SIMULATOR_ID" -b
+          xcrun simctl install "$SIMULATOR_ID" build/ios/iphonesimulator/Runner.app
+          maestro --device "$SIMULATOR_ID" test \
+            --test-output-dir "$RUNNER_TEMP/files-test" integration_test/flows/iphone_backup.yml
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-native-files-evidence
+          path: ${{ runner.temp }}/files-test
