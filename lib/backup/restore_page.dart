@@ -122,6 +122,7 @@ class _RestorePageState extends State<RestorePage> {
       final choice = await showDialog<_Replacement>(
         context: context,
         builder: (context) => AlertDialog(
+          scrollable: true,
           title: const Text('替换此设备的数据？'),
           content: const Text('备份校验通过。恢复将整体替换本机的日期、物品、凭据及设置。你可以先导出当前数据。'),
           actions: [
@@ -151,37 +152,40 @@ class _RestorePageState extends State<RestorePage> {
     canPop: !_working,
     child: Scaffold(
       appBar: AppBar(title: const Text('从备份恢复')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          const Text('选择 .remember 文件，并输入导出时设置的备份口令。'),
-          const SizedBox(height: 12),
-          OutlinedButton.icon(
-            onPressed: _working ? null : _select,
-            icon: const Icon(Icons.folder_open_outlined),
-            label: const Text('选择备份文件'),
-          ),
-          if (_document case final document?)
-            Text(document.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-          TextField(
-            controller: _passphrase,
-            enabled: !_working && _document != null,
-            decoration: const InputDecoration(labelText: '备份口令'),
-            obscureText: true,
-            autocorrect: false,
-            enableSuggestions: false,
-          ),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _working || _document == null ? null : _restore,
-            child: Text(_working ? '处理中…' : '校验备份'),
-          ),
-          if (_message case final message?)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Text(message, semanticsLabel: message),
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            const Text('选择 .remember 文件，并输入导出时设置的备份口令。'),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: _working ? null : _select,
+              icon: const Icon(Icons.folder_open_outlined),
+              label: const Text('选择备份文件'),
             ),
-        ],
+            if (_document case final document?)
+              Text(document.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+            TextField(
+              controller: _passphrase,
+              enabled: !_working && _document != null,
+              decoration: const InputDecoration(labelText: '备份口令'),
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: _working || _document == null ? null : _restore,
+              child: Text(_working ? '处理中…' : '校验备份'),
+            ),
+            if (_message case final message?)
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Semantics(liveRegion: true, child: Text(message)),
+              ),
+          ],
+        ),
       ),
     ),
   );

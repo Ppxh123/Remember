@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:remember/app/remember_app.dart';
 import 'package:remember/backup/backup_exporter.dart';
 import 'package:remember/backup/backup_importer.dart';
 import 'package:remember/backup/backup_snapshot.dart';
@@ -108,6 +110,9 @@ void main() {
       switch (call.method) {
         case 'cacheDirectory':
           return cache;
+        case 'open':
+          await incoming.copy(call.arguments as String);
+          return 'Android transfer.remember';
         case 'save':
           await File(call.arguments as String).copy(outgoing.path);
           return true;
@@ -118,10 +123,56 @@ void main() {
       source: BackupSource(target.databaseName),
       vault: vault,
     );
-    expect(await exporter.export(_passphrase), isTrue);
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: target,
+        timeZones: target,
+        items: target,
+        vault: vault,
+        backupImporter: transfer,
+        backupExporter: exporter,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byTooltip('备份与恢复'));
+    await _tap(tester, find.text('从备份恢复'));
+    await _tap(tester, find.text('选择备份文件'));
+    await _waitFor(tester, find.text('Android transfer.remember'));
+    await tester.enterText(find.byType(TextField), _passphrase);
+    await _tap(tester, find.text('校验备份'));
+    await _waitFor(tester, find.text('替换此设备的数据？'));
+    await _tap(tester, find.text('先导出当前数据'));
+    final passwords = find.byType(TextFormField);
+    await tester.enterText(passwords.at(0), _passphrase);
+    await tester.enterText(passwords.at(1), _passphrase);
+    await _tap(tester, find.text('导出备份'));
+    await _waitFor(tester, find.text('加密备份已保存'));
     expect(await outgoing.length(), greaterThan(100));
     expect(simulatorVault.session, isNull);
+    await _tap(tester, find.byType(BackButton));
+    await _waitFor(tester, find.text('替换此设备的数据？'));
+    await _tap(tester, find.text('取消'));
+    await _waitFor(tester, find.text('已取消恢复，原数据未改动。'));
+    expect(
+      (await target.read()).map((entry) => entry.title),
+      contains('iPhone transfer marker'),
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
   }, skip: _androidBackup.isEmpty);
+}
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+Future<void> _waitFor(WidgetTester tester, Finder finder) async {
+  for (var attempt = 0; attempt < 50; attempt++) {
+    if (finder.evaluate().isNotEmpty) return;
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  expect(finder, findsOneWidget);
 }
 
 final class _SimulatedVault {

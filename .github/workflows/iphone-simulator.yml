@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       android_backup:
-        description: Base64 of a synthetic Android .remember export for the transfer test
+        description: Base64 of a public synthetic Android test backup. Never submit personal data.
         required: false
         type: string
 
@@ -14,7 +14,7 @@ permissions:
 jobs:
   ios-simulator:
     runs-on: macos-15
-    timeout-minutes: 35
+    timeout-minutes: 38
     steps:
       - uses: actions/checkout@v6
 
@@ -49,28 +49,22 @@ jobs:
           SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
         run: xcrun simctl bootstatus "$SIMULATOR_ID" -b
 
-      - name: Save date and time zone in the first app process
-        timeout-minutes: 10
-        env:
-          SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
-        run: |
-          flutter test --no-pub --reporter expanded -d "$SIMULATOR_ID" --no-uninstall --dart-define=REMEMBER_RESTART_PHASE=save integration_test/date_persistence_test.dart
-
-      - name: Verify saved data in a new app process
-        timeout-minutes: 8
-        env:
-          SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
-        run: |
-          flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" --dart-define=REMEMBER_RESTART_PHASE=verify integration_test/date_persistence_test.dart
-
-      - name: Run iPhone acceptance suite
-        timeout-minutes: 10
+      - name: Save and verify records in the first app process
+        timeout-minutes: 12
         env:
           SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
           ANDROID_BACKUP: ${{ inputs.android_backup }}
         run: |
-          defines="$RUNNER_TEMP/remember-ios-test-defines.json"
-          jq -n --arg backup "$ANDROID_BACKUP" '{REMEMBER_ANDROID_BACKUP: $backup}' > "$defines"
+          run_id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          defines="$RUNNER_TEMP/remember-ios-save.json"
+          jq -n --arg backup "$ANDROID_BACKUP" --arg id "$run_id" '{
+            REMEMBER_ANDROID_BACKUP: $backup, REMEMBER_RESTART_PHASE: "save",
+            REMEMBER_ANNUAL_RUN: $id, REMEMBER_LUNAR_RUN: $id,
+            REMEMBER_ITEM_RUN: $id, REMEMBER_EXPIRY_RUN: $id
+          }' > "$defines"
+          if [[ -z "$ANDROID_BACKUP" ]]; then
+            echo 'Android transfer skipped. No public synthetic fixture was supplied.' >> "$GITHUB_STEP_SUMMARY"
+          fi
           flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
             --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart
 
@@ -88,3 +82,55 @@ jobs:
           name: remember-iphone-transfer
           path: ${{ runner.temp }}/remember-iphone.remember
           if-no-files-found: error
+
+      - name: Enable notifications on the simulator
+        id: notifications
+        timeout-minutes: 5
+        continue-on-error: true
+        env:
+          SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew install wix/brew/applesimutils
+          applesimutils --byId "$SIMULATOR_ID" --bundle io.github.ppxh123.remember \
+            --setPermissions notifications=YES
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+
+      - name: Verify records and notifications in a new app process
+        timeout-minutes: 12
+        env:
+          SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
+          NOTIFICATIONS: ${{ steps.notifications.outputs.enabled }}
+        run: |
+          set -o pipefail
+          run_id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          defines="$RUNNER_TEMP/remember-ios-verify.json"
+          jq -n --arg id "$run_id" --arg notifications "${NOTIFICATIONS:-false}" '{
+            REMEMBER_RESTART_PHASE: "verify",
+            REMEMBER_ANNUAL_RUN: $id, REMEMBER_ANNUAL_PHASE: "verify",
+            REMEMBER_LUNAR_RUN: $id, REMEMBER_LUNAR_PHASE: "verify",
+            REMEMBER_ITEM_RUN: $id, REMEMBER_ITEM_PHASE: "verify",
+            REMEMBER_EXPIRY_RUN: $id, REMEMBER_EXPIRY_PHASE: "verify",
+            REMEMBER_IOS_NOTIFICATIONS: $notifications,
+            REMEMBER_VERIFY_BACKGROUND: $notifications
+          }' > "$defines"
+          if [[ "${NOTIFICATIONS:-false}" != true ]]; then
+            echo 'Native notification tests skipped. Simulator permission setup failed.' >> "$GITHUB_STEP_SUMMARY"
+            flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+              --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart
+            exit
+          fi
+          test_log="$RUNNER_TEMP/remember-ios-verify.log"
+          flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+            --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart | tee "$test_log" &
+          test_pid=$!
+          while kill -0 "$test_pid" 2>/dev/null; do
+            if grep -q REMEMBER_TEST_BACKGROUND_READY "$test_log"; then
+              xcrun simctl launch "$SIMULATOR_ID" com.apple.Preferences
+              sleep 28
+              xcrun simctl launch "$SIMULATOR_ID" io.github.ppxh123.remember
+              break
+            fi
+            sleep 1
+          done
+          wait "$test_pid"
