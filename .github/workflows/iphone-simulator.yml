@@ -1,6 +1,12 @@
 name: iPhone Simulator
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      android_backup:
+        description: Base64 of a synthetic Android .remember export for the transfer test
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -8,7 +14,7 @@ permissions:
 jobs:
   ios-simulator:
     runs-on: macos-15
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
 
@@ -55,4 +61,30 @@ jobs:
         env:
           SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
         run: |
-          flutter test --no-pub --reporter expanded -d "$SIMULATOR_ID" --dart-define=REMEMBER_RESTART_PHASE=verify integration_test/date_persistence_test.dart
+          flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" --dart-define=REMEMBER_RESTART_PHASE=verify integration_test/date_persistence_test.dart
+
+      - name: Run iPhone acceptance suite
+        timeout-minutes: 10
+        env:
+          SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
+          ANDROID_BACKUP: ${{ inputs.android_backup }}
+        run: |
+          defines="$RUNNER_TEMP/remember-ios-test-defines.json"
+          jq -n --arg backup "$ANDROID_BACKUP" '{REMEMBER_ANDROID_BACKUP: $backup}' > "$defines"
+          flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+            --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart
+
+      - name: Collect the iPhone transfer file
+        if: inputs.android_backup != ''
+        env:
+          SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
+        run: |
+          container="$(xcrun simctl get_app_container "$SIMULATOR_ID" io.github.ppxh123.remember data)"
+          cp "$container/tmp/remember-iphone.remember" "$RUNNER_TEMP/remember-iphone.remember"
+
+      - uses: actions/upload-artifact@v4
+        if: inputs.android_backup != ''
+        with:
+          name: remember-iphone-transfer
+          path: ${{ runner.temp }}/remember-iphone.remember
+          if-no-files-found: error
