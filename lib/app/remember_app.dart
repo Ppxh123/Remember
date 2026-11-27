@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import '../backup/backup_exporter.dart';
+import '../backup/backup_importer.dart';
 import '../calendar/app_time_zone.dart';
 import '../calendar/device_clock.dart' as device_clock;
 import '../dates/date_entries.dart';
@@ -20,6 +21,7 @@ class MainApp extends StatelessWidget {
     this.reminders,
     this.vault,
     this.backupExporter,
+    this.backupImporter,
     this.pickPhotos = pickItemPhotos,
     this.now = DateTime.now,
     this.deviceDayAt = device_clock.deviceDayAt,
@@ -31,6 +33,7 @@ class MainApp extends StatelessWidget {
   final Reminders? reminders;
   final CredentialVault? vault;
   final BackupExporter? backupExporter;
+  final BackupImporter? backupImporter;
   final PickItemPhotos pickPhotos;
   final AppTimeZoneStore timeZones;
   final DeviceDayAt deviceDayAt;
@@ -76,6 +79,7 @@ class MainApp extends StatelessWidget {
         reminders: reminders,
         vault: vault,
         backupExporter: backupExporter,
+        backupImporter: backupImporter,
         pickPhotos: pickPhotos,
         calendarStore: timeZones,
         now: now,

@@ -69,6 +69,12 @@ final class VaultSession {
   }
 
   Future<void> add(Credential credential) async {
+    final ciphertext = await encrypt(credential);
+    _requireUnlocked();
+    await _store.addCredentialCiphertext(ciphertext);
+  }
+
+  Future<Uint8List> encrypt(Credential credential) async {
     final plaintext = Uint8List.fromList(
       utf8.encode(
         jsonEncode([
@@ -79,9 +85,7 @@ final class VaultSession {
       ),
     );
     try {
-      final ciphertext = await _transform('encrypt', plaintext);
-      _requireUnlocked();
-      await _store.addCredentialCiphertext(ciphertext);
+      return await _transform('encrypt', plaintext);
     } finally {
       plaintext.fillRange(0, plaintext.length, 0);
     }

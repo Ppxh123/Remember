@@ -54,6 +54,10 @@ abstract interface class ReminderDelivery {
 }
 
 class Reminders {
+  // The platform notification ID is a signed 32-bit integer, with eight
+  // slots reserved for each entry ID.
+  static const maxEntryId = 0x7fffffff ~/ 8;
+
   Reminders({
     required this.store,
     required this.dates,
@@ -120,6 +124,13 @@ class Reminders {
           plans.values.expand((entries) => entries).toList(),
         );
       });
+
+  Future<bool> restoreNotifications() async {
+    if ((await store.readReminders()).isEmpty) return true;
+    final allowed = await delivery.requestPermission();
+    await synchronize();
+    return allowed;
+  }
 
   Future<T> _enqueue<T>(Future<T> Function() work) {
     final action = _queued.then((_) => work());

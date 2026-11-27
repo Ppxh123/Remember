@@ -58,6 +58,35 @@ void main() {
     expect(jsonDecode(utf8.decode(decoded.sublist(4, photoOffset))), fixture);
     expect(decoded.sublist(photoOffset), photo);
 
+    await verifyBackupFile(
+      file: file,
+      passphrase: passphrase,
+      read: (records, reader) async {
+        expect(records, fixture);
+        expect(await reader.read(photo.length), photo);
+      },
+    );
+    Future<void> verify(String password) => verifyBackupFile(
+      file: file,
+      passphrase: password,
+      read: (_, reader) async => reader.read(photo.length),
+    );
+    await expectLater(verify('另一个口令'), throwsFormatException);
+    await file.writeAsBytes([...encrypted, 0]);
+    await expectLater(verify(passphrase), throwsFormatException);
+    await file.writeAsBytes(encrypted.sublist(0, encrypted.length - 20));
+    await expectLater(verify(passphrase), throwsFormatException);
+    final alteredBlock = Uint8List.fromList(encrypted);
+    alteredBlock[90] ^= 1;
+    await file.writeAsBytes(alteredBlock);
+    await expectLater(verify(passphrase), throwsFormatException);
+    await file.writeAsBytes(encrypted..[8] = 2);
+    await expectLater(
+      verify(passphrase),
+      throwsA(isA<UnsupportedBackupVersion>()),
+    );
+    encrypted[8] = 1;
+
     await expectLater(decryptFixture(encrypted, '另一个口令'), throwsA(anything));
     final corrupted = Uint8List.fromList(encrypted);
     corrupted[corrupted.length - 3] ^= 1;

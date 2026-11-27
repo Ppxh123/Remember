@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app/remember_app.dart';
 import 'backup/backup_exporter.dart';
+import 'backup/backup_importer.dart';
 import 'backup/backup_snapshot.dart';
 import 'calendar/device_clock.dart' as device_clock;
 import 'reminders/notification_delivery.dart';
@@ -19,6 +20,10 @@ void main() {
       vault: vault,
       backupExporter: BackupExporter(
         source: BackupSource(database.databaseName),
+        vault: vault,
+      ),
+      backupImporter: BackupImporter(
+        databaseName: database.databaseName,
         vault: vault,
       ),
       reminders: Reminders(

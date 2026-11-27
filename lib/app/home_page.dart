@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../backup/backup_exporter.dart';
+import '../backup/backup_importer.dart';
 import '../backup/backup_page.dart';
 import '../calendar/app_time_zone.dart';
 import '../dates/date_entries.dart';
@@ -24,6 +25,7 @@ class HomePage extends StatefulWidget {
     required this.reminders,
     required this.vault,
     required this.backupExporter,
+    this.backupImporter,
     required this.pickPhotos,
     required this.calendarStore,
     required this.now,
@@ -36,6 +38,7 @@ class HomePage extends StatefulWidget {
   final Reminders? reminders;
   final CredentialVault? vault;
   final BackupExporter? backupExporter;
+  final BackupImporter? backupImporter;
   final PickItemPhotos pickPhotos;
   final AppTimeZoneStore calendarStore;
   final DeviceDayAt deviceDayAt;
@@ -50,6 +53,7 @@ class _HomePageState extends State<HomePage> {
   int _index = 0;
   bool _choosingTimeZone = false;
   bool _openingBackup = false;
+  int _dataRevision = 0;
   late final AppCalendar _calendar;
   late final AppLifecycleListener _lifecycle;
   late final StreamSubscription<void> _clockChanges;
@@ -112,9 +116,30 @@ class _HomePageState extends State<HomePage> {
     if (_openingBackup) return;
     setState(() => _openingBackup = true);
     try {
-      await Navigator.of(context).push<void>(
-        MaterialPageRoute(builder: (context) => BackupPage(exporter: exporter)),
+      final restored = await Navigator.of(context).push<bool>(
+        MaterialPageRoute(
+          builder: (context) =>
+              BackupPage(exporter: exporter, importer: widget.backupImporter),
+        ),
       );
+      if (mounted && restored == true) {
+        setState(() => _dataRevision++);
+        await _calendar.load();
+        var message = '备份已恢复';
+        try {
+          final allowed = await widget.reminders?.restoreNotifications();
+          if (allowed == false) {
+            message = '备份已恢复。要接收提醒，请在系统设置中允许莫忘发送通知。';
+          }
+        } catch (_) {
+          message = '备份已恢复。提醒安排失败，请重新打开莫忘重试。';
+        }
+        if (mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(message)));
+        }
+      }
     } finally {
       if (mounted) setState(() => _openingBackup = false);
     }
@@ -131,6 +156,7 @@ class _HomePageState extends State<HomePage> {
     final pages = [
       if (current != null)
         DatePage(
+          key: ValueKey(('dates', _dataRevision)),
           entries: widget.entries,
           reminders: widget.reminders,
           today: current.today,
@@ -147,6 +173,7 @@ class _HomePageState extends State<HomePage> {
         const Center(child: CircularProgressIndicator()),
       if (current != null)
         ItemsPage(
+          key: ValueKey(('items', _dataRevision)),
           entries: widget.items,
           reminders: widget.reminders,
           today: current.today,
@@ -166,7 +193,7 @@ class _HomePageState extends State<HomePage> {
         actions: [
           if (widget.backupExporter case final exporter?)
             IconButton(
-              tooltip: '导出加密备份',
+              tooltip: '备份与恢复',
               onPressed: _openingBackup ? null : () => _openBackup(exporter),
               icon: const Icon(Icons.save_alt_rounded),
             ),

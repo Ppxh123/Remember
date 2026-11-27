@@ -3,11 +3,14 @@ import 'package:flutter/services.dart';
 
 import '../vault/credential_vault.dart';
 import 'backup_exporter.dart';
+import 'backup_importer.dart';
+import 'restore_page.dart';
 
 class BackupPage extends StatefulWidget {
-  const BackupPage({super.key, required this.exporter});
+  const BackupPage({super.key, required this.exporter, this.importer});
 
   final BackupExporter exporter;
+  final BackupImporter? importer;
 
   @override
   State<BackupPage> createState() => _BackupPageState();
@@ -70,7 +73,7 @@ class _BackupPageState extends State<BackupPage> {
   Widget build(BuildContext context) => PopScope(
     canPop: !_exporting,
     child: Scaffold(
-      appBar: AppBar(title: const Text('导出加密备份')),
+      appBar: AppBar(title: const Text('备份与恢复')),
       body: Form(
         key: _form,
         child: ListView(
@@ -100,6 +103,25 @@ class _BackupPageState extends State<BackupPage> {
                 padding: const EdgeInsets.only(top: 12),
                 child: Text(message),
               ),
+            if (widget.importer case final importer?) ...[
+              const SizedBox(height: 24),
+              OutlinedButton.icon(
+                onPressed: _exporting
+                    ? null
+                    : () async {
+                        final restored = await Navigator.of(context).push<bool>(
+                          MaterialPageRoute(
+                            builder: (_) => RestorePage(importer: importer),
+                          ),
+                        );
+                        if (context.mounted && restored == true) {
+                          Navigator.of(context).pop(true);
+                        }
+                      },
+                icon: const Icon(Icons.restore_rounded),
+                label: const Text('从备份恢复'),
+              ),
+            ],
           ],
         ),
       ),
