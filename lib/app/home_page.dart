@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../backup/backup_exporter.dart';
+import '../backup/backup_page.dart';
 import '../calendar/app_time_zone.dart';
 import '../dates/date_entries.dart';
 import '../dates/date_page.dart';
@@ -21,6 +23,7 @@ class HomePage extends StatefulWidget {
     required this.items,
     required this.reminders,
     required this.vault,
+    required this.backupExporter,
     required this.pickPhotos,
     required this.calendarStore,
     required this.now,
@@ -32,6 +35,7 @@ class HomePage extends StatefulWidget {
   final ItemEntries items;
   final Reminders? reminders;
   final CredentialVault? vault;
+  final BackupExporter? backupExporter;
   final PickItemPhotos pickPhotos;
   final AppTimeZoneStore calendarStore;
   final DeviceDayAt deviceDayAt;
@@ -45,6 +49,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _index = 0;
   bool _choosingTimeZone = false;
+  bool _openingBackup = false;
   late final AppCalendar _calendar;
   late final AppLifecycleListener _lifecycle;
   late final StreamSubscription<void> _clockChanges;
@@ -103,6 +108,18 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  Future<void> _openBackup(BackupExporter exporter) async {
+    if (_openingBackup) return;
+    setState(() => _openingBackup = true);
+    try {
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (context) => BackupPage(exporter: exporter)),
+      );
+    } finally {
+      if (mounted) setState(() => _openingBackup = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _calendar,
@@ -137,7 +154,7 @@ class _HomePageState extends State<HomePage> {
         )
       else
         const SizedBox.shrink(),
-      if (_index == 2 && !_choosingTimeZone)
+      if (_index == 2 && !_choosingTimeZone && !_openingBackup)
         VaultPage(vault: widget.vault)
       else
         const SizedBox.shrink(),
@@ -147,6 +164,12 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: const Text('莫忘'),
         actions: [
+          if (widget.backupExporter case final exporter?)
+            IconButton(
+              tooltip: '导出加密备份',
+              onPressed: _openingBackup ? null : () => _openBackup(exporter),
+              icon: const Icon(Icons.save_alt_rounded),
+            ),
           IconButton(
             tooltip: '设置',
             onPressed: _calendar.timeZone == null || _choosingTimeZone

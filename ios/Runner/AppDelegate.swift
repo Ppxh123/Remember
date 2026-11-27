@@ -4,11 +4,13 @@ import UIKit
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private let vault = DeviceVault()
+  private let backupDestination = BackupDestination()
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     let messenger = engineBridge.applicationRegistrar.messenger()
     vault.register(messenger)
+    backupDestination.register(messenger)
 
     let storage = FlutterMethodChannel(
       name: "io.github.ppxh123.remember/storage",

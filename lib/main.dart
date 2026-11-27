@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'app/remember_app.dart';
+import 'backup/backup_exporter.dart';
+import 'backup/backup_snapshot.dart';
 import 'calendar/device_clock.dart' as device_clock;
 import 'reminders/notification_delivery.dart';
 import 'reminders/reminders.dart';
@@ -9,11 +11,16 @@ import 'vault/credential_vault.dart';
 
 void main() {
   const database = RememberDatabase();
+  const vault = CredentialVault(database);
   runApp(
     MainApp(
       dateEntries: database,
       items: database,
-      vault: CredentialVault(database),
+      vault: vault,
+      backupExporter: BackupExporter(
+        source: BackupSource(database.databaseName),
+        vault: vault,
+      ),
       reminders: Reminders(
         store: database,
         dates: database,

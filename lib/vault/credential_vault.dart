@@ -45,9 +45,10 @@ final class VaultSession {
   final CredentialCiphertextStore _store;
   bool _locked = false;
 
-  Future<List<Credential>> read() async {
+  Future<List<Credential>> read({Iterable<Uint8List>? ciphertexts}) async {
     final credentials = <Credential>[];
-    for (final ciphertext in await _store.readCredentialCiphertexts()) {
+    for (final ciphertext
+        in ciphertexts ?? await _store.readCredentialCiphertexts()) {
       // Platform channel buffers can be read-only. Only clear the local copy.
       final plaintext = Uint8List.fromList(
         await _transform('decrypt', ciphertext),

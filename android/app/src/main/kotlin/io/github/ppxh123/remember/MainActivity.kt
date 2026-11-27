@@ -14,6 +14,7 @@ import android.icu.util.TimeZone
 
 class MainActivity : FlutterActivity() {
     private var vault: DeviceVault? = null
+    private var backupDestination: BackupDestination? = null
     private var clockReceiver: BroadcastReceiver? = null
     private val calendarChannel = "io.github.ppxh123.remember/device_calendar"
     private val eventsChannel = "io.github.ppxh123.remember/clock_changes"
@@ -22,6 +23,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         vault = DeviceVault(this, messenger)
+        backupDestination = BackupDestination(this, messenger)
 
         MethodChannel(messenger, calendarChannel).setMethodCallHandler { call, result ->
             val zone = TimeZone.getTimeZone(java.util.TimeZone.getDefault().id)
@@ -83,10 +85,11 @@ class MainActivity : FlutterActivity() {
         })
     }
 
-    @Deprecated("Receives legacy system lock-screen validation results")
+    @Deprecated("Receives results from system credential and document activities")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         vault?.onActivityResult(requestCode, resultCode)
+        backupDestination?.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun onPause() {
@@ -105,6 +108,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        backupDestination?.dispose()
+        backupDestination = null
         vault?.dispose()
         vault = null
         unregisterClockReceiver()
