@@ -21,6 +21,8 @@ jobs:
     if: inputs.native_files_only != true
     runs-on: macos-15
     timeout-minutes: 38
+    env:
+      REMEMBER_IOS_NO_GOLDEN_PROXY: '1'
     steps:
       - uses: actions/checkout@v6
 
@@ -38,17 +40,30 @@ jobs:
           git clone --depth 1 --branch 3.44.6 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           # The pinned tool starts its asynchronous log reader immediately
           # before launch and can miss the one-time VM service announcement.
-          python3 - "$RUNNER_TEMP/flutter/packages/flutter_tools/lib/src/ios/simulators.dart" <<'PY'
+          python3 - "$RUNNER_TEMP/flutter/packages/flutter_tools/lib/src" <<'PY'
           from pathlib import Path
           import sys
 
-          source = Path(sys.argv[1])
-          before = source.read_text()
+          root = Path(sys.argv[1])
+
+          def replace_once(file, original, replacement):
+              source = root / file
+              before = source.read_text()
+              if before.count(original) != 1:
+                  raise SystemExit(f'Flutter CI workaround needs review: {file}')
+              source.write_text(before.replace(original, replacement))
+
           anchor = '    // Launch the updated application in the simulator.'
-          if before.count(anchor) != 1:
-              raise SystemExit('Flutter simulator log-reader workaround needs review')
           delay = '    if (vmServiceDiscovery != null) {\n      await Future<void>.delayed(const Duration(seconds: 2));\n    }\n\n'
-          source.write_text(before.replace(anchor, delay + anchor))
+          replace_once('ios/simulators.dart', anchor, delay + anchor)
+
+          # Direct VM connections do not support the DDS screenshot-comparison
+          # stream. The iPhone suite uses no golden-image comparisons.
+          listen = '        _listenToVmServiceForGoldens(uri: uri, testPath: testPath);'
+          replace_once('test/flutter_platform.dart', listen,
+              "        if (globals.platform.environment['REMEMBER_IOS_NO_GOLDEN_PROXY'] != '1') {\n"
+              f"  {listen}\n"
+              "        }")
           PY
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
@@ -86,7 +101,7 @@ jobs:
           if [[ -z "$ANDROID_BACKUP" ]]; then
             echo 'Android transfer skipped. No public synthetic fixture was supplied.' >> "$GITHUB_STEP_SUMMARY"
           fi
-          flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+          flutter test --no-dds --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
             --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart
 
       - name: Collect the iPhone transfer file
@@ -139,12 +154,12 @@ jobs:
           }' > "$defines"
           if [[ "${NOTIFICATIONS:-false}" != true ]]; then
             echo 'Native notification tests skipped. Simulator permission setup failed.' >> "$GITHUB_STEP_SUMMARY"
-            flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+            flutter test --no-dds --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
               --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart
             exit
           fi
           test_log="$RUNNER_TEMP/remember-ios-verify.log"
-          flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+          flutter test --no-dds --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
             --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart | tee "$test_log" &
           test_pid=$!
           while kill -0 "$test_pid" 2>/dev/null; do
