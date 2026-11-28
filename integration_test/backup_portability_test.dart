@@ -47,21 +47,23 @@ void main() {
     );
     final vault = CredentialVault(target);
     final sodium = await SodiumSumoInit.init();
-    final simulatorVault = _SimulatedVault(sodium);
+    final simulatorVault = Platform.isIOS ? null : _SimulatedVault(sodium);
     addTearDown(() async {
       messenger.setMockMethodCallHandler(CredentialVault.channel, null);
       messenger.setMockMethodCallHandler(BackupExporter.channel, null);
-      simulatorVault.dispose();
+      simulatorVault?.dispose();
       await target.close();
       await work.delete(recursive: true);
     });
 
-    // The simulated response stands in for the hardware trust boundary.
-    // Backup encryption, files, the app's vault contract and SQLite are real.
-    messenger.setMockMethodCallHandler(
-      CredentialVault.channel,
-      simulatorVault.handle,
-    );
+    // The local Android test run has no interactive PIN prompt. The iPhone
+    // run uses the real native vault with the simulator's authentication.
+    if (simulatorVault != null) {
+      messenger.setMockMethodCallHandler(
+        CredentialVault.channel,
+        simulatorVault.handle,
+      );
+    }
     final transfer = BackupImporter(
       databaseName: target.databaseName,
       vault: vault,
@@ -90,7 +92,7 @@ void main() {
     expect(await target.readItemPhotos(item.id), [base64Decode(_fixturePhoto)]);
     expect(await target.readTimeZone(), AppTimeZone.device);
     expect((await target.readReminders()).single.options.hour, 11);
-    expect(simulatorVault.session, isNull);
+    expect(simulatorVault?.session, isNull);
     final ciphertext = (await target.readCredentialCiphertexts()).single;
     expect(
       latin1.decode(ciphertext),
@@ -99,6 +101,8 @@ void main() {
     final session = await vault.unlock();
     expect(await session.read(), [_fixtureCredential]);
     await session.lock();
+    await session.confirmRedactedFrame();
+    await expectLater(session.read(), throwsA(isA<VaultException>()));
 
     await target.add(
       DateEntry(
@@ -148,7 +152,7 @@ void main() {
     await _tap(tester, find.text('导出备份'));
     await _waitFor(tester, find.text('加密备份已保存'));
     expect(await outgoing.length(), greaterThan(100));
-    expect(simulatorVault.session, isNull);
+    expect(simulatorVault?.session, isNull);
     await _tap(tester, find.byType(BackButton));
     await _waitFor(tester, find.text('替换此设备的数据？'));
     await _tap(tester, find.text('取消'));

@@ -71,7 +71,7 @@ jobs:
           if [[ -z "$ANDROID_BACKUP" ]]; then
             echo 'Android transfer skipped. No public synthetic fixture was supplied.' >> "$GITHUB_STEP_SUMMARY"
           fi
-          flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+          flutter test --no-dds --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
             --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart
 
       - name: Collect the iPhone transfer file
@@ -122,12 +122,12 @@ jobs:
           }' > "$defines"
           if [[ "${NOTIFICATIONS:-false}" != true ]]; then
             echo 'Native notification tests skipped. Simulator permission setup failed.' >> "$GITHUB_STEP_SUMMARY"
-            flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+            flutter test --no-dds --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
               --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart
             exit
           fi
           test_log="$RUNNER_TEMP/remember-ios-verify.log"
-          flutter test --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
+          flutter test --no-dds --no-pub --no-uninstall --reporter expanded -d "$SIMULATOR_ID" \
             --dart-define-from-file="$defines" integration_test/iphone_acceptance.dart | tee "$test_log" &
           test_pid=$!
           while kill -0 "$test_pid" 2>/dev/null; do

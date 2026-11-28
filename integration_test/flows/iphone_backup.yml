@@ -6,7 +6,6 @@ appId: io.github.ppxh123.remember
 - tapOn: "添加日期"
 - tapOn: "日期名称"
 - inputText: "iPhone Files test"
-- hideKeyboard
 - tapOn: "保存"
 - assertVisible: ".*iPhone Files test.*"
 - tapOn: "凭据保险箱"
@@ -17,7 +16,6 @@ appId: io.github.ppxh123.remember
 - inputText: "NativeFilesTest26"
 - tapOn: "确认备份口令"
 - inputText: "NativeFilesTest26"
-- hideKeyboard
 - tapOn: "导出备份"
 - runFlow:
     when:
@@ -31,7 +29,6 @@ appId: io.github.ppxh123.remember
 - tapOn: ".*莫忘-.*"
 - tapOn: "备份口令"
 - inputText: "NativeFilesTest26"
-- hideKeyboard
 - tapOn: "校验备份"
 - assertVisible: "替换此设备的数据？"
 - tapOn: "取消"

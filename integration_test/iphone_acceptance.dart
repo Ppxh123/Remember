@@ -1,5 +1,5 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:remember/storage/remember_database.dart';
 import 'package:remember/vault/credential_vault.dart';
 
 import 'annual_dates_test.dart' as annual_dates;
@@ -34,11 +34,16 @@ void main() {
     }
     return;
   }
-  testWidgets('没有设备认证时，原生 iPhone 保险箱保持上锁', (_) async {
-    const vault = CredentialVault(RememberDatabase());
+  testWidgets('iPhone 原生保险箱会拒绝不存在的会话', (_) async {
     await expectLater(
-      vault.unlock().timeout(const Duration(seconds: 8)),
-      throwsA(isA<VaultException>()),
+      CredentialVault.channel.invokeMethod<void>('decrypt', {'session': -1}),
+      throwsA(
+        isA<PlatformException>().having(
+          (error) => error.code,
+          'code',
+          'locked',
+        ),
+      ),
     );
   });
   backup_format.main();
