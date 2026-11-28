@@ -39,7 +39,10 @@ appId: io.github.ppxh123.remember
       visible: "On My iPhone|我的 iPhone"
     commands:
       - tapOn: "On My iPhone|我的 iPhone"
-- tapOn: ".*莫忘-.*"
+- assertVisible: ".*莫忘-.*"
+# Tap the document icon within the tile, above the truncated name.
+- tapOn:
+    point: "17%,30%"
 - tapOn: "备份口令"
 - inputText: "NativeFilesTest26"
 - tapOn: "校验备份"

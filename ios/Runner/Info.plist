@@ -26,6 +26,27 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.ppxh123.remember.backup</string>
+			<key>UTTypeDescription</key>
+			<string>Remember Encrypted Backup</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+				<string>public.content</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>remember</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
 	<key>NSFaceIDUsageDescription</key>
 	<string>用于验证身份以打开凭据保险箱。</string>
 	<key>NSCameraUsageDescription</key>
