@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -20,6 +20,13 @@ void main() {
     );
     final notifications = FlutterLocalNotificationsPlugin();
     const background = bool.fromEnvironment('REMEMBER_VERIFY_BACKGROUND');
+    var enteredBackground = false;
+    final lifecycle = AppLifecycleListener(
+      onPause: () {
+        enteredBackground = true;
+        if (background) debugPrint('REMEMBER_TEST_BACKGROUND_ENTERED');
+      },
+    );
     const id = 2147483200;
     const title = '莫忘验收提醒';
     final now = DateTime.now();
@@ -68,6 +75,7 @@ void main() {
         }
         await Future<void>.delayed(const Duration(seconds: 1));
       }
+      if (background) expect(enteredBackground, isTrue);
       await notifications.cancel(id: id);
       await delivery.replacePending([first]);
       expect(
@@ -77,6 +85,7 @@ void main() {
         isEmpty,
       );
     } finally {
+      lifecycle.dispose();
       await delivery.replacePending([]);
       await notifications.cancel(id: id);
       await history.close();

@@ -17,6 +17,7 @@ import 'package:sodium_libs/sodium_libs_sumo.dart';
 
 const _passphrase = 'RememberPortability2026';
 const _androidBackup = String.fromEnvironment('REMEMBER_ANDROID_BACKUP');
+const _runId = String.fromEnvironment('REMEMBER_BACKUP_RUN');
 const _fixturePhoto =
     'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP8z4AdMOEQH6QSAM1BAQ/oQeJvAAAAAElFTkSuQmCC';
 const _fixtureCredential = (
@@ -41,10 +42,7 @@ void main() {
           ? '$cache/remember-iphone.remember'
           : '$cache/remember-transfer-check.remember',
     );
-    final target = RememberDatabase(
-      databaseName:
-          'ios-portability-${DateTime.now().microsecondsSinceEpoch}.db',
-    );
+    final target = _targetDatabase();
     final vault = CredentialVault(target);
     final sodium = await SodiumSumoInit.init();
     final simulatorVault = Platform.isIOS ? null : _SimulatedVault(sodium);
@@ -146,6 +144,7 @@ void main() {
     await _tap(tester, find.text('校验备份'));
     await _waitFor(tester, find.text('替换此设备的数据？'));
     await _tap(tester, find.text('先导出当前数据'));
+    final beforeExport = await vault.unlock();
     final passwords = find.byType(TextFormField);
     await tester.enterText(passwords.at(0), _passphrase);
     await tester.enterText(passwords.at(1), _passphrase);
@@ -153,6 +152,16 @@ void main() {
     await _waitFor(tester, find.text('加密备份已保存'));
     expect(await outgoing.length(), greaterThan(100));
     expect(simulatorVault?.session, isNull);
+    await expectLater(
+      beforeExport.read(ciphertexts: [ciphertext]),
+      throwsA(
+        isA<PlatformException>().having(
+          (error) => error.code,
+          'code',
+          'locked',
+        ),
+      ),
+    );
     await _tap(tester, find.byType(BackButton));
     await _waitFor(tester, find.text('替换此设备的数据？'));
     await _tap(tester, find.text('取消'));
@@ -164,6 +173,31 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   }, skip: _androidBackup.isEmpty);
 }
+
+void verifyAfterRestart() {
+  testWidgets('iPhone 重启后使用原生保险箱读回迁移凭据', (_) async {
+    final target = _targetDatabase();
+    addTearDown(target.close);
+    final entries = await target.read();
+    expect(
+      entries.map((entry) => entry.title),
+      contains('iPhone transfer marker'),
+    );
+    final vault = CredentialVault(target);
+    final session = await vault.unlock();
+    try {
+      expect(await session.read(), [_fixtureCredential]);
+    } finally {
+      await session.lock();
+      await session.confirmRedactedFrame();
+    }
+  }, skip: _runId.isEmpty);
+}
+
+RememberDatabase _targetDatabase() => RememberDatabase(
+  databaseName:
+      'backup-transfer-${_runId.isEmpty ? DateTime.now().microsecondsSinceEpoch : _runId}.db',
+);
 
 Future<void> _tap(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);

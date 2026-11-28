@@ -27,6 +27,7 @@ void main() {
   items.main();
   item_expiry.main();
   if (verifying) {
+    backup_portability.verifyAfterRestart();
     if (notificationPermission) {
       native_reminders.main();
       annual_reminders.main();

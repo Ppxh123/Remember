@@ -1,0 +1,29 @@
+appId: io.github.ppxh123.remember
+---
+- launchApp:
+    clearState: true
+- tapOn: "(?s)物品.*第 2 个标签.*"
+- tapOn: "添加物品"
+- tapOn: "物品名称"
+- inputText: "Gallery acceptance"
+- tapOn: "从相册选择"
+- tapOn:
+    text: "(?i)(photo|image|照片)[,，].*"
+    index: 0
+- tapOn:
+    text: "(?i)(photo|image|照片)[,，].*"
+    index: 1
+- tapOn: "(?i)add.*|添加.*"
+- assertVisible: "移除照片 2"
+- scrollUntilVisible:
+    element: "保存物品"
+    direction: DOWN
+- tapOn: "保存物品"
+- assertVisible: ".*Gallery acceptance.*"
+- launchApp
+- tapOn: "(?s)物品.*第 2 个标签.*"
+- tapOn: ".*Gallery acceptance.*"
+- assertVisible: "物品照片 1"
+- scrollUntilVisible:
+    element: "物品照片 2"
+    direction: DOWN

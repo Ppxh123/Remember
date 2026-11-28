@@ -36,6 +36,20 @@ jobs:
       - name: Set up Flutter 3.44.6
         run: |
           git clone --depth 1 --branch 3.44.6 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          # The pinned tool starts its asynchronous log reader immediately
+          # before launch and can miss the one-time VM service announcement.
+          python3 - "$RUNNER_TEMP/flutter/packages/flutter_tools/lib/src/ios/simulators.dart" <<'PY'
+          from pathlib import Path
+          import sys
+
+          source = Path(sys.argv[1])
+          before = source.read_text()
+          anchor = '    // Launch the updated application in the simulator.'
+          if before.count(anchor) != 1:
+              raise SystemExit('Flutter simulator log-reader workaround needs review')
+          delay = '    if (vmServiceDiscovery != null) {\n      await Future<void>.delayed(const Duration(seconds: 2));\n    }\n\n'
+          source.write_text(before.replace(anchor, delay + anchor))
+          PY
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
       - name: Prepare iOS SDK and resolve locked dependencies
@@ -65,6 +79,7 @@ jobs:
           defines="$RUNNER_TEMP/remember-ios-save.json"
           jq -n --arg backup "$ANDROID_BACKUP" --arg id "$run_id" '{
             REMEMBER_ANDROID_BACKUP: $backup, REMEMBER_RESTART_PHASE: "save",
+            REMEMBER_BACKUP_RUN: (if $backup == "" then "" else $id end),
             REMEMBER_ANNUAL_RUN: $id, REMEMBER_LUNAR_RUN: $id,
             REMEMBER_ITEM_RUN: $id, REMEMBER_EXPIRY_RUN: $id
           }' > "$defines"
@@ -107,12 +122,14 @@ jobs:
         env:
           SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
           NOTIFICATIONS: ${{ steps.notifications.outputs.enabled }}
+          HAS_TRANSFER: ${{ inputs.android_backup != '' }}
         run: |
           set -o pipefail
           run_id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           defines="$RUNNER_TEMP/remember-ios-verify.json"
-          jq -n --arg id "$run_id" --arg notifications "${NOTIFICATIONS:-false}" '{
+          jq -n --arg id "$run_id" --arg notifications "${NOTIFICATIONS:-false}" --arg has_transfer "$HAS_TRANSFER" '{
             REMEMBER_RESTART_PHASE: "verify",
+            REMEMBER_BACKUP_RUN: (if $has_transfer == "true" then $id else "" end),
             REMEMBER_ANNUAL_RUN: $id, REMEMBER_ANNUAL_PHASE: "verify",
             REMEMBER_LUNAR_RUN: $id, REMEMBER_LUNAR_PHASE: "verify",
             REMEMBER_ITEM_RUN: $id, REMEMBER_ITEM_PHASE: "verify",
@@ -164,7 +181,7 @@ jobs:
           flutter pub get --enforce-lockfile
           flutter build ios --debug --simulator --no-pub
 
-      - name: Test native export and import through the Files picker
+      - name: Test the native file and photo pickers
         timeout-minutes: 10
         env:
           SIMULATOR_ID: ${{ steps.simulator.outputs.id }}
@@ -174,8 +191,11 @@ jobs:
           brew install mobile-dev-inc/tap/maestro
           xcrun simctl bootstatus "$SIMULATOR_ID" -b
           xcrun simctl install "$SIMULATOR_ID" build/ios/iphonesimulator/Runner.app
+          printf %s 'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP8z4AdMOEQH6QSAM1BAQ/oQeJvAAAAAElFTkSuQmCC' | base64 -D > "$RUNNER_TEMP/red.png"
+          printf %s 'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGNkYPjPgA0wYRUdtBIAy0MBD1YkjLoAAAAASUVORK5CYII=' | base64 -D > "$RUNNER_TEMP/blue.png"
+          xcrun simctl addmedia "$SIMULATOR_ID" "$RUNNER_TEMP/red.png" "$RUNNER_TEMP/blue.png"
           maestro --device "$SIMULATOR_ID" test \
-            --test-output-dir "$RUNNER_TEMP/files-test" integration_test/flows/iphone_backup.yml
+            --test-output-dir "$RUNNER_TEMP/files-test" integration_test/flows
 
       - uses: actions/upload-artifact@v4
         if: always()
