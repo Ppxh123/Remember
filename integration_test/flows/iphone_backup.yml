@@ -20,7 +20,9 @@ appId: io.github.ppxh123.remember
     commands:
       - tapOn: "On My iPhone"
 - takeScreenshot: ios-native-save-location
-- tapOn: "Save|保存"
+# The remote Files view can hide the visible Save button from accessibility.
+- tapOn:
+    point: "87%,13%"
 - assertVisible: "加密备份已保存"
 - tapOn: "返回"
 - tapOn: "添加日期"
