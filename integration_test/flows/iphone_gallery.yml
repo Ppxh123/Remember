@@ -13,7 +13,7 @@ appId: io.github.ppxh123.remember
 - tapOn:
     text: "(?i)(photo|image|照片)[,，].*"
     index: 1
-- tapOn: "(?i)add.*|添加.*"
+- tapOn: "(?i)done|add.*|添加.*|完成"
 - assertVisible: "移除照片 2"
 - scrollUntilVisible:
     element: "保存物品"

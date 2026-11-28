@@ -19,6 +19,7 @@ appId: io.github.ppxh123.remember
       visible: "On My iPhone"
     commands:
       - tapOn: "On My iPhone"
+- takeScreenshot: ios-native-save-location
 - tapOn: "Save|保存"
 - assertVisible: "加密备份已保存"
 - tapOn: "返回"
@@ -30,6 +31,12 @@ appId: io.github.ppxh123.remember
 - tapOn: "备份与恢复"
 - tapOn: "从备份恢复"
 - tapOn: "选择备份文件"
+- tapOn: "Browse|浏览"
+- runFlow:
+    when:
+      visible: "On My iPhone|我的 iPhone"
+    commands:
+      - tapOn: "On My iPhone|我的 iPhone"
 - tapOn: ".*莫忘-.*"
 - tapOn: "备份口令"
 - inputText: "NativeFilesTest26"

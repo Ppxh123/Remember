@@ -194,6 +194,7 @@ jobs:
           printf %s 'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEklEQVR4nGP8z4AdMOEQH6QSAM1BAQ/oQeJvAAAAAElFTkSuQmCC' | base64 -D > "$RUNNER_TEMP/red.png"
           printf %s 'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGNkYPjPgA0wYRUdtBIAy0MBD1YkjLoAAAAASUVORK5CYII=' | base64 -D > "$RUNNER_TEMP/blue.png"
           xcrun simctl addmedia "$SIMULATOR_ID" "$RUNNER_TEMP/red.png" "$RUNNER_TEMP/blue.png"
+          trap 'find "$HOME/Library/Developer/CoreSimulator/Devices/$SIMULATOR_ID/data" -type f -name "*.remember" -print' EXIT
           maestro --device "$SIMULATOR_ID" test \
             --test-output-dir "$RUNNER_TEMP/files-test" integration_test/flows
 
