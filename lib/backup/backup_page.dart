@@ -74,65 +74,70 @@ class _BackupPageState extends State<BackupPage> {
     canPop: !_exporting,
     child: Scaffold(
       appBar: AppBar(title: Text(widget.importer == null ? '导出当前数据' : '备份与恢复')),
-      body: Form(
-        key: _form,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            const Text('备份包含日期、物品照片和账号凭据。恢复时需要这份文件和备份口令。'),
-            const SizedBox(height: 8),
-            _password(
-              label: '备份口令',
-              controller: _passphrase,
-              validate: (value) =>
-                  (value ?? '').trim().isEmpty ? '请输入备份口令' : null,
-            ),
-            _password(
-              label: '确认备份口令',
-              controller: _confirmation,
-              validate: (value) =>
-                  value == _passphrase.text ? null : '两次输入的口令不一致',
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: _exporting ? null : _export,
-              child: Text(_exporting ? '正在导出' : '导出备份'),
-            ),
-            if (_message case final message?)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(message),
+      body: SafeArea(
+        top: false,
+        child: Form(
+          key: _form,
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const Text('备份包含日期、物品照片和账号凭据。恢复时需要这份文件和备份口令。'),
+              const SizedBox(height: 8),
+              _password(
+                label: '备份口令',
+                controller: _passphrase,
+                validate: (value) =>
+                    (value ?? '').trim().isEmpty ? '请输入备份口令' : null,
               ),
-            if (widget.importer case final importer?) ...[
-              const SizedBox(height: 24),
-              OutlinedButton.icon(
-                onPressed: _exporting
-                    ? null
-                    : () async {
-                        final restored = await Navigator.of(context).push<bool>(
-                          MaterialPageRoute(
-                            builder: (_) => RestorePage(
-                              importer: importer,
-                              openExport: (context) async {
-                                await Navigator.of(context).push<void>(
-                                  MaterialPageRoute(
-                                    builder: (_) =>
-                                        BackupPage(exporter: widget.exporter),
+              _password(
+                label: '确认备份口令',
+                controller: _confirmation,
+                validate: (value) =>
+                    value == _passphrase.text ? null : '两次输入的口令不一致',
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _exporting ? null : _export,
+                child: Text(_exporting ? '正在导出' : '导出备份'),
+              ),
+              if (_message case final message?)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Semantics(liveRegion: true, child: Text(message)),
+                ),
+              if (widget.importer case final importer?) ...[
+                const Divider(height: 32),
+                OutlinedButton.icon(
+                  onPressed: _exporting
+                      ? null
+                      : () async {
+                          final restored = await Navigator.of(context)
+                              .push<bool>(
+                                MaterialPageRoute(
+                                  builder: (_) => RestorePage(
+                                    importer: importer,
+                                    openExport: (context) async {
+                                      await Navigator.of(context).push<void>(
+                                        MaterialPageRoute(
+                                          builder: (_) => BackupPage(
+                                            exporter: widget.exporter,
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   ),
-                                );
-                              },
-                            ),
-                          ),
-                        );
-                        if (context.mounted && restored == true) {
-                          Navigator.of(context).pop(true);
-                        }
-                      },
-                icon: const Icon(Icons.restore_rounded),
-                label: const Text('从备份恢复'),
-              ),
+                                ),
+                              );
+                          if (context.mounted && restored == true) {
+                            Navigator.of(context).pop(true);
+                          }
+                        },
+                  icon: const Icon(Icons.restore_rounded),
+                  label: const Text('从备份恢复'),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     ),

@@ -15,7 +15,7 @@ import 'package:remember/storage/remember_database.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Android 的直填与推算到期提醒可改期、切时区并关闭', (tester) async {
+  testWidgets('直填与推算到期提醒可改期、切时区并关闭', (tester) async {
     final db = RememberDatabase(
       databaseName:
           'item-notifications-${DateTime.now().microsecondsSinceEpoch}.db',
@@ -58,7 +58,7 @@ void main() {
     expect(
       existing.where((note) => ids.contains(note.id)),
       isEmpty,
-      reason: 'Use an isolated Android test device',
+      reason: 'Use an isolated simulator',
     );
     final calculated = items.singleWhere((item) => item.name == '推算到期物品');
     final direct = items.singleWhere((item) => item.name == '直填到期物品');

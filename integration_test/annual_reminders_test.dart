@@ -13,7 +13,7 @@ import 'package:remember/reminders/reminders.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Android 排定年度提醒，切换时区和时间后替换计划', (tester) async {
+  testWidgets('系统排定年度提醒，切换时区和时间后替换计划', (tester) async {
     final store = _Fixture();
     final delivery = NotificationDelivery(namespace: 'remember-annual-test:');
     final plugin = FlutterLocalNotificationsPlugin();

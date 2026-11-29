@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -9,7 +9,7 @@ import 'package:remember/storage/remember_database.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Android 系统接收、替换和显示本地提醒', (tester) async {
+  testWidgets('系统接收、替换和显示本地提醒', (tester) async {
     final history = RememberDatabase(
       databaseName:
           'notification-history-${DateTime.now().microsecondsSinceEpoch}.db',
@@ -20,7 +20,15 @@ void main() {
     );
     final notifications = FlutterLocalNotificationsPlugin();
     const background = bool.fromEnvironment('REMEMBER_VERIFY_BACKGROUND');
+    var enteredBackground = false;
+    final lifecycle = AppLifecycleListener(
+      onPause: () {
+        enteredBackground = true;
+        if (background) debugPrint('REMEMBER_TEST_BACKGROUND_ENTERED');
+      },
+    );
     const id = 2147483200;
+    const title = '莫忘验收提醒';
     final now = DateTime.now();
     final first = PlannedReminder(
       id: id,
@@ -31,7 +39,7 @@ void main() {
     );
     final replacement = PlannedReminder(
       id: id,
-      title: 'Android 验收提醒',
+      title: title,
       occurrenceKey: 'test:2042-03-31',
       body: '日期提醒',
       at: now.add(Duration(seconds: background ? 25 : 6)),
@@ -51,24 +59,23 @@ void main() {
       final pending = (await notifications.pendingNotificationRequests()).where(
         (notice) => notice.id == id,
       );
-      expect(pending.single.title, 'Android 验收提醒');
+      expect(pending.single.title, title);
       if (background) debugPrint('REMEMBER_TEST_BACKGROUND_READY');
 
       final deadline = DateTime.now().add(const Duration(seconds: 90));
       while (true) {
         final active = await notifications.getActiveNotifications();
-        if (active.any(
-          (notice) => notice.id == id && notice.title == 'Android 验收提醒',
-        )) {
+        if (active.any((notice) => notice.id == id && notice.title == title)) {
           break;
         }
         if (DateTime.now().isAfter(deadline)) {
           fail(
-            'The Android system did not deliver the alarm in the test window.',
+            'The system did not deliver the notification in the test window.',
           );
         }
         await Future<void>.delayed(const Duration(seconds: 1));
       }
+      if (background) expect(enteredBackground, isTrue);
       await notifications.cancel(id: id);
       await delivery.replacePending([first]);
       expect(
@@ -78,6 +85,7 @@ void main() {
         isEmpty,
       );
     } finally {
+      lifecycle.dispose();
       await delivery.replacePending([]);
       await notifications.cancel(id: id);
       await history.close();

@@ -195,7 +195,7 @@ class _HomePageState extends State<HomePage> {
             IconButton(
               tooltip: '备份与恢复',
               onPressed: _openingBackup ? null : () => _openBackup(exporter),
-              icon: const Icon(Icons.save_alt_rounded),
+              icon: const Icon(Icons.settings_backup_restore_rounded),
             ),
           IconButton(
             tooltip: '设置',
