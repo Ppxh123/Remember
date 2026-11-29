@@ -218,3 +218,4 @@ jobs:
         with:
           name: iphone-native-files-evidence
           path: ${{ runner.temp }}/files-test
+          if-no-files-found: error

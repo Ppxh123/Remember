@@ -14,16 +14,18 @@ appId: io.github.ppxh123.remember
 - tapOn: "确认备份口令"
 - inputText: "NativeFilesTest26"
 - tapOn: "导出备份"
-- runFlow:
-    when:
-      visible: "On My iPhone"
-    commands:
-      - tapOn: "On My iPhone"
+# This is the On My iPhone row in Browse and blank space inside that folder.
+- tapOn:
+    point: "33%,37%"
+- waitForAnimationToEnd
 - takeScreenshot: ios-native-save-location
 # The remote Files view can hide the visible Save button from accessibility.
-- tapOn:
-    point: "87%,13%"
-- assertVisible: "加密备份已保存"
+- retry:
+    maxRetries: 2
+    commands:
+      - tapOn:
+          point: "87%,13%"
+      - assertVisible: "加密备份已保存"
 - tapOn: "返回"
 - tapOn: "添加日期"
 - tapOn: "日期名称"
