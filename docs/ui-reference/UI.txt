@@ -1,0 +1,114 @@
+「莫忘」UI 代码与资源清单
+
+一、全局主题与导航
+
+lib/app/remember_app.dart
+全局主题。定义橙色主色、页面背景、顶部栏标题样式、底部导航栏颜色和简体中文界面设置。
+
+lib/app/home_page.dart
+主页面框架。负责顶部「莫忘」标题、备份与恢复和设置入口，以及底部「日期 / 物品 / 凭据保险箱」的图标、标签和切换。
+
+lib/app/time_zone_dialog.dart
+时区设置弹窗。展示「北京时间」和「跟随手机当前时区」选项。
+
+
+二、日期
+
+lib/dates/date_page.dart
+日期首页。负责「日期条目」标题、时区文字、列表、空状态和「添加日期」按钮。文件里的 _DateCard 负责单张卡片，包括日期、倒计时和「设置提醒」的位置与样式。
+
+lib/dates/date_form.dart
+日期录入页。负责名称、日期类型、公历或农历选项，以及日期选择入口。
+
+lib/dates/lunar_date_dialog.dart
+农历日期选择弹窗。负责年、月、日的选择界面和闰月选项的呈现。
+
+
+三、物品
+
+lib/items/items_page.dart
+物品列表和详情页。负责物品卡片、空状态、到期信息、详情中的照片浏览，以及编辑和提醒入口。
+
+lib/items/item_form.dart
+物品新建和编辑页。负责名称、购入日期、到期设置、拍照和相册入口，以及已选照片的展示和移除。
+
+lib/items/item_expiry_dialog.dart
+到期设置弹窗。负责直接选择到期日，或输入生产日期和保质期的表单。
+
+lib/items/item_photo_picker.dart
+拍照与相册选择的系统入口。控制调用哪种选择方式，选择器外观由 Android 或 iPhone 系统提供。
+
+
+四、凭据保险箱
+
+lib/vault/vault_page.dart
+保险箱页面。负责锁定状态、解锁入口、凭据列表和凭据编辑表单，以及密码显示与复制等交互。
+
+
+五、提醒
+
+lib/reminders/reminder_dialog.dart
+日期和物品共用的提醒弹窗。负责提醒开关、提前天数和提醒时间的设置界面。
+
+lib/reminders/notification_delivery.dart
+系统通知的显示配置。负责把标题和正文交给系统，以及 Android 通知渠道的名称等设置。
+
+android/app/src/main/res/drawable/reminder_icon.xml
+Android 提醒通知的小图标。
+
+
+六、备份与恢复
+
+lib/backup/backup_page.dart
+备份与恢复入口页。负责备份口令输入、导出操作、进度和结果反馈，以及进入恢复流程的入口。
+
+lib/backup/restore_page.dart
+恢复页面。负责选择备份文件、输入口令、校验反馈、替换确认、恢复进度和错误提示。
+
+
+七、Android 和 iPhone 的系统交互
+
+android/app/src/main/kotlin/io/github/ppxh123/remember/DeviceVault.kt
+调用 Android 生物识别或锁屏验证，向系统弹窗传入验证提示。
+
+ios/Runner/DeviceVault.swift
+调用 iPhone 设备验证，向系统弹窗传入验证原因。
+
+android/app/src/main/kotlin/io/github/ppxh123/remember/BackupDestination.kt
+调用 Android 系统文件界面，用于选择备份文件或保存位置。
+
+ios/Runner/BackupDestination.swift
+调用 iPhone 的系统文档选择器，用于导入和导出备份。
+
+ios/Runner/Info.plist
+包含 iPhone 桌面显示名称、相机与 Face ID 权限说明等系统可见文案。
+
+
+八、桌面图标与启动画面
+
+android/app/src/main/AndroidManifest.xml
+配置 Android 桌面图标、应用名称和启动主题所引用的资源。
+
+android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+以上五个文件是 Android 桌面图标在不同屏幕密度下的图片。
+
+android/app/src/main/res/values/styles.xml
+android/app/src/main/res/values-night/styles.xml
+分别配置 Android 日间和夜间的原生启动主题。
+
+android/app/src/main/res/drawable/launch_background.xml
+android/app/src/main/res/drawable-v21/launch_background.xml
+配置 Android 启动时的背景资源。
+
+ios/Runner/Assets.xcassets/AppIcon.appiconset/
+iPhone 桌面图标资源目录，包含各尺寸图片和对应的 Contents.json。
+
+ios/Runner/Base.lproj/LaunchScreen.storyboard
+iPhone 启动画面的原生布局，定义背景和启动图片位置。
+
+ios/Runner/Assets.xcassets/LaunchImage.imageset/
+iPhone 启动画面的图片资源目录。
