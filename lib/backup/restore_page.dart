@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../app/remember_theme.dart';
 import '../vault/credential_vault.dart';
 import 'backup_format.dart';
 import 'backup_importer.dart';
@@ -124,7 +125,9 @@ class _RestorePageState extends State<RestorePage> {
         builder: (context) => AlertDialog(
           scrollable: true,
           title: const Text('替换此设备的数据？'),
-          content: const Text('备份校验通过。恢复将整体替换本机的日期、物品、凭据及设置。你可以先导出当前数据。'),
+          content: const Text(
+            '备份校验通过。恢复将整体替换本机的日期、物品、照片、凭据、提醒及应用时区。你可以先导出当前数据。',
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
@@ -155,7 +158,7 @@ class _RestorePageState extends State<RestorePage> {
       body: SafeArea(
         top: false,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: pagePadding,
           children: [
             const Text('选择 .remember 文件，并输入导出时设置的备份口令。'),
             const SizedBox(height: 12),

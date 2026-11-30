@@ -15,6 +15,7 @@ import android.icu.util.TimeZone
 class MainActivity : FlutterActivity() {
     private var vault: DeviceVault? = null
     private var backupDestination: BackupDestination? = null
+    private var shareCard: ShareCard? = null
     private var clockReceiver: BroadcastReceiver? = null
     private val calendarChannel = "io.github.ppxh123.remember/device_calendar"
     private val eventsChannel = "io.github.ppxh123.remember/clock_changes"
@@ -24,6 +25,7 @@ class MainActivity : FlutterActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         vault = DeviceVault(this, messenger)
         backupDestination = BackupDestination(this, messenger)
+        shareCard = ShareCard(this, messenger)
 
         MethodChannel(messenger, calendarChannel).setMethodCallHandler { call, result ->
             val zone = TimeZone.getTimeZone(java.util.TimeZone.getDefault().id)
@@ -97,6 +99,15 @@ class MainActivity : FlutterActivity() {
         super.onPause()
     }
 
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        shareCard?.onPermissionResult(requestCode, grantResults)
+    }
+
     override fun onPostResume() {
         super.onPostResume()
         vault?.onPostResume()
@@ -108,6 +119,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        shareCard?.dispose()
+        shareCard = null
         backupDestination?.dispose()
         backupDestination = null
         vault?.dispose()

@@ -115,6 +115,7 @@ void main() {
       );
 
       await _open(tester, directTitle);
+      await tester.ensureVisible(find.text('设置到期日'));
       await tester.tap(find.text('设置到期日'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('到期日'));
@@ -130,9 +131,13 @@ void main() {
       );
       await _leaveDetails(tester);
 
-      await tester.tap(find.byTooltip('设置'));
+      await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, '应用时区'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('跟随手机时区'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(NavigationDestination, '物品'));
       await tester.pumpAndSettle();
       await reminders.synchronize();
       expect(
@@ -151,6 +156,7 @@ void main() {
       await _leaveDetails(tester);
 
       await _open(tester, calculatedTitle);
+      await tester.ensureVisible(find.text('设置到期日'));
       await tester.tap(find.text('设置到期日'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('清除到期日'));
@@ -175,10 +181,11 @@ Future<void> _open(WidgetTester tester, String title) async {
 Future<void> _leaveDetails(WidgetTester tester) async {
   await tester.binding.handlePopRoute();
   await tester.pumpAndSettle();
-  expect(find.text('物品记录'), findsOneWidget);
+  expect(find.byTooltip('添加物品'), findsOneWidget);
 }
 
 Future<void> _toggle(WidgetTester tester) async {
+  await tester.ensureVisible(find.text('设置到期提醒'));
   await tester.tap(find.text('设置到期提醒'));
   await tester.pumpAndSettle();
   await tester.tap(find.widgetWithText(SwitchListTile, '启用提醒'));

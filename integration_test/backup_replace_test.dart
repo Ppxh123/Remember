@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:remember/app/local_preferences.dart';
 import 'package:remember/backup/backup_format.dart';
 import 'package:remember/backup/backup_importer.dart';
 import 'package:remember/backup/backup_snapshot.dart';
@@ -33,6 +34,9 @@ void main() {
     final newPhoto = Uint8List.fromList([2, 3, 5, 7]);
     final oldCiphertext = Uint8List.fromList(List.filled(48, 17));
     await _addRecords(target, '旧', oldPhoto);
+    final oldId = (await target.read()).single.id!;
+    await target.writeDatePins((ids: [oldId], manual: true));
+    await target.writePreference(appearancePreference, 'dark');
     await target.addCredentialCiphertext(oldCiphertext);
     await target.writeTimeZone(AppTimeZone.device);
     await _addRecords(source, '新', newPhoto);
@@ -92,6 +96,7 @@ void main() {
     expect(await target.readItemPhotos(oldItem.id), [oldPhoto]);
     expect(await target.readCredentialCiphertexts(), [oldCiphertext]);
     expect(await target.readTimeZone(), AppTimeZone.device);
+    expect((await target.readDatePins()).ids, [oldId]);
     final oldReminder = (await target.readReminders()).single;
     expect(oldReminder.key, (scope: ReminderScope.date, id: oldDate.id));
     expect(oldReminder.options.hour, 11);
@@ -108,6 +113,8 @@ void main() {
     expect(await target.readItemPhotos(newItem.id), [newPhoto]);
     expect(await target.readCredentialCiphertexts(), isEmpty);
     expect(await target.readTimeZone(), AppTimeZone.beijing);
+    expect((await target.readDatePins()).ids, isEmpty);
+    expect(await target.readPreference(appearancePreference), 'dark');
     final newReminder = (await target.readReminders()).single;
     expect(newReminder.key, (scope: ReminderScope.date, id: newDate.id));
     expect(newReminder.options.hour, 8);

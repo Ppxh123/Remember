@@ -35,3 +35,9 @@ abstract interface class ItemEntries {
   Future<void> updateItemExpiry(int itemId, ItemExpiry? expiry);
   Future<List<Uint8List>> readItemPhotos(int itemId);
 }
+
+abstract interface class ItemEditor {
+  Future<Uint8List?> readItemCover(int id);
+  Future<void> updateItem(int id, ItemDraft draft);
+  Future<void> deleteItem(int id);
+}

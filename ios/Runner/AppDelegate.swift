@@ -1,4 +1,5 @@
 import Flutter
+import Photos
 import UIKit
 import UserNotifications
 
@@ -20,6 +21,28 @@ import UserNotifications
     let messenger = engineBridge.applicationRegistrar.messenger()
     vault.register(messenger)
     backupDestination.register(messenger)
+    FlutterMethodChannel(
+      name: "io.github.ppxh123.remember/share_card",
+      binaryMessenger: messenger
+    ).setMethodCallHandler { [weak self] call, result in
+      guard let self else {
+        result(FlutterError(code: "activity_closed", message: nil, details: nil))
+        return
+      }
+      guard call.method == "share" || call.method == "save" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      guard let png = (call.arguments as? FlutterStandardTypedData)?.data, !png.isEmpty else {
+        result(FlutterError(code: "invalid_image", message: nil, details: nil))
+        return
+      }
+      if call.method == "share" {
+        self.presentShareCard(png, result: result)
+      } else {
+        self.saveShareCard(png, result: result)
+      }
+    }
 
     let storage = FlutterMethodChannel(
       name: "io.github.ppxh123.remember/storage",
@@ -92,6 +115,72 @@ import UserNotifications
       name: "io.github.ppxh123.remember/clock_changes",
       binaryMessenger: messenger
     ).setStreamHandler(ClockChanges())
+  }
+
+  private func presentShareCard(_ png: Data, result: @escaping FlutterResult) {
+    let window = UIApplication.shared.connectedScenes
+      .compactMap { $0 as? UIWindowScene }
+      .filter { $0.activationState == .foregroundActive }
+      .flatMap { $0.windows }
+      .first { $0.isKeyWindow }
+    guard var presenter = window?.rootViewController else {
+      result(FlutterError(code: "share_unavailable", message: nil, details: nil))
+      return
+    }
+    while let next = presenter.presentedViewController { presenter = next }
+    let location = FileManager.default.temporaryDirectory
+      .appendingPathComponent("Remember-\(UUID().uuidString).png")
+    do {
+      try png.write(to: location, options: .atomic)
+      let share = UIActivityViewController(activityItems: [location], applicationActivities: nil)
+      share.popoverPresentationController?.sourceView = presenter.view
+      share.popoverPresentationController?.sourceRect = CGRect(
+        x: presenter.view.bounds.midX, y: presenter.view.bounds.midY, width: 1, height: 1
+      )
+      share.completionWithItemsHandler = { _, _, _, error in
+        try? FileManager.default.removeItem(at: location)
+        if error != nil {
+          result(FlutterError(code: "share_unavailable", message: nil, details: nil))
+        } else {
+          result(nil)
+        }
+      }
+      presenter.present(share, animated: true)
+    } catch {
+      result(FlutterError(code: "image_write_failed", message: nil, details: nil))
+    }
+  }
+
+  private func saveShareCard(_ png: Data, result: @escaping FlutterResult) {
+    func save() {
+      PHPhotoLibrary.shared().performChanges {
+        let request = PHAssetCreationRequest.forAsset()
+        let options = PHAssetResourceCreationOptions()
+        options.originalFilename = "Remember-\(UUID().uuidString).png"
+        request.addResource(with: .photo, data: png, options: options)
+      } completionHandler: { success, _ in
+        DispatchQueue.main.async {
+          if success {
+            result(nil)
+          } else {
+            result(FlutterError(code: "image_write_failed", message: nil, details: nil))
+          }
+        }
+      }
+    }
+    if #available(iOS 14.0, *) {
+      PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+        DispatchQueue.main.async {
+          if status == .authorized || status == .limited {
+            save()
+          } else {
+            result(FlutterError(code: "photos_denied", message: nil, details: nil))
+          }
+        }
+      }
+    } else {
+      save()
+    }
   }
 }
 

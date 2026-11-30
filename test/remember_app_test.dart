@@ -14,6 +14,37 @@ import 'package:remember/reminders/reminders.dart';
 import 'package:remember/vault/credential_vault.dart';
 
 void main() {
+  testWidgets('窄屏放大字号时可操作设置，键盘显示时收起导航', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 640);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.8;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetViewInsets);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: _MemoryDateEntries(),
+        items: const _EmptyItems(),
+        timeZones: _MemoryTimeZones(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ListTile, '应用外观').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.widgetWithText(NavigationDestination, '日期'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('搜索日期'));
+    tester.view.viewInsets = const FakeViewPadding(bottom: 250);
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(TextField).hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   test('清除到期日与已开始的提醒保存串行，清除后没有残留计划', () async {
     final items = _ReminderItems();
     final records = _MemoryReminders();
@@ -84,6 +115,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('设置到期提醒'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('设置到期提醒'));
     await tester.tap(find.text('设置到期提醒'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(SwitchListTile, '启用提醒'));
@@ -248,6 +280,11 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    final date = _dateRowText('取件');
+    await tester.ensureVisible(date);
+    await tester.tap(date);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('设置提醒'));
     await tester.tap(find.text('设置提醒'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(SwitchListTile, '启用提醒'));
@@ -306,7 +343,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('添加日期'));
+    await tester.tap(find.byTooltip('添加日期'));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
     await tester.pumpAndSettle();
@@ -325,8 +362,8 @@ void main() {
 
     expect(find.text('生日 · 农历'), findsOneWidget);
     expect(find.text('原始日期 2023年闰二月初十'), findsOneWidget);
-    expect(find.text('2023年3月31日星期五'), findsOneWidget);
-    expect(find.text('今天'), findsOneWidget);
+    expect(_dateRowText('2023年3月31日星期五'), findsOneWidget);
+    expect(_dateRowText('今天'), findsOneWidget);
   });
 
   testWidgets('超出农历录入范围时要求重新选择日期', (tester) async {
@@ -339,7 +376,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('添加日期'));
+    await tester.tap(find.byTooltip('添加日期'));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
     await tester.pumpAndSettle();
@@ -369,7 +406,7 @@ void main() {
     await tester.pumpAndSettle();
 
     for (final (type, title) in [('生日', '妈妈生日'), ('纪念日', '结婚纪念日')]) {
-      await tester.tap(find.text('添加日期'));
+      await tester.tap(find.byTooltip('添加日期'));
       await tester.pumpAndSettle();
       await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
       await tester.pumpAndSettle();
@@ -378,11 +415,11 @@ void main() {
       await tester.enterText(find.byType(TextFormField), title);
       await tester.tap(find.text('保存'));
       await tester.pumpAndSettle();
-      expect(find.text(title), findsOneWidget);
+      expect(_dateRowText(title), findsOneWidget);
       expect(find.text('$type · 公历'), findsOneWidget);
     }
 
-    expect(find.text('今天'), findsNWidgets(2));
+    expect(_dateRowText('今天'), findsNWidgets(2));
   });
 
   testWidgets('公历二月二十九日平年取月末并在闰年还原', (tester) async {
@@ -412,8 +449,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('原始日期 2024年2月29日星期四'), findsOneWidget);
-      expect(find.text(expectedDate), findsOneWidget);
-      expect(find.text(countdown), findsOneWidget);
+      expect(_dateRowText(expectedDate), findsOneWidget);
+      expect(_dateRowText(countdown), findsOneWidget);
     }
   });
 
@@ -428,9 +465,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('北京时间'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('设置'));
+    await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
     await tester.pumpAndSettle();
-    expect(find.text('应用时区'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ListTile, '应用时区'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(SimpleDialog, '应用时区'), findsOneWidget);
     expect(find.text('跟随手机时区'), findsOneWidget);
   });
 
@@ -469,9 +508,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final originalDate = find.text('2026年11月20日星期五');
+    final originalDate = _dateRowText('2026年11月20日星期五');
     expect(originalDate, findsOneWidget);
-    expect(find.text('今天'), findsOneWidget);
+    expect(_dateRowText('今天'), findsOneWidget);
 
     await _chooseTimeZone(tester, '跟随手机时区');
     expect(find.text('还有 1 天'), findsOneWidget);
@@ -480,7 +519,7 @@ void main() {
     deviceOffset = const Duration(hours: 9);
     changes.add(null);
     await tester.pumpAndSettle();
-    expect(find.text('今天'), findsOneWidget);
+    expect(_dateRowText('今天'), findsOneWidget);
 
     deviceOffset = Duration.zero;
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -489,15 +528,15 @@ void main() {
     expect(find.text('还有 1 天'), findsOneWidget);
 
     await _chooseTimeZone(tester, '北京时间');
-    expect(find.text('今天'), findsOneWidget);
+    expect(_dateRowText('今天'), findsOneWidget);
     expect(originalDate, findsOneWidget);
 
     changes.add(null);
     await tester.pumpAndSettle();
-    expect(find.text('今天'), findsOneWidget);
+    expect(_dateRowText('今天'), findsOneWidget);
   });
 
-  testWidgets('打开应用直接进入日期页，并可切换三个入口', (tester) async {
+  testWidgets('打开应用直接进入日期页，并可切换四个入口', (tester) async {
     await tester.pumpWidget(
       MainApp(
         dateEntries: _MemoryDateEntries(),
@@ -507,14 +546,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('莫忘'), findsOneWidget);
+    expect(find.byTooltip('添加日期'), findsOneWidget);
     expect(find.text('还没有日期条目'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(NavigationDestination, '物品'));
     await tester.pumpAndSettle();
     expect(find.text('还没有物品记录'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(NavigationDestination, '凭据保险箱'));
+    await tester.tap(find.widgetWithText(NavigationDestination, '保险箱'));
     await tester.pumpAndSettle();
     expect(find.text('保险箱已上锁'), findsOneWidget);
     expect(find.text('验证身份'), findsOneWidget);
@@ -554,10 +593,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final tab = find.widgetWithText(NavigationDestination, '凭据保险箱');
+    final tab = find.widgetWithText(NavigationDestination, '保险箱');
     final unlock = find.text('验证身份');
     final locked = find.text('保险箱已上锁');
-    final add = find.text('添加凭据');
+    final add = find.byTooltip('添加凭据');
     await tester.tap(tab);
     await tester.pumpAndSettle();
     await tester.tap(unlock);
@@ -586,6 +625,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(add, findsOneWidget);
     expect(find.text('测试服务'), findsOneWidget);
+    await tester.tap(find.text('测试服务'));
+    await tester.pumpAndSettle();
+    expect(find.text('虚构密码'), findsNothing);
+    await tester.tap(find.byTooltip('显示密码'));
+    await tester.pumpAndSettle();
+    expect(find.text('虚构密码'), findsOneWidget);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
@@ -609,7 +654,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('添加日期'));
+    await tester.tap(find.byTooltip('添加日期'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField), '搬家');
     await tester.tap(find.text('目标日期'));
@@ -620,17 +665,17 @@ void main() {
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
 
-    expect(find.text('搬家'), findsOneWidget);
+    expect(_dateRowText('搬家'), findsOneWidget);
     expect(find.text('还有 1 天'), findsOneWidget);
 
     now = DateTime.utc(2026, 11, 19, 16);
     await tester.pump(const Duration(minutes: 5));
-    expect(find.text('今天'), findsOneWidget);
+    expect(_dateRowText('今天'), findsOneWidget);
 
     now = DateTime.utc(2026, 11, 20, 16);
     await tester.pump(const Duration(days: 1));
     expect(find.text('已过 1 天'), findsOneWidget);
-    expect(find.text('搬家'), findsOneWidget);
+    expect(_dateRowText('搬家'), findsOneWidget);
   });
 }
 
@@ -649,11 +694,15 @@ class _StoredCredentialFixture implements CredentialCiphertextStore {
 }
 
 Future<void> _chooseTimeZone(WidgetTester tester, String label) async {
-  await tester.tap(find.byTooltip('设置'));
+  await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(ListTile, '应用时区'));
   await tester.pumpAndSettle();
   await tester.tap(
     find.descendant(of: find.byType(SimpleDialog), matching: find.text(label)),
   );
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(NavigationDestination, '日期'));
   await tester.pumpAndSettle();
 }
 
@@ -756,3 +805,6 @@ class _ReminderItems implements ItemEntries {
   @override
   Future<List<Uint8List>> readItemPhotos(int itemId) async => [];
 }
+
+Finder _dateRowText(String value) =>
+    find.descendant(of: find.byType(ListTile), matching: find.text(value));

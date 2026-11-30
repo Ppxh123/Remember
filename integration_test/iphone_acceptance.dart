@@ -14,6 +14,7 @@ import 'item_reminders_test.dart' as item_reminders;
 import 'items_test.dart' as items;
 import 'lunar_dates_test.dart' as lunar_dates;
 import 'native_reminder_test.dart' as native_reminders;
+import 'ui_redesign_test.dart' as ui_redesign;
 
 void main() {
   const verifying =
@@ -51,4 +52,5 @@ void main() {
   backup_restore.main();
   backup_replace.main();
   backup_portability.main();
+  ui_redesign.main();
 }

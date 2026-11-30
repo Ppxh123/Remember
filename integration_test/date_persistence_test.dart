@@ -35,20 +35,24 @@ void main() {
 
     expect(find.text('还没有日期条目'), findsOneWidget);
     expect(find.text('北京时间'), findsOneWidget);
-    await tester.tap(find.byTooltip('设置'));
+    await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, '应用时区'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('跟随手机时区'));
     await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(NavigationDestination, '日期'));
+    await tester.pumpAndSettle();
     expect(find.text('跟随手机时区'), findsOneWidget);
 
-    await tester.tap(find.text('添加日期'));
+    await tester.tap(find.byTooltip('添加日期'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField), '搬家');
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
 
-    expect(find.text('搬家'), findsOneWidget);
-    expect(find.text('今天'), findsOneWidget);
+    expect(_dateRowText('搬家'), findsOneWidget);
+    expect(_dateRowText('今天'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     await entries.close();
@@ -77,10 +81,13 @@ Future<void> _verifyAfterRestart(
   );
   await tester.pumpAndSettle();
 
-  expect(find.text('搬家'), findsOneWidget);
+  expect(_dateRowText('搬家'), findsOneWidget);
   expect(find.text('已过 1 天'), findsOneWidget);
   expect(find.text('跟随手机时区'), findsOneWidget);
 
   await tester.pumpWidget(const SizedBox.shrink());
   await entries.close();
 }
+
+Finder _dateRowText(String value) =>
+    find.descendant(of: find.byType(ListTile), matching: find.text(value));

@@ -67,7 +67,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('添加物品'));
+    await tester.tap(find.byTooltip('添加物品'));
     await tester.pumpAndSettle();
     expect(find.text('设置到期日'), findsOneWidget);
   });

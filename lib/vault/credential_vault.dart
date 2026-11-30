@@ -3,10 +3,18 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 typedef Credential = ({String service, String account, String password});
+typedef VaultEntry = ({Credential credential, Uint8List ciphertext});
 
 abstract interface class CredentialCiphertextStore {
   Future<List<Uint8List>> readCredentialCiphertexts();
   Future<void> addCredentialCiphertext(Uint8List ciphertext);
+}
+
+abstract interface class CredentialCiphertextEditor {
+  Future<void> changeCredentialCiphertext(
+    Uint8List current,
+    Uint8List? replacement,
+  );
 }
 
 enum VaultIssue { noDeviceLock, cancelled, unavailable }
@@ -46,7 +54,14 @@ final class VaultSession {
   bool _locked = false;
 
   Future<List<Credential>> read({Iterable<Uint8List>? ciphertexts}) async {
-    final credentials = <Credential>[];
+    final entries = await readEntries(ciphertexts: ciphertexts);
+    return entries.map((entry) => entry.credential).toList();
+  }
+
+  Future<List<VaultEntry>> readEntries({
+    Iterable<Uint8List>? ciphertexts,
+  }) async {
+    final entries = <VaultEntry>[];
     for (final ciphertext
         in ciphertexts ?? await _store.readCredentialCiphertexts()) {
       // Platform channel buffers can be read-only. Only clear the local copy.
@@ -55,17 +70,35 @@ final class VaultSession {
       );
       try {
         final fields = jsonDecode(utf8.decode(plaintext)) as List<Object?>;
-        credentials.add((
-          service: fields[0] as String,
-          account: fields[1] as String,
-          password: fields[2] as String,
+        entries.add((
+          credential: (
+            service: fields[0] as String,
+            account: fields[1] as String,
+            password: fields[2] as String,
+          ),
+          ciphertext: ciphertext,
         ));
       } finally {
         plaintext.fillRange(0, plaintext.length, 0);
       }
     }
     _requireUnlocked();
-    return credentials;
+    return entries;
+  }
+
+  bool get canEdit => _store is CredentialCiphertextEditor;
+
+  Future<void> change(VaultEntry entry, Credential? credential) async {
+    final store = _store;
+    if (store is! CredentialCiphertextEditor) {
+      throw StateError('Vault is read-only');
+    }
+    final replacement = credential == null ? null : await encrypt(credential);
+    _requireUnlocked();
+    await (store as CredentialCiphertextEditor).changeCredentialCiphertext(
+      entry.ciphertext,
+      replacement,
+    );
   }
 
   Future<void> add(Credential credential) async {

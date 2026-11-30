@@ -1,16 +1,107 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../app/remember_theme.dart';
 import '../vault/credential_vault.dart';
 import 'backup_exporter.dart';
 import 'backup_importer.dart';
 import 'restore_page.dart';
 
-class BackupPage extends StatefulWidget {
-  const BackupPage({super.key, required this.exporter, this.importer});
+class BackupHomePage extends StatelessWidget {
+  const BackupHomePage({required this.exporter, this.importer, super.key});
 
   final BackupExporter exporter;
   final BackupImporter? importer;
+
+  Future<void> _openExport(BuildContext context) =>
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (_) => BackupPage(exporter: exporter)),
+      );
+
+  Future<void> _openRestore(
+    BuildContext context,
+    BackupImporter importer,
+  ) async {
+    final restored = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) =>
+            RestorePage(importer: importer, openExport: _openExport),
+      ),
+    );
+    if (restored == true && context.mounted) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final restore = importer;
+    return Scaffold(
+      appBar: AppBar(title: const Text('备份与恢复')),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 620),
+            child: ListView(
+              padding: pagePadding,
+              children: [
+                const PageHeading(
+                  '备份与恢复',
+                  caption: Text('在 Android 和 iPhone 之间迁移数据'),
+                ),
+                const SizedBox(height: 16),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.lock_outline, size: 30),
+                        const SizedBox(height: 12),
+                        Text(
+                          '加密备份',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          '备份包含日期条目、物品记录及照片和账号凭据。请妥善保管 .remember 文件与备份口令。',
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Card(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const Icon(Icons.upload_outlined),
+                        title: const Text('导出加密备份'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _openExport(context),
+                      ),
+                      if (restore != null) const Divider(height: 1, indent: 54),
+                      if (restore != null)
+                        ListTile(
+                          leading: const Icon(Icons.restore),
+                          title: const Text('从备份恢复'),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => _openRestore(context, restore),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class BackupPage extends StatefulWidget {
+  const BackupPage({super.key, required this.exporter});
+
+  final BackupExporter exporter;
 
   @override
   State<BackupPage> createState() => _BackupPageState();
@@ -73,13 +164,13 @@ class _BackupPageState extends State<BackupPage> {
   Widget build(BuildContext context) => PopScope(
     canPop: !_exporting,
     child: Scaffold(
-      appBar: AppBar(title: Text(widget.importer == null ? '导出当前数据' : '备份与恢复')),
+      appBar: AppBar(title: const Text('导出当前数据')),
       body: SafeArea(
         top: false,
         child: Form(
           key: _form,
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: pagePadding,
             children: [
               const Text('备份包含日期、物品照片和账号凭据。恢复时需要这份文件和备份口令。'),
               const SizedBox(height: 8),
@@ -105,37 +196,6 @@ class _BackupPageState extends State<BackupPage> {
                   padding: const EdgeInsets.only(top: 12),
                   child: Semantics(liveRegion: true, child: Text(message)),
                 ),
-              if (widget.importer case final importer?) ...[
-                const Divider(height: 32),
-                OutlinedButton.icon(
-                  onPressed: _exporting
-                      ? null
-                      : () async {
-                          final restored = await Navigator.of(context)
-                              .push<bool>(
-                                MaterialPageRoute(
-                                  builder: (_) => RestorePage(
-                                    importer: importer,
-                                    openExport: (context) async {
-                                      await Navigator.of(context).push<void>(
-                                        MaterialPageRoute(
-                                          builder: (_) => BackupPage(
-                                            exporter: widget.exporter,
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              );
-                          if (context.mounted && restored == true) {
-                            Navigator.of(context).pop(true);
-                          }
-                        },
-                  icon: const Icon(Icons.restore_rounded),
-                  label: const Text('从备份恢复'),
-                ),
-              ],
             ],
           ),
         ),

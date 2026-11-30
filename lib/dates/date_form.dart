@@ -1,14 +1,21 @@
 import 'package:flutter/material.dart';
 
+import '../app/remember_theme.dart';
 import 'date_entries.dart';
 import 'lunar_date.dart';
 import 'lunar_date_dialog.dart';
 
 class DateForm extends StatefulWidget {
-  const DateForm({required this.today, required this.save, super.key});
+  const DateForm({
+    required this.today,
+    required this.save,
+    this.initial,
+    super.key,
+  });
 
   final DateTime today;
   final Future<void> Function(DateEntry entry) save;
+  final DateEntry? initial;
 
   @override
   State<DateForm> createState() => _DateFormState();
@@ -16,11 +23,12 @@ class DateForm extends StatefulWidget {
 
 class _DateFormState extends State<DateForm> {
   final _form = GlobalKey<FormState>();
-  final _title = TextEditingController();
-  late DateTime _targetDate = widget.today;
-  DateEntryType _type = DateEntryType.oneTime;
-  DateEntryCalendar _calendar = DateEntryCalendar.gregorian;
-  LunarDate? _lunarDate;
+  late final _title = TextEditingController(text: widget.initial?.title);
+  late DateTime _targetDate = widget.initial?.targetDate ?? widget.today;
+  late DateEntryType _type = widget.initial?.type ?? DateEntryType.oneTime;
+  late DateEntryCalendar _calendar =
+      widget.initial?.calendar ?? DateEntryCalendar.gregorian;
+  late LunarDate? _lunarDate = widget.initial?.lunarDate;
   bool _saving = false;
   bool _saveFailed = false;
 
@@ -104,7 +112,7 @@ class _DateFormState extends State<DateForm> {
     return PopScope(
       canPop: !_saving,
       child: Scaffold(
-        appBar: AppBar(title: const Text('添加日期')),
+        appBar: AppBar(title: Text(widget.initial == null ? '添加日期' : '编辑日期')),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -112,26 +120,20 @@ class _DateFormState extends State<DateForm> {
               child: Form(
                 key: _form,
                 child: ListView(
-                  padding: const EdgeInsets.all(20),
+                  padding: pagePadding,
                   children: [
                     TextFormField(
                       controller: _title,
                       enabled: !_saving,
                       textInputAction: TextInputAction.done,
-                      decoration: const InputDecoration(
-                        labelText: '日期名称',
-                        border: OutlineInputBorder(),
-                      ),
+                      decoration: const InputDecoration(labelText: '日期名称'),
                       validator: (value) =>
                           (value?.trim().isEmpty ?? true) ? '请输入日期名称' : null,
                     ),
                     const SizedBox(height: 16),
                     DropdownButtonFormField<DateEntryType>(
                       initialValue: _type,
-                      decoration: const InputDecoration(
-                        labelText: '条目类型',
-                        border: OutlineInputBorder(),
-                      ),
+                      decoration: const InputDecoration(labelText: '条目类型'),
                       items: [
                         for (final type in DateEntryType.values)
                           DropdownMenuItem(
@@ -155,10 +157,7 @@ class _DateFormState extends State<DateForm> {
                     if (_type.repeats) ...[
                       DropdownButtonFormField<DateEntryCalendar>(
                         initialValue: _calendar,
-                        decoration: const InputDecoration(
-                          labelText: '历法',
-                          border: OutlineInputBorder(),
-                        ),
+                        decoration: const InputDecoration(labelText: '历法'),
                         items: [
                           for (final calendar in DateEntryCalendar.values)
                             DropdownMenuItem(

@@ -24,6 +24,8 @@ appId: io.github.ppxh123.remember
 - tapOn: "(?s)物品.*第 2 个标签.*"
 - tapOn: ".*Gallery acceptance.*"
 - assertVisible: "物品照片 1"
-- scrollUntilVisible:
-    element: "物品照片 2"
-    direction: DOWN
+- swipe:
+    direction: LEFT
+    from:
+      text: "物品照片 1"
+- assertVisible: "物品照片 2"

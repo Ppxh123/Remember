@@ -28,7 +28,7 @@ void main() {
       await _addEntry(tester, type: '纪念日', title: '相识纪念日');
       expect(find.text('生日 · 公历'), findsOneWidget);
       expect(find.text('纪念日 · 公历'), findsOneWidget);
-      expect(find.text('今天'), findsNWidgets(2));
+      expect(_dateRowText('今天'), findsNWidgets(2));
     } else {
       expect(phase, 'verify');
       expect(
@@ -37,17 +37,17 @@ void main() {
         reason: 'Use the run ID from the save phase',
       );
       await _openApp(tester, store, DateTime.utc(2026, 3, 1));
-      expect(find.text('母亲生日'), findsOneWidget);
-      expect(find.text('相识纪念日'), findsOneWidget);
+      expect(_dateRowText('母亲生日'), findsOneWidget);
+      expect(_dateRowText('相识纪念日'), findsOneWidget);
       expect(find.text('生日 · 公历'), findsOneWidget);
       expect(find.text('纪念日 · 公历'), findsOneWidget);
       expect(find.text('原始日期 2026年2月28日星期六'), findsNWidgets(2));
-      expect(find.text('2027年2月28日星期日'), findsNWidgets(2));
+      expect(_dateRowText('2027年2月28日星期日'), findsNWidgets(2));
       expect(find.text('还有 364 天'), findsNWidgets(2));
     }
     if (Platform.isAndroid) {
       expect(find.text('升级前的一次性日期'), findsOneWidget);
-      expect(find.text('2026年2月27日星期五'), findsOneWidget);
+      expect(_dateRowText('2026年2月27日星期五'), findsOneWidget);
     }
     await tester.pumpWidget(const SizedBox.shrink());
     await store.close();
@@ -70,7 +70,7 @@ Future<void> _addEntry(
   required String type,
   required String title,
 }) async {
-  await tester.tap(find.text('添加日期'));
+  await tester.tap(find.byTooltip('添加日期'));
   await tester.pumpAndSettle();
   await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
   await tester.pumpAndSettle();
@@ -104,3 +104,6 @@ Future<void> _createOldDatabase(String name) async {
   );
   await db.close();
 }
+
+Finder _dateRowText(String value) =>
+    find.descendant(of: find.byType(ListTile), matching: find.text(value));

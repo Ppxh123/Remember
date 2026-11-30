@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import '../app/remember_theme.dart';
 import 'item_entries.dart';
 import 'item_expiry.dart';
 import 'item_expiry_dialog.dart';
@@ -13,12 +14,18 @@ class ItemForm extends StatefulWidget {
     required this.today,
     required this.entries,
     required this.pickPhotos,
+    this.initial,
+    this.initialPhotos = const [],
+    this.update,
     super.key,
   });
 
   final DateTime today;
   final ItemEntries entries;
   final PickItemPhotos pickPhotos;
+  final ItemEntry? initial;
+  final List<Uint8List> initialPhotos;
+  final Future<void> Function(ItemDraft)? update;
 
   @override
   State<ItemForm> createState() => _ItemFormState();
@@ -26,17 +33,17 @@ class ItemForm extends StatefulWidget {
 
 class _ItemFormState extends State<ItemForm> {
   final _form = GlobalKey<FormState>();
-  final _name = TextEditingController();
-  final _photos = <Uint8List>[];
-  DateTime? _purchasedOn;
-  ItemExpiry? _expiry;
-  bool _busy = true;
+  late final _name = TextEditingController(text: widget.initial?.name);
+  late final _photos = List<Uint8List>.of(widget.initialPhotos);
+  late DateTime? _purchasedOn = widget.initial?.purchasedOn;
+  late ItemExpiry? _expiry = widget.initial?.expiry;
+  late bool _busy = widget.initial == null;
   String? _error;
 
   @override
   void initState() {
     super.initState();
-    unawaited(_recoverPhotos());
+    if (widget.initial == null) unawaited(_recoverPhotos());
   }
 
   Future<void> _recoverPhotos() async {
@@ -106,7 +113,7 @@ class _ItemFormState extends State<ItemForm> {
       _error = null;
     });
     try {
-      await widget.entries.addItem(
+      await (widget.update ?? widget.entries.addItem)(
         ItemDraft(
           name: _name.text.trim(),
           purchasedOn: _purchasedOn,
@@ -131,7 +138,7 @@ class _ItemFormState extends State<ItemForm> {
     return PopScope(
       canPop: !_busy,
       child: Scaffold(
-        appBar: AppBar(title: const Text('添加物品')),
+        appBar: AppBar(title: Text(widget.initial == null ? '添加物品' : '编辑物品')),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -139,15 +146,12 @@ class _ItemFormState extends State<ItemForm> {
               child: Form(
                 key: _form,
                 child: ListView(
-                  padding: const EdgeInsets.all(20),
+                  padding: pagePadding,
                   children: [
                     TextFormField(
                       controller: _name,
                       enabled: !_busy,
-                      decoration: const InputDecoration(
-                        labelText: '物品名称',
-                        border: OutlineInputBorder(),
-                      ),
+                      decoration: const InputDecoration(labelText: '物品名称'),
                       validator: (text) => text == null || text.trim().isEmpty
                           ? '请输入物品名称'
                           : null,

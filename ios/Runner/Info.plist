@@ -53,6 +53,8 @@
 	<string>用于为物品记录拍照。</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>用于从相册选择要保存到物品记录的照片。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>用于将莫忘分享卡片保存到系统相册。</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

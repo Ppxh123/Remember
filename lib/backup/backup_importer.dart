@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:sqflite/sqflite.dart';
 
+import '../dates/date_entries.dart';
 import '../storage/open_remember_database.dart';
 import '../vault/credential_vault.dart';
 import 'backup_exporter.dart';
@@ -105,8 +106,8 @@ final class BackupImporter {
             await _insertRows(transaction, 'reminders', records.reminders);
             await transaction.delete(
               'app_settings',
-              where: 'key = ?',
-              whereArgs: ['time_zone'],
+              where: 'key IN (?, ?)',
+              whereArgs: ['time_zone', datePinsPreference],
             );
             if (records.timeZone case final zone?) {
               await transaction.insert('app_settings', {
@@ -180,7 +181,7 @@ Future<bool> _hasData(DatabaseExecutor database) async {
   final rows = await database.rawQuery('''
     SELECT EXISTS(SELECT 1 FROM date_entries)
         OR EXISTS(SELECT 1 FROM items)
-        OR EXISTS(SELECT 1 FROM app_settings)
+        OR EXISTS(SELECT 1 FROM app_settings WHERE key = 'time_zone')
         OR EXISTS(SELECT 1 FROM reminders)
         OR EXISTS(SELECT 1 FROM credential_vault) AS has_data
   ''');

@@ -17,6 +17,7 @@ void main() {
     MainApp(
       dateEntries: database,
       items: database,
+      preferences: database,
       vault: vault,
       backupExporter: BackupExporter(
         source: BackupSource(database.databaseName),

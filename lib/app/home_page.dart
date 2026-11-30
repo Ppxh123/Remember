@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../backup/backup_exporter.dart';
 import '../backup/backup_importer.dart';
@@ -15,6 +16,8 @@ import '../reminders/reminders.dart';
 import '../vault/credential_vault.dart';
 import '../vault/vault_page.dart';
 import 'app_calendar.dart';
+import 'remember_theme.dart';
+import 'settings_page.dart';
 import 'time_zone_dialog.dart';
 
 class HomePage extends StatefulWidget {
@@ -31,6 +34,10 @@ class HomePage extends StatefulWidget {
     required this.now,
     required this.deviceDayAt,
     required this.deviceTimeChanges,
+    required this.mode,
+    required this.warningDays,
+    this.changeMode,
+    this.changeWarning,
   });
 
   final DateEntries entries;
@@ -44,6 +51,10 @@ class HomePage extends StatefulWidget {
   final DeviceDayAt deviceDayAt;
   final Stream<void> deviceTimeChanges;
   final DateTime Function() now;
+  final ThemeMode mode;
+  final int warningDays;
+  final Future<void> Function(ThemeMode)? changeMode;
+  final Future<void> Function(int)? changeWarning;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -118,12 +129,17 @@ class _HomePageState extends State<HomePage> {
     try {
       final restored = await Navigator.of(context).push<bool>(
         MaterialPageRoute(
-          builder: (context) =>
-              BackupPage(exporter: exporter, importer: widget.backupImporter),
+          builder: (context) => BackupHomePage(
+            exporter: exporter,
+            importer: widget.backupImporter,
+          ),
         ),
       );
       if (mounted && restored == true) {
-        setState(() => _dataRevision++);
+        setState(() {
+          _dataRevision++;
+          _index = 0;
+        });
         await _calendar.load();
         var message = '备份已恢复';
         try {
@@ -145,6 +161,40 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  Future<void> _choosePreference<T>(
+    String title,
+    Iterable<T> choices,
+    T selected,
+    String Function(T) label,
+    Future<void> Function(T)? save,
+  ) async {
+    if (save == null) return;
+    final value = await showDialog<T>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(title),
+        children: [
+          for (final choice in choices)
+            ListTile(
+              title: Text(label(choice)),
+              trailing: choice == selected ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.of(context).pop(choice),
+            ),
+        ],
+      ),
+    );
+    if (value == null || value == selected || !mounted) return;
+    try {
+      await save(value);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('保存设置失败，请重试')));
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: _calendar,
@@ -153,6 +203,8 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildHome() {
     final current = _calendar.current;
+    final exporter = widget.backupExporter;
+    final keyboardVisible = MediaQuery.viewInsetsOf(context).bottom > 0;
     final pages = [
       if (current != null)
         DatePage(
@@ -178,6 +230,7 @@ class _HomePageState extends State<HomePage> {
           reminders: widget.reminders,
           today: current.today,
           pickPhotos: widget.pickPhotos,
+          warningDays: widget.warningDays,
         )
       else
         const SizedBox.shrink(),
@@ -185,51 +238,49 @@ class _HomePageState extends State<HomePage> {
         VaultPage(vault: widget.vault)
       else
         const SizedBox.shrink(),
+      SettingsPage(
+        mode: widget.mode,
+        warningDays: widget.warningDays,
+        zone: _calendar.timeZone,
+        onAppearance: () => _choosePreference(
+          '应用外观',
+          ThemeMode.values,
+          widget.mode,
+          SettingsPage.appearanceLabel,
+          widget.changeMode,
+        ),
+        onWarning: () => _choosePreference(
+          '到期预警',
+          [1, 3, 7, 14, 30, 60, 90],
+          widget.warningDays,
+          (days) => '$days 天',
+          widget.changeWarning,
+        ),
+        onZone: _calendar.timeZone == null || _choosingTimeZone
+            ? null
+            : _openSettings,
+        onBackup: exporter == null || _openingBackup
+            ? null
+            : () => _openBackup(exporter),
+      ),
     ];
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('莫忘'),
-        actions: [
-          if (widget.backupExporter case final exporter?)
-            IconButton(
-              tooltip: '备份与恢复',
-              onPressed: _openingBackup ? null : () => _openBackup(exporter),
-              icon: const Icon(Icons.settings_backup_restore_rounded),
-            ),
-          IconButton(
-            tooltip: '设置',
-            onPressed: _calendar.timeZone == null || _choosingTimeZone
-                ? null
-                : _openSettings,
-            icon: const Icon(Icons.settings_outlined),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        top: false,
-        child: IndexedStack(index: _index, children: pages),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (index) => setState(() => _index = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.calendar_today_outlined),
-            selectedIcon: Icon(Icons.calendar_today),
-            label: '日期',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined),
-            selectedIcon: Icon(Icons.inventory_2),
-            label: '物品',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.lock_outline_rounded),
-            selectedIcon: Icon(Icons.lock_rounded),
-            label: '凭据保险箱',
-          ),
-        ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: rememberSystemOverlay(Theme.of(context).brightness),
+      child: Scaffold(
+        body: SafeArea(
+          bottom: keyboardVisible,
+          child: IndexedStack(index: _index, children: pages),
+        ),
+        bottomNavigationBar: keyboardVisible
+            ? null
+            : GlassNavigation(
+                index: _index,
+                onSelect: (index) {
+                  FocusManager.instance.primaryFocus?.unfocus();
+                  setState(() => _index = index);
+                },
+              ),
       ),
     );
   }

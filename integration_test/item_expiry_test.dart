@@ -47,9 +47,13 @@ void main() {
       expect(find.text('已过期 1 天'), findsOneWidget);
       expect(find.text('直填物品'), findsOneWidget);
 
-      await tester.tap(find.byTooltip('设置'));
+      await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ListTile, '应用时区'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('跟随手机时区'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(NavigationDestination, '物品'));
       await tester.pumpAndSettle();
       expect(find.text('今日到期'), findsOneWidget);
 
@@ -69,9 +73,10 @@ Future<void> _addItem(
   String name, {
   required bool calculate,
 }) async {
-  await tester.tap(find.text('添加物品'));
+  await tester.tap(find.byTooltip('添加物品'));
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextFormField), name);
+  await tester.ensureVisible(find.text('设置到期日'));
   await tester.tap(find.text('设置到期日'));
   await tester.pumpAndSettle();
   if (calculate) {

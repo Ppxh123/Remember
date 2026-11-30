@@ -54,23 +54,23 @@ void main() {
       await tester.tap(find.text('保存'));
       await tester.pumpAndSettle();
 
-      expect(find.text('2023年3月31日星期五'), findsOneWidget);
-      expect(find.text('2023年6月17日星期六'), findsOneWidget);
+      expect(_dateRowText('2023年3月31日星期五'), findsOneWidget);
+      expect(_dateRowText('2023年6月17日星期六'), findsOneWidget);
     } else {
       expect(
         requestedRun,
         isNotEmpty,
         reason: 'Use the run ID from the save phase',
       );
-      expect(find.text('2024年3月19日星期二'), findsOneWidget);
-      expect(find.text('2024年6月5日星期三'), findsOneWidget);
+      expect(_dateRowText('2024年3月19日星期二'), findsOneWidget);
+      expect(_dateRowText('2024年6月5日星期三'), findsOneWidget);
     }
 
-    expect(find.text('闰月生日'), findsOneWidget);
+    expect(_dateRowText('闰月生日'), findsOneWidget);
     expect(find.text('生日 · 农历'), findsOneWidget);
     expect(find.text('原始日期 2023年闰二月初十'), findsOneWidget);
-    expect(find.text('今天'), findsOneWidget);
-    expect(find.text('农历纪念日'), findsOneWidget);
+    expect(_dateRowText('今天'), findsOneWidget);
+    expect(_dateRowText('农历纪念日'), findsOneWidget);
     expect(find.text('纪念日 · 农历'), findsOneWidget);
     expect(find.text('原始日期 2023年四月三十'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -79,7 +79,7 @@ void main() {
 }
 
 Future<void> _beginEntry(WidgetTester tester, String type) async {
-  await tester.tap(find.text('添加日期'));
+  await tester.tap(find.byTooltip('添加日期'));
   await tester.pumpAndSettle();
   await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
   await tester.pumpAndSettle();
@@ -90,3 +90,6 @@ Future<void> _beginEntry(WidgetTester tester, String type) async {
   await tester.tap(find.text('农历').last);
   await tester.pumpAndSettle();
 }
+
+Finder _dateRowText(String value) =>
+    find.descendant(of: find.byType(ListTile), matching: find.text(value));
