@@ -7,9 +7,14 @@ Future<DateTime?> pickGregorianDate(
   BuildContext context, {
   required DateTime initialDate,
   required DateTime today,
+  DateTime? lastDate,
 }) => showRememberSheet<DateTime>(
   context,
-  builder: (_) => _GregorianPicker(initialDate: initialDate, today: today),
+  builder: (_) => _GregorianPicker(
+    initialDate: initialDate,
+    today: today,
+    lastDate: lastDate,
+  ),
 );
 
 class PickerSheet extends StatelessWidget {
@@ -37,9 +42,14 @@ class PickerSheet extends StatelessWidget {
 }
 
 class _GregorianPicker extends StatefulWidget {
-  const _GregorianPicker({required this.initialDate, required this.today});
+  const _GregorianPicker({
+    required this.initialDate,
+    required this.today,
+    this.lastDate,
+  });
   final DateTime initialDate;
   final DateTime today;
+  final DateTime? lastDate;
 
   @override
   State<_GregorianPicker> createState() => _GregorianPickerState();
@@ -47,21 +57,23 @@ class _GregorianPicker extends StatefulWidget {
 
 class _GregorianPickerState extends State<_GregorianPicker> {
   static final _first = DateTime(1);
-  static final _last = DateTime(9999, 12, 31);
-  late DateTime _date = _local(widget.initialDate);
+  late final _last = widget.lastDate == null
+      ? DateTime(9999, 12, 31)
+      : _local(widget.lastDate!);
+  late DateTime _date = _bounded(_local(widget.initialDate));
   int _calendarRevision = 0;
   bool _wheel = false;
 
   DateTime _local(DateTime date) => DateTime(date.year, date.month, date.day);
 
+  DateTime _bounded(DateTime date) => date.isAfter(_last) ? _last : date;
+
   void _changeDate({int? year, int? month, int? day}) {
     final y = year ?? _date.year;
     final m = month ?? _date.month;
     setState(
-      () => _date = DateTime(
-        y,
-        m,
-        (day ?? _date.day).clamp(1, DateTime(y, m + 1, 0).day),
+      () => _date = _bounded(
+        DateTime(y, m, (day ?? _date.day).clamp(1, DateTime(y, m + 1, 0).day)),
       ),
     );
   }
@@ -91,7 +103,7 @@ class _GregorianPickerState extends State<_GregorianPicker> {
                       child: DateWheel(
                         label: '年份',
                         first: 1,
-                        last: 9999,
+                        last: _last.year,
                         value: _date.year,
                         suffix: '年',
                         onChanged: (year) => _changeDate(year: year),
@@ -101,7 +113,7 @@ class _GregorianPickerState extends State<_GregorianPicker> {
                       child: DateWheel(
                         label: '月份',
                         first: 1,
-                        last: 12,
+                        last: _date.year == _last.year ? _last.month : 12,
                         value: _date.month,
                         suffix: '月',
                         onChanged: (month) => _changeDate(month: month),
@@ -111,7 +123,11 @@ class _GregorianPickerState extends State<_GregorianPicker> {
                       child: DateWheel(
                         label: '日期',
                         first: 1,
-                        last: DateTime(_date.year, _date.month + 1, 0).day,
+                        last:
+                            _date.year == _last.year &&
+                                _date.month == _last.month
+                            ? _last.day
+                            : DateTime(_date.year, _date.month + 1, 0).day,
                         value: _date.day,
                         suffix: '日',
                         onChanged: (day) => _changeDate(day: day),
@@ -132,7 +148,7 @@ class _GregorianPickerState extends State<_GregorianPicker> {
           alignment: Alignment.centerRight,
           child: TextButton(
             onPressed: () => setState(() {
-              _date = _local(widget.today);
+              _date = _bounded(_local(widget.today));
               _calendarRevision++;
             }),
             child: const Text('回到今天'),
@@ -202,14 +218,7 @@ class _RememberMonthCalendarState extends State<_RememberMonthCalendar> {
             children: [
               for (var weekday = 0; weekday < 7; weekday++)
                 Expanded(
-                  child: _day(
-                    context,
-                    week * 7 + weekday - leading + 1,
-                    days,
-                    selectMotion: reduced
-                        ? Duration.zero
-                        : const Duration(milliseconds: 150),
-                  ),
+                  child: _day(context, week * 7 + weekday - leading + 1, days),
                 ),
             ],
           ),
@@ -305,12 +314,7 @@ class _RememberMonthCalendarState extends State<_RememberMonthCalendar> {
     );
   }
 
-  Widget _day(
-    BuildContext context,
-    int day,
-    int lastDay, {
-    required Duration selectMotion,
-  }) {
+  Widget _day(BuildContext context, int day, int lastDay) {
     if (day < 1 || day > lastDay) return const SizedBox(height: 46);
     final date = DateTime(_month.year, _month.month, day);
     final localizations = MaterialLocalizations.of(context);
@@ -332,27 +336,35 @@ class _RememberMonthCalendarState extends State<_RememberMonthCalendar> {
           height: 46,
           child: Center(
             child: AnimatedContainer(
-              duration: selectMotion,
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 150),
               curve: Curves.easeOutCubic,
               width: selected ? 37 : 34,
               height: selected ? 37 : 34,
               alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: selected ? colors.primary : Colors.transparent,
-                border: today && !selected
-                    ? Border.all(color: colors.outlineVariant)
-                    : null,
-                shape: BoxShape.circle,
-              ),
-              child: ExcludeSemantics(
-                child: Text(
-                  localizations.formatDecimal(day),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: selected
-                        ? colors.onPrimary
-                        : enabled
-                        ? colors.onSurface
-                        : colors.onSurface.withValues(alpha: .38),
+              child: SizedBox.expand(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: selected ? colors.primary : Colors.transparent,
+                    border: today && !selected
+                        ? Border.all(color: colors.outlineVariant)
+                        : null,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: ExcludeSemantics(
+                      child: Text(
+                        localizations.formatDecimal(day),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: selected
+                              ? colors.onPrimary
+                              : enabled
+                              ? colors.onSurface
+                              : colors.onSurface.withValues(alpha: .38),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),

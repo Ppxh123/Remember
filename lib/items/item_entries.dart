@@ -41,3 +41,7 @@ abstract interface class ManagedItemEntries implements ItemEntries {
   Future<void> deleteItem(int id);
   Future<Uint8List?> readItemCover(int id);
 }
+
+abstract interface class BatchItemDeletion {
+  Future<void> deleteItems(Set<int> ids);
+}

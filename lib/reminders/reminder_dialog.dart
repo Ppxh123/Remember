@@ -150,14 +150,17 @@ class _ReminderDialogState extends State<_ReminderDialog> {
                           }),
                         ),
                       ),
-                      TextField(
-                        controller: _lead,
-                        keyboardType: TextInputType.number,
-                        decoration: InputDecoration(
-                          labelText: '提前天数',
-                          errorText: _error,
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 6, 14, 12),
+                        child: TextField(
+                          controller: _lead,
+                          keyboardType: TextInputType.number,
+                          decoration: InputDecoration(
+                            labelText: '提前天数',
+                            errorText: _error,
+                          ),
+                          onChanged: (_) => setState(() => _error = null),
                         ),
-                        onChanged: (_) => setState(() => _error = null),
                       ),
                     ],
                   ),
@@ -179,19 +182,6 @@ class _ReminderTimeSheet extends StatefulWidget {
 
 class _ReminderTimeSheetState extends State<_ReminderTimeSheet> {
   late TimeOfDay _selected = widget.initial;
-
-  Future<void> _enterTime() async {
-    final time = await showTimePicker(
-      context: context,
-      initialTime: _selected,
-      initialEntryMode: TimePickerEntryMode.input,
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true),
-        child: child!,
-      ),
-    );
-    if (mounted && time != null) Navigator.pop(context, time);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -233,14 +223,7 @@ class _ReminderTimeSheetState extends State<_ReminderTimeSheet> {
             ),
           ),
         ),
-        Align(
-          alignment: Alignment.centerRight,
-          child: TextButton.icon(
-            onPressed: _enterTime,
-            icon: const Icon(Icons.keyboard_outlined),
-            label: const Text('键盘输入'),
-          ),
-        ),
+        const SizedBox(height: 8),
       ],
     );
   }

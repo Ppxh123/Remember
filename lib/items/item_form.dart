@@ -68,11 +68,13 @@ class _ItemFormState extends State<ItemForm> {
       context,
       initialDate: _purchasedOn ?? widget.today,
       today: widget.today,
+      lastDate: widget.today,
     );
     if (mounted && date != null) {
-      setState(
-        () => _purchasedOn = DateTime.utc(date.year, date.month, date.day),
-      );
+      setState(() {
+        _purchasedOn = date;
+        _error = null;
+      });
     }
   }
 
@@ -101,7 +103,28 @@ class _ItemFormState extends State<ItemForm> {
     }
   }
 
+  bool get _validPurchase =>
+      _purchasedOn != null && !_purchasedOn!.isAfter(widget.today);
+
+  Future<void> _clearPurchaseDate() async {
+    if (_expiry != null &&
+        !await confirmRemoval(
+          context,
+          title: '清除购入日期？',
+          message: '到期日和关联提醒也会一起清除。',
+        )) {
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _purchasedOn = null;
+      _expiry = null;
+      _error = null;
+    });
+  }
+
   Future<void> _chooseExpiry() async {
+    if (!_validPurchase) return;
     FocusScope.of(context).unfocus();
     final selected = await pickItemExpiry(
       context,
@@ -113,6 +136,14 @@ class _ItemFormState extends State<ItemForm> {
 
   Future<void> _save() async {
     if (_busy || !_form.currentState!.validate()) return;
+    if (_purchasedOn?.isAfter(widget.today) ?? false) {
+      setState(() => _error = '购入日期不能晚于今天，请修改或清除');
+      return;
+    }
+    if (_expiry != null && !_validPurchase) {
+      setState(() => _error = '请先填写购入日期，或清除原有到期日');
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
@@ -288,9 +319,7 @@ class _ItemFormState extends State<ItemForm> {
                             ? const Icon(Icons.chevron_right, size: 18)
                             : IconButton(
                                 tooltip: '清除购入日期',
-                                onPressed: _busy
-                                    ? null
-                                    : () => setState(() => _purchasedOn = null),
+                                onPressed: _busy ? null : _clearPurchaseDate,
                                 icon: const Icon(Icons.close),
                               ),
                       ),
@@ -298,12 +327,27 @@ class _ItemFormState extends State<ItemForm> {
                       ListTile(
                         title: const Text('设置到期日'),
                         subtitle: Text(
-                          _expiry == null
+                          !_validPurchase
+                              ? _expiry == null
+                                    ? '请先填写购入日期'
+                                    : '${expiryLabel(context, _expiry!)} · 请校正购入日期'
+                              : _expiry == null
                               ? '未设置'
                               : expiryLabel(context, _expiry!),
                         ),
-                        trailing: const Icon(Icons.chevron_right, size: 18),
-                        onTap: _busy ? null : _chooseExpiry,
+                        trailing: !_validPurchase && _expiry != null
+                            ? IconButton(
+                                tooltip: '清除到期日',
+                                onPressed: _busy
+                                    ? null
+                                    : () => setState(() {
+                                        _expiry = null;
+                                        _error = null;
+                                      }),
+                                icon: const Icon(Icons.close),
+                              )
+                            : const Icon(Icons.chevron_right, size: 18),
+                        onTap: _busy || !_validPurchase ? null : _chooseExpiry,
                       ),
                     ],
                   ),

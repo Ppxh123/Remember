@@ -111,8 +111,8 @@ class BackupPage extends StatefulWidget {
 
 class _BackupPageState extends State<BackupPage> {
   final _form = GlobalKey<FormState>();
-  final _passphrase = TextEditingController();
-  final _confirmation = TextEditingController();
+  final _passphrase = RememberPasswordController();
+  final _confirmation = RememberPasswordController();
   bool _exporting = false;
   String? _message;
 
@@ -221,16 +221,12 @@ class _BackupPageState extends State<BackupPage> {
 
   Widget _password({
     required String label,
-    required TextEditingController controller,
+    required RememberPasswordController controller,
     required FormFieldValidator<String> validate,
-  }) => TextFormField(
+  }) => RememberPasswordField(
+    label: label,
     controller: controller,
     enabled: !_exporting,
-    decoration: InputDecoration(labelText: label),
-    obscureText: true,
-    enableIMEPersonalizedLearning: false,
-    autocorrect: false,
-    enableSuggestions: false,
     validator: validate,
   );
 }

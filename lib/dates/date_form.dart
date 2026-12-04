@@ -188,7 +188,9 @@ class _DateFormState extends State<DateForm> {
                       RememberNameField(
                         controller: _title,
                         enabled: !_saving,
-                        hint: '输入日期名称',
+                        hint: _type == DateEntryType.birthday
+                            ? '输入寿星名字'
+                            : '输入日期名称',
                         validator: (value) =>
                             (value?.trim().isEmpty ?? true) ? '请输入日期名称' : null,
                       ),

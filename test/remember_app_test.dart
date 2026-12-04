@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remember/app/remember_app.dart';
+import 'package:remember/app/settings_page.dart' show RememberLaunchMark;
+import 'package:remember/app/ui_preferences.dart';
 import 'package:remember/calendar/app_time_zone.dart';
 import 'package:remember/dates/date_entries.dart';
 import 'package:remember/dates/lunar_date.dart';
@@ -521,6 +523,32 @@ void main() {
     expect(find.text('今天', findRichText: true), findsWidgets);
   });
 
+  testWidgets('冷启动读取偏好期间显示品牌画面，完成后进入日期页', (tester) async {
+    final loading = Completer<UiPreferences>();
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: _MemoryDateEntries(),
+        items: const _EmptyItems(),
+        timeZones: _MemoryTimeZones(),
+        loadPreferences: () => loading.future,
+      ),
+    );
+    expect(find.text('莫忘'), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
+    final mark = find.descendant(
+      of: find.byType(RememberLaunchMark),
+      matching: find.byType(Opacity),
+    );
+    final initial = tester.widget<Opacity>(mark).opacity;
+    await tester.pump(const Duration(milliseconds: 120));
+    expect(tester.widget<Opacity>(mark).opacity, greaterThan(initial));
+    await tester.pumpAndSettle();
+    expect(find.text('莫忘'), findsOneWidget);
+    loading.complete(const UiPreferences());
+    await tester.pumpAndSettle();
+    expect(find.text('莫忘'), findsNothing);
+    expect(find.text('还没有日期条目'), findsOneWidget);
+  });
   testWidgets('打开应用直接进入日期页，并可切换四个入口', (tester) async {
     await tester.pumpWidget(
       MainApp(
@@ -609,6 +637,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(add, findsOneWidget);
     expect(find.text('测试服务'), findsOneWidget);
+    outcome = 'cancelled';
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
@@ -618,6 +647,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(locked, findsOneWidget);
     expect(add, findsNothing);
+    outcome = 'success';
+    await tester.tap(unlock);
+    await tester.pumpAndSettle();
+    expect(find.text('测试服务'), findsOneWidget);
   });
 
   testWidgets('保存一次性日期，按北京时间跨日更新且保留条目', (tester) async {
@@ -771,7 +804,12 @@ class _ReminderItems implements ItemEntries {
   ItemExpiry? expiry = ItemExpiry.direct(DateTime.utc(2026, 6, 2));
   @override
   Future<List<ItemEntry>> readItems() async => [
-    ItemEntry(id: 1, name: '提醒用物品', expiry: expiry),
+    ItemEntry(
+      id: 1,
+      name: '提醒用物品',
+      purchasedOn: DateTime.utc(2026, 5, 30),
+      expiry: expiry,
+    ),
   ];
   @override
   Future<void> addItem(ItemDraft item) async => throw UnimplementedError();

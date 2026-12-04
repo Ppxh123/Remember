@@ -12,7 +12,9 @@ import android.os.PersistableBundle
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
-import android.view.WindowManager
+import android.graphics.Color
+import android.view.View
+import android.view.ViewGroup
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import java.security.KeyStore
@@ -34,6 +36,7 @@ internal class DeviceVault(private val activity: Activity, messenger: BinaryMess
     private var cancellation: CancellationSignal? = null
     private var activeKey: ByteArray? = null
     private var redacted = true
+    private var backgroundCover: View? = null
     private var session = 0
 
     init {
@@ -221,7 +224,9 @@ internal class DeviceVault(private val activity: Activity, messenger: BinaryMess
         activeKey = key
         session++
         redacted = false
-        activity.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (Build.VERSION.SDK_INT >= 33) {
+            activity.setRecentsScreenshotEnabled(false)
+        }
         finish()
     }
 
@@ -292,9 +297,23 @@ internal class DeviceVault(private val activity: Activity, messenger: BinaryMess
         // Keep task snapshots protected while Flutter removes its last sensitive frame.
     }
 
+    fun lockForBackground() {
+        lock()
+        if (redacted || Build.VERSION.SDK_INT >= 33 || backgroundCover != null) return
+        val decor = activity.window.decorView as? ViewGroup ?: return
+        View(activity).apply {
+            setBackgroundColor(Color.BLACK)
+            decor.addView(this, ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            backgroundCover = this
+        }
+    }
+
     fun releaseScreenProtection() {
         if (redacted && activity.hasWindowFocus()) {
-            activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            if (Build.VERSION.SDK_INT >= 33) activity.setRecentsScreenshotEnabled(true)
+            backgroundCover?.let { (it.parent as? ViewGroup)?.removeView(it) }
+            backgroundCover = null
         }
     }
 

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -179,19 +180,34 @@ class _DatePageState extends State<DatePage> {
   ) async {
     final manager = _managed;
     if (manager == null || _savingPins || oldIndex == newIndex) return;
-    setState(() => _savingPins = true);
     final order = [for (final pin in pins) pin.id!];
     order.insert(newIndex, order.removeAt(oldIndex));
+    final previous = _entries;
+    setState(() => _savingPins = true);
     try {
-      await manager.writeDatePins((ids: order, manual: true));
-      if (mounted) {
-        HapticFeedback.selectionClick();
-        _reload();
+      final data = await previous;
+      if (!mounted || _entries != previous) return;
+      final optimistic = SynchronousFuture((
+        dates: data.dates,
+        pins: (ids: order, manual: true),
+        reminders: data.reminders,
+      ));
+      setState(() {
+        _entries = optimistic;
+      });
+      try {
+        await manager.writeDatePins((ids: order, manual: true));
+        if (mounted) HapticFeedback.selectionClick();
+      } catch (_) {
+        if (mounted && _entries == optimistic) {
+          setState(() {
+            _entries = previous;
+          });
+        }
+        rethrow;
       }
     } catch (_) {
-      if (mounted) {
-        showRememberToast(context, '保存置顶顺序失败，请重试');
-      }
+      if (mounted) showRememberToast(context, '保存置顶顺序失败，请重试');
     } finally {
       if (mounted) setState(() => _savingPins = false);
     }
@@ -284,7 +300,7 @@ class _DatePageState extends State<DatePage> {
         ),
         if (!canReorder && pinned.length > 1)
           Text('清除筛选后可调整置顶顺序。', style: Theme.of(context).textTheme.bodySmall),
-        if (sortingPins)
+        if (canReorder && shownPins.length > 1)
           SliverReorderableList(
             onReorderStart: (_) => HapticFeedback.selectionClick(),
             proxyDecorator: (child, _, animation) {
@@ -335,27 +351,28 @@ class _DatePageState extends State<DatePage> {
                           entry,
                           pins,
                           reminded: data.reminders.contains(entry.id),
-                          reordering: true,
+                          reordering: sortingPins,
                         ),
                       ),
                     ),
-                    PositionedDirectional(
-                      end: 14,
-                      child: ReorderableDragStartListener(
-                        index: index,
-                        enabled: !_savingPins,
-                        child: Semantics(
-                          label: '拖动调整 ${entry.title} 的置顶顺序',
-                          child: const SizedBox.square(
-                            dimension: 48,
-                            child: ColoredBox(
-                              color: Colors.transparent,
-                              child: Center(child: Icon(Icons.drag_handle)),
+                    if (sortingPins)
+                      PositionedDirectional(
+                        end: 14,
+                        child: ReorderableDragStartListener(
+                          index: index,
+                          enabled: !_savingPins,
+                          child: Semantics(
+                            label: '拖动调整 ${entry.title} 的置顶顺序',
+                            child: const SizedBox.square(
+                              dimension: 48,
+                              child: ColoredBox(
+                                color: Colors.transparent,
+                                child: Center(child: Icon(Icons.drag_handle)),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               );
@@ -420,7 +437,7 @@ class _DatePageState extends State<DatePage> {
         ],
       ),
       _dateFilters(),
-      if (sortingPins)
+      if (results.any((result) => result is SliverReorderableList))
         ...results
       else
         _DateResultTransition(
@@ -1105,157 +1122,160 @@ class _DateHero extends StatelessWidget {
     final number = days == 0 ? '今天' : '${days.abs()}';
     final narrow = MediaQuery.sizeOf(context).width <= 380;
     final numberSize = detail ? (narrow ? 88.0 : 96.0) : (narrow ? 72.0 : 80.0);
-    return Material(
-      animationDuration: Duration.zero,
-      color: theme.colorScheme.surfaceContainerLowest,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(25),
-        side: BorderSide(color: theme.colorScheme.outlineVariant),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (!detail)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      pinned ? '置顶 · 重点日期' : '最近的日期',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                    Icon(
-                      pinned ? Icons.push_pin_outlined : Icons.event_outlined,
-                      size: 17,
-                    ),
-                  ],
-                )
-              else
-                Text(
-                  '${entry.type.label} · ${entry.calendar.label}${pinned ? ' · 已置顶' : ''}',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall,
-                ),
-              const SizedBox(height: 18),
-              if (detail) ...[
-                Text(
-                  entry.title,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleLarge?.copyWith(fontSize: 22),
-                ),
-                if (days != 0) ...[
-                  const SizedBox(height: 5),
+    return RememberPress(
+      enabled: onTap != null,
+      child: Material(
+        animationDuration: Duration.zero,
+        color: theme.colorScheme.surfaceContainerLowest,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(25),
+          side: BorderSide(color: theme.colorScheme.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (!detail)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        pinned ? '置顶 · 重点日期' : '最近的日期',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      Icon(
+                        pinned ? Icons.push_pin_outlined : Icons.event_outlined,
+                        size: 17,
+                      ),
+                    ],
+                  )
+                else
                   Text(
-                    days > 0 ? '还有' : '已过',
+                    '${entry.type.label} · ${entry.calendar.label}${pinned ? ' · 已置顶' : ''}',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodySmall,
                   ),
-                ],
-              ] else
-                Text.rich(
-                  TextSpan(
+                const SizedBox(height: 18),
+                if (detail) ...[
+                  Text(
+                    entry.title,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleLarge?.copyWith(fontSize: 22),
+                  ),
+                  if (days != 0) ...[
+                    const SizedBox(height: 5),
+                    Text(
+                      days > 0 ? '还有' : '已过',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ] else
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: entry.title,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontSize: 19,
+                          ),
+                        ),
+                        if (days != 0)
+                          TextSpan(
+                            text: days > 0 ? '  还有' : '  已过',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: number,
+                              style: TextStyle(
+                                color: theme.colorScheme.onSurface,
+                                fontSize: days == 0
+                                    ? numberSize * .65
+                                    : numberSize,
+                                height: 1.06,
+                                fontWeight: FontWeight.w500,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                                letterSpacing: days == 0 ? 0 : -2,
+                              ),
+                            ),
+                            if (days != 0)
+                              TextSpan(
+                                text: '  天',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontSize: detail ? 20 : null,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                          ],
+                        ),
+                        semanticsLabel: switch (days) {
+                          > 0 => '还有 $days 天',
+                          0 => '今天',
+                          _ => '已过 ${days.abs()} 天',
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+                const Divider(),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Stack(
+                    alignment: Alignment.center,
                     children: [
-                      TextSpan(
-                        text: entry.title,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontSize: 19,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              MaterialLocalizations.of(
+                                context,
+                              ).formatFullDate(occurrence),
+                              textAlign: TextAlign.center,
+                              style: detail
+                                  ? theme.textTheme.bodyMedium
+                                  : theme.textTheme.bodySmall,
+                            ),
+                            if (detail && entry.lunarDate != null) ...[
+                              const SizedBox(height: 4),
+                              Text(
+                                '农历原始日期 · ${entry.lunarDate!.label}',
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                      if (days != 0)
-                        TextSpan(
-                          text: days > 0 ? '  还有' : '  已过',
-                          style: theme.textTheme.bodySmall,
+                      if (onTap != null)
+                        const Align(
+                          alignment: Alignment.centerRight,
+                          child: Icon(Icons.chevron_right, size: 17),
                         ),
                     ],
                   ),
-                  textAlign: TextAlign.center,
                 ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 7),
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: number,
-                            style: TextStyle(
-                              color: theme.colorScheme.onSurface,
-                              fontSize: days == 0
-                                  ? numberSize * .65
-                                  : numberSize,
-                              height: 1.06,
-                              fontWeight: FontWeight.w500,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
-                              letterSpacing: days == 0 ? 0 : -2,
-                            ),
-                          ),
-                          if (days != 0)
-                            TextSpan(
-                              text: '  天',
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontSize: detail ? 20 : null,
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                        ],
-                      ),
-                      semanticsLabel: switch (days) {
-                        > 0 => '还有 $days 天',
-                        0 => '今天',
-                        _ => '已过 ${days.abs()} 天',
-                      },
-                    ),
-                  ),
-                ),
-              ),
-              const Divider(),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            MaterialLocalizations.of(
-                              context,
-                            ).formatFullDate(occurrence),
-                            textAlign: TextAlign.center,
-                            style: detail
-                                ? theme.textTheme.bodyMedium
-                                : theme.textTheme.bodySmall,
-                          ),
-                          if (detail && entry.lunarDate != null) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              '农历原始日期 · ${entry.lunarDate!.label}',
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                    if (onTap != null)
-                      const Align(
-                        alignment: Alignment.centerRight,
-                        child: Icon(Icons.chevron_right, size: 17),
-                      ),
-                  ],
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

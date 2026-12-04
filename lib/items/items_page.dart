@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart'
     show MatrixUtils, RenderAbstractViewport;
@@ -33,6 +34,7 @@ class ItemsPage extends StatefulWidget {
     this.reminders,
     this.warningDays = 7,
     this.grid = true,
+    this.active = true,
     this.onGridChanged,
     super.key,
   });
@@ -43,6 +45,7 @@ class ItemsPage extends StatefulWidget {
   final Reminders? reminders;
   final int warningDays;
   final bool grid;
+  final bool active;
   final ValueChanged<bool>? onGridChanged;
 
   @override
@@ -53,7 +56,10 @@ class _ItemsPageState extends State<ItemsPage> {
   late Future<_ItemResults> _entries = _readItems();
 
   final _search = TextEditingController();
-  final _covers = <int, Future<Uint8List?>>{};
+  final _covers = <int, _ItemCover>{};
+  final _selection = <int>{};
+  bool _deleting = false;
+  bool _confirmingDeletion = false;
 
   ManagedItemEntries? get _manager => switch (widget.entries) {
     final ManagedItemEntries manager => manager,
@@ -62,21 +68,101 @@ class _ItemsPageState extends State<ItemsPage> {
   _ItemFilter _filter = _ItemFilter.all;
 
   @override
+  void didUpdateWidget(ItemsPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.active && !_deleting) _selection.clear();
+  }
+
+  @override
   void dispose() {
     _search.dispose();
     super.dispose();
   }
 
-  Future<Uint8List?> _coverFor(ItemEntry item) {
-    final cached = _covers.remove(item.id);
+  _ItemCover _coverFor(ItemEntry item) {
     final cover =
-        cached ??
-        (_manager?.readItemCover(item.id) ??
-            widget.entries
-                .readItemPhotos(item.id)
-                .then((photos) => photos.firstOrNull));
+        _covers.remove(item.id) ??
+        _ItemCover(
+          _manager?.readItemCover(item.id) ??
+              widget.entries
+                  .readItemPhotos(item.id)
+                  .then((photos) => photos.firstOrNull),
+        );
+    _storeCover(item.id, cover);
+    return cover;
+  }
+
+  void _storeCover(int id, _ItemCover cover) {
+    _covers.remove(id);
     if (_covers.length >= 24) _covers.remove(_covers.keys.first);
-    return _covers[item.id] = cover;
+    _covers[id] = cover;
+  }
+
+  void _toggleSelection(int id) {
+    if (_deleting || _confirmingDeletion) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() {
+      if (!_selection.add(id)) _selection.remove(id);
+    });
+  }
+
+  Future<void> _deleteSelected() async {
+    final manager = _manager;
+    if (manager == null ||
+        _deleting ||
+        _confirmingDeletion ||
+        _selection.isEmpty) {
+      return;
+    }
+    final selected = Set<int>.of(_selection);
+    _confirmingDeletion = true;
+    final confirmed = await confirmRemoval(
+      context,
+      title: '删除选中的 ${selected.length} 件物品？',
+      message: '选中的物品及其照片和提醒会从本机删除。',
+    );
+    _confirmingDeletion = false;
+    if (!confirmed || !mounted) return;
+    setState(() => _deleting = true);
+    final deleted = <int>{};
+    Future<void> remove() async {
+      if (manager is BatchItemDeletion) {
+        await (manager as BatchItemDeletion).deleteItems(selected);
+        deleted.addAll(selected);
+      } else {
+        for (final id in selected) {
+          await manager.deleteItem(id);
+          deleted.add(id);
+        }
+      }
+    }
+
+    try {
+      final reminders = widget.reminders;
+      if (reminders == null) {
+        await remove();
+      } else {
+        await reminders.synchronize(update: remove);
+      }
+    } catch (_) {
+      if (mounted) {
+        showRememberToast(
+          context,
+          deleted.length == selected.length
+              ? '物品已删除，提醒重排失败，请重新打开莫忘重试'
+              : '部分或全部物品删除失败，请重试',
+        );
+      }
+    } finally {
+      if (mounted) {
+        _selection.removeAll(deleted);
+        for (final id in deleted) {
+          _covers.remove(id);
+        }
+        _deleting = false;
+        _reload();
+      }
+    }
   }
 
   Future<_ItemResults> _readItems({_ItemMutation? mutation}) async =>
@@ -133,9 +219,10 @@ class _ItemsPageState extends State<ItemsPage> {
         entries: widget.entries,
         manager: _manager,
         pickPhotos: widget.pickPhotos,
-        onChanged: () {
-          _covers.remove(item.id);
-          if (mounted) _reload();
+        onChanged: (saved) {
+          if (!mounted) return;
+          _storeCover(item.id, _ItemCover.ready(saved.photos.firstOrNull));
+          _reload();
         },
         today: widget.today,
         onUpdate: (expiry) async {
@@ -147,6 +234,7 @@ class _ItemsPageState extends State<ItemsPage> {
     );
     final deleted = await Navigator.of(context).push(route);
     if (deleted != true || !mounted) return;
+    _covers.remove(item.id);
     final previous = _entries;
     await route.completed;
     if (!mounted) return;
@@ -157,113 +245,141 @@ class _ItemsPageState extends State<ItemsPage> {
       item.expiry?.date.difference(widget.today).inDays;
 
   @override
-  Widget build(BuildContext context) => PageWidth(
-    child: CompactPage(
-      title: '物品',
-      addLabel: '新建物品',
-      onAdd: _add,
-      child: FutureBuilder(
-        future: _entries,
-        builder: (context, snapshot) {
-          final entries = snapshot.data?.items;
-          final query = _search.text.trim().toLowerCase();
-          List<ItemEntry> visible(List<ItemEntry> source) =>
-              source.where((item) {
-                final days = _remaining(item);
-                if (!item.name.toLowerCase().contains(query)) return false;
-                return switch (_filter) {
-                  _ItemFilter.all => true,
-                  _ItemFilter.soon =>
-                    days != null && days >= 0 && days <= widget.warningDays,
-                  _ItemFilter.expired => days != null && days < 0,
-                };
-              }).toList();
-          final shown = entries == null
-              ? const <ItemEntry>[]
-              : visible(entries);
-          final storedMutation = snapshot.data?.mutation;
-          final mutation =
-              storedMutation?.filter == _filter &&
-                  storedMutation?.query == query
-              ? storedMutation
-              : null;
-          return CustomScrollView(
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                sliver: SliverList.list(
-                  children: [
-                    PageHeader(
-                      title: '物品',
-                      caption: entries == null
-                          ? '私人档案'
-                          : '${entries.length} 件物品 · 私人档案',
-                      actions: [
-                        CircleAction(
-                          label: '添加物品',
-                          icon: Icons.add,
-                          onPressed: _add,
-                          primary: true,
+  Widget build(BuildContext context) => PopScope(
+    canPop: !widget.active || _selection.isEmpty,
+    onPopInvokedWithResult: (didPop, _) {
+      if (!didPop && !_deleting && _selection.isNotEmpty) {
+        setState(_selection.clear);
+      }
+    },
+    child: PageWidth(
+      child: CompactPage(
+        title: '物品',
+        addLabel: '新建物品',
+        onAdd: _selection.isEmpty ? _add : null,
+        child: FutureBuilder(
+          future: _entries,
+          builder: (context, snapshot) {
+            final entries = snapshot.data?.items;
+            final query = _search.text.trim().toLowerCase();
+            List<ItemEntry> visible(List<ItemEntry> source) =>
+                source.where((item) {
+                  final days = _remaining(item);
+                  if (!item.name.toLowerCase().contains(query)) return false;
+                  return switch (_filter) {
+                    _ItemFilter.all => true,
+                    _ItemFilter.soon =>
+                      days != null && days >= 0 && days <= widget.warningDays,
+                    _ItemFilter.expired => days != null && days < 0,
+                  };
+                }).toList();
+            final shown = entries == null
+                ? const <ItemEntry>[]
+                : visible(entries);
+            final storedMutation = snapshot.data?.mutation;
+            final mutation =
+                storedMutation?.filter == _filter &&
+                    storedMutation?.query == query
+                ? storedMutation
+                : null;
+            return CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  sliver: SliverList.list(
+                    children: [
+                      PageHeader(
+                        title: '物品',
+                        caption: entries == null
+                            ? '私人档案'
+                            : '${entries.length} 件物品 · 私人档案',
+                        actions: [
+                          if (_selection.isEmpty)
+                            CircleAction(
+                              label: '添加物品',
+                              icon: Icons.add,
+                              onPressed: _add,
+                              primary: true,
+                            )
+                          else ...[
+                            CircleAction(
+                              label: '退出多选',
+                              icon: Icons.close,
+                              onPressed: _deleting
+                                  ? null
+                                  : () => setState(_selection.clear),
+                            ),
+                            CircleAction(
+                              label: '删除所选物品',
+                              icon: Icons.delete_outline,
+                              onPressed: _deleting ? null : _deleteSelected,
+                              primary: true,
+                            ),
+                          ],
+                        ],
+                      ),
+                      if (_selection.isEmpty)
+                        SearchField(
+                          hint: '搜索物品',
+                          controller: _search,
+                          onChanged: (_) => setState(() {}),
                         ),
-                      ],
-                    ),
-                    SearchField(
-                      hint: '搜索物品',
-                      controller: _search,
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: FilterStrip(
-                            values: const {
-                              _ItemFilter.all: '全部',
-                              _ItemFilter.soon: '即将到期',
-                              _ItemFilter.expired: '已过期',
-                            },
-                            selected: _filter,
-                            onSelect: (value) =>
-                                setState(() => _filter = value),
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          if (_selection.isNotEmpty)
+                            Expanded(child: Text('已选 ${_selection.length} 项'))
+                          else
+                            Expanded(
+                              child: FilterStrip(
+                                values: const {
+                                  _ItemFilter.all: '全部',
+                                  _ItemFilter.soon: '即将到期',
+                                  _ItemFilter.expired: '已过期',
+                                },
+                                selected: _filter,
+                                onSelect: (value) =>
+                                    setState(() => _filter = value),
+                              ),
+                            ),
+                          CircleAction(
+                            label: widget.grid ? '切换到列表' : '切换到网格',
+                            icon: widget.grid
+                                ? Icons.view_list_outlined
+                                : Icons.grid_view_outlined,
+                            onPressed: widget.onGridChanged == null
+                                ? null
+                                : () => widget.onGridChanged!(!widget.grid),
                           ),
-                        ),
-                        CircleAction(
-                          label: widget.grid ? '切换到列表' : '切换到网格',
-                          icon: widget.grid
-                              ? Icons.view_list_outlined
-                              : Icons.grid_view_outlined,
-                          onPressed: widget.onGridChanged == null
-                              ? null
-                              : () => widget.onGridChanged!(!widget.grid),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                ),
-              ),
-              if (snapshot.hasError)
-                SliverToBoxAdapter(
-                  child: TextButton(
-                    onPressed: _reload,
-                    child: const Text('读取失败，重试'),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                   ),
-                )
-              else if (entries == null)
-                const SliverToBoxAdapter(
-                  child: Center(child: CircularProgressIndicator()),
-                )
-              else
-                _resultsSliver(
-                  query: query,
-                  shown: shown,
-                  emptyCollection: entries.isEmpty,
-                  previous: mutation == null ? null : visible(mutation.items),
-                  mutationSource: mutation,
                 ),
-            ],
-          );
-        },
+                if (snapshot.hasError)
+                  SliverToBoxAdapter(
+                    child: TextButton(
+                      onPressed: _reload,
+                      child: const Text('读取失败，重试'),
+                    ),
+                  )
+                else if (entries == null)
+                  const SliverToBoxAdapter(
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                else
+                  _resultsSliver(
+                    query: query,
+                    shown: shown,
+                    emptyCollection: entries.isEmpty,
+                    previous: mutation == null ? null : visible(mutation.items),
+                    mutationSource: mutation,
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     ),
   );
@@ -415,31 +531,9 @@ class _ItemsPageState extends State<ItemsPage> {
     if (MediaQuery.disableAnimationsOf(context)) return row;
     return RememberAnimatedSize(
       key: ValueKey(('item-layout', first.id)),
-      duration: const Duration(milliseconds: 270),
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 250),
-        layoutBuilder: (current, previous) => Stack(
-          alignment: Alignment.topCenter,
-          clipBehavior: Clip.none,
-          children: [
-            for (final outgoing in previous)
-              Positioned.fill(
-                child: ExcludeSemantics(
-                  child: IgnorePointer(
-                    child: OverflowBox(
-                      alignment: Alignment.topCenter,
-                      minHeight: 0,
-                      maxHeight: double.infinity,
-                      child: outgoing,
-                    ),
-                  ),
-                ),
-              ),
-            current ?? const SizedBox.shrink(),
-          ],
-        ),
-        child: row,
-      ),
+      duration: const Duration(milliseconds: 155),
+      alignment: Alignment.topCenter,
+      child: RepaintBoundary(child: row),
     );
   }
 
@@ -451,25 +545,26 @@ class _ItemsPageState extends State<ItemsPage> {
       });
     }
 
-    final photo = FutureBuilder(
-      future: _coverFor(item),
-      builder: (context, snapshot) {
-        if (snapshot.data case final bytes?) {
-          return Image.memory(
+    Widget cover(Uint8List? bytes, {bool failed = false}) => bytes == null
+        ? _photoPlaceholder(context, onRetry: failed ? retryCover : null)
+        : Image.memory(
             bytes,
+            key: ObjectKey(bytes),
             fit: BoxFit.cover,
-            cacheWidth: grid ? 420 : 144,
+            cacheWidth: 420,
             excludeFromSemantics: true,
             errorBuilder: (context, error, stack) =>
                 _photoPlaceholder(context, onRetry: retryCover),
           );
-        }
-        return _photoPlaceholder(
-          context,
-          onRetry: snapshot.hasError ? retryCover : null,
-        );
-      },
-    );
+    final itemCover = _coverFor(item);
+    final photo = itemCover.loaded
+        ? cover(itemCover.bytes)
+        : FutureBuilder(
+            future: itemCover.future,
+            builder: (context, snapshot) =>
+                cover(snapshot.data, failed: snapshot.hasError),
+          );
+    final selected = _selection.contains(item.id);
     final info = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -485,40 +580,92 @@ class _ItemsPageState extends State<ItemsPage> {
         _ExpiryTag(days: _remaining(item), warningDays: widget.warningDays),
       ],
     );
-    return Material(
-      color: theme.colorScheme.surfaceContainerLowest,
-      borderRadius: BorderRadius.circular(20),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => _open(item),
-        child: grid
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AspectRatio(aspectRatio: 1, child: photo),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 13),
-                    child: info,
-                  ),
-                ],
-              )
-            : Padding(
-                padding: const EdgeInsets.all(10),
-                child: Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: SizedBox.square(dimension: 56, child: photo),
+    return Semantics(
+      key: ValueKey(item.id),
+      selected: selected,
+      child: RememberPress(
+        enabled: !_deleting,
+        child: Material(
+          color: selected
+              ? theme.colorScheme.primaryContainer
+              : theme.colorScheme.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(20),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: _deleting
+                ? null
+                : () => _selection.isEmpty
+                      ? _open(item)
+                      : _toggleSelection(item.id),
+            onLongPress: _deleting || _manager == null
+                ? null
+                : () => _toggleSelection(item.id),
+            child: grid
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      AspectRatio(
+                        aspectRatio: 1,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            photo,
+                            if (selected)
+                              const Align(
+                                alignment: Alignment.topRight,
+                                child: Padding(
+                                  padding: EdgeInsets.all(8),
+                                  child: Icon(Icons.check_circle),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 13),
+                        child: info,
+                      ),
+                    ],
+                  )
+                : Padding(
+                    padding: const EdgeInsets.all(10),
+                    child: Row(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: SizedBox.square(dimension: 56, child: photo),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(child: info),
+                        Icon(
+                          selected ? Icons.check_circle : Icons.chevron_right,
+                          size: 18,
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(child: info),
-                    const Icon(Icons.chevron_right, size: 18),
-                  ],
-                ),
-              ),
+                  ),
+          ),
+        ),
       ),
     );
   }
+}
+
+class _ItemCover {
+  _ItemCover(this.future) {
+    future.then<void>((value) {
+      bytes = value;
+      loaded = true;
+    }, onError: (Object _, StackTrace _) {});
+  }
+
+  _ItemCover.ready(this.bytes)
+    : future = SynchronousFuture(bytes),
+      loaded = true;
+
+  final Future<Uint8List?> future;
+  Uint8List? bytes;
+  bool loaded = false;
 }
 
 class _ItemResultChange extends StatefulWidget {
@@ -677,7 +824,7 @@ class _ItemDetails extends StatefulWidget {
   final ItemEntries entries;
   final ManagedItemEntries? manager;
   final PickItemPhotos pickPhotos;
-  final VoidCallback onChanged;
+  final ValueChanged<ItemDraft> onChanged;
   final DateTime today;
   final Future<void> Function(ItemExpiry?) onUpdate;
   final Reminders? reminders;
@@ -750,7 +897,7 @@ class _ItemDetailsState extends State<_ItemDetails> {
       _photos = Future.value(saved.photos);
       _photoRevision++;
     });
-    widget.onChanged();
+    widget.onChanged(saved);
   }
 
   Future<void> _deleteItem() async {
@@ -774,6 +921,8 @@ class _ItemDetailsState extends State<_ItemDetails> {
   }
 
   Future<void> _editExpiry() async {
+    final purchased = _item.purchasedOn;
+    if (purchased == null || purchased.isAfter(widget.today)) return;
     final reminders = widget.reminders;
     final selected = await pickItemExpiry(
       context,
@@ -834,6 +983,8 @@ class _ItemDetailsState extends State<_ItemDetails> {
             builder: (context, snapshot) {
               final values = snapshot.data ?? [];
               final purchased = _item.purchasedOn;
+              final validPurchase =
+                  purchased != null && !purchased.isAfter(widget.today);
               final expiry = _expiry;
               final shelfLife = expiry?.shelfLife;
               final theme = Theme.of(context);
@@ -857,7 +1008,9 @@ class _ItemDetailsState extends State<_ItemDetails> {
                         _purchaseLabel(context, purchased),
                         style: theme.textTheme.bodySmall,
                       ),
-                    if (days != null || purchased != null) ...[
+                    if (purchased != null && !validPurchase)
+                      Text('购入日期晚于今天，请编辑校正', style: theme.textTheme.bodySmall),
+                    if (days != null || validPurchase) ...[
                       const SizedBox(height: 16),
                       SurfaceGroup(
                         children: [
@@ -888,11 +1041,15 @@ class _ItemDetailsState extends State<_ItemDetails> {
                         ListTile(
                           title: const Text('设置到期日'),
                           subtitle: Text(
-                            expiry == null
+                            !validPurchase
+                                ? expiry == null
+                                      ? '请先填写购入日期'
+                                      : '${expiryLabel(context, expiry)} · 请先校正购入日期'
+                                : expiry == null
                                 ? '未设置到期日'
                                 : expiryLabel(context, expiry),
                           ),
-                          onTap: _saving ? null : _editExpiry,
+                          onTap: _saving || !validPurchase ? null : _editExpiry,
                           trailing: const Icon(Icons.chevron_right),
                         ),
                         if (shelfLife != null) ...[
@@ -1175,13 +1332,10 @@ class _PhotoCarouselState extends State<_PhotoCarousel> {
                     child: IconButton(
                       tooltip: '查看照片 ${index + 1}',
                       onPressed: () => _move(index),
-                      icon: AnimatedContainer(
+                      icon: Container(
                         key: _page == index
                             ? ValueKey('current-photo-${index + 1}')
                             : null,
-                        duration: MediaQuery.disableAnimationsOf(context)
-                            ? Duration.zero
-                            : const Duration(milliseconds: 180),
                         width: 7,
                         height: 7,
                         decoration: BoxDecoration(

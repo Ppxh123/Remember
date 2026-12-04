@@ -13,19 +13,20 @@ import 'reminders/reminders.dart';
 import 'storage/remember_database.dart';
 import 'vault/credential_vault.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
   const database = RememberDatabase();
   const vault = CredentialVault(database);
-  var preferences = const UiPreferences();
-  try {
-    preferences = UiPreferences.fromValues(await database.readUiPreferences());
-  } catch (error) {
-    debugPrint('Unable to load UI preferences: $error');
-  }
   runApp(
     MainApp(
-      initialPreferences: preferences,
+      loadPreferences: () async {
+        try {
+          return UiPreferences.fromValues(await database.readUiPreferences());
+        } catch (error) {
+          debugPrint('Unable to load UI preferences: $error');
+          return const UiPreferences();
+        }
+      },
       savePreferences: (value) => database.writeUiPreferences(value.values),
       dateEntries: database,
       items: database,

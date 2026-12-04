@@ -27,8 +27,6 @@ class RememberAndroidTransitions extends PageTransitionsBuilder {
       builder: (context, child) {
         final progress = MediaQuery.disableAnimationsOf(context)
             ? 1.0
-            : route.popGestureInProgress
-            ? animation.value
             : const Interval(
                 0,
                 .9,
@@ -38,13 +36,41 @@ class RememberAndroidTransitions extends PageTransitionsBuilder {
           key: const ValueKey('remember-route-motion'),
           offset: Offset(0, fadeOnly ? 0 : 7 * (1 - progress)),
           child: Opacity(
-            opacity: fadeOnly ? progress : .45 + .55 * progress,
-            child: child,
+            opacity: fadeOnly ? progress : 1,
+            child: fadeOnly || route.isFirst || progress == 1
+                ? child
+                : ClipRect(
+                    clipper: _RouteBottomClip(
+                      92 *
+                          (1 -
+                              rememberNavigationCurve.transform(
+                                animation.value,
+                              )),
+                    ),
+                    child: child,
+                  ),
           ),
         );
       },
     ),
   );
+}
+
+class _RouteBottomClip extends CustomClipper<Rect> {
+  const _RouteBottomClip(this.inset);
+
+  final double inset;
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTWH(
+    0,
+    0,
+    size.width,
+    (size.height - inset).clamp(0, size.height),
+  );
+
+  @override
+  bool shouldReclip(_RouteBottomClip oldClipper) => oldClipper.inset != inset;
 }
 
 class _PredictiveBack extends StatefulWidget {
@@ -60,7 +86,6 @@ class _PredictiveBack extends StatefulWidget {
 class _PredictiveBackState extends State<_PredictiveBack>
     with WidgetsBindingObserver {
   NavigatorState? _gestureNavigator;
-  VoidCallback? _removeSettleListener;
 
   @override
   void initState() {
@@ -71,11 +96,6 @@ class _PredictiveBackState extends State<_PredictiveBack>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _removeSettleListener?.call();
-    _removeSettleListener = null;
-    // Navigator's gesture notifier can rebuild the remaining pages. Finish
-    // after the framework has unlocked the tree when this route is removed.
-    scheduleMicrotask(_releaseGesture);
     super.dispose();
   }
 
@@ -88,73 +108,20 @@ class _PredictiveBackState extends State<_PredictiveBack>
         !route.popGestureEnabled) {
       return false;
     }
-    route.handleStartBackGesture(progress: 1 - event.progress);
     _gestureNavigator = route.navigator;
-    return true;
+    return _gestureNavigator != null;
   }
 
   @override
-  void handleUpdateBackGestureProgress(PredictiveBackEvent event) {
-    if (_gestureNavigator == null || _removeSettleListener != null) return;
-    widget.route.handleUpdateBackGestureProgress(progress: 1 - event.progress);
-  }
-
-  void _releaseGesture() {
-    final navigator = _gestureNavigator;
-    _gestureNavigator = null;
-    _removeSettleListener?.call();
-    _removeSettleListener = null;
-    if (navigator != null &&
-        navigator.mounted &&
-        navigator.userGestureInProgress) {
-      navigator.didStopUserGesture();
-    }
-  }
-
-  @override
-  void handleCancelBackGesture() {
-    final navigator = _gestureNavigator;
-    if (navigator == null || _removeSettleListener != null) return;
-    widget.route.handleCancelBackGesture();
-    if (!navigator.userGestureInProgress) {
-      _gestureNavigator = null;
-      return;
-    }
-    // Flutter settles a cancelled route. Keep track of its owner in case the
-    // page is removed before that animation can finish.
-    final inProgress = navigator.userGestureInProgressNotifier;
-    void onSettled() {
-      if (!inProgress.value) _releaseGesture();
-    }
-
-    inProgress.addListener(onSettled);
-    _removeSettleListener = () => inProgress.removeListener(onSettled);
-  }
+  void handleCancelBackGesture() => _gestureNavigator = null;
 
   @override
   void handleCommitBackGesture() {
     final navigator = _gestureNavigator;
-    if (navigator == null || _removeSettleListener != null) return;
-    final route = widget.route;
-    final animation = route.animation;
-    if (!route.isCurrent || animation == null) {
-      _releaseGesture();
-      return;
+    _gestureNavigator = null;
+    if (navigator != null && navigator.mounted && widget.route.isCurrent) {
+      unawaited(navigator.maybePop());
     }
-    if (route.popDisposition == RoutePopDisposition.doNotPop) {
-      handleCancelBackGesture();
-      return;
-    }
-
-    void onSettled(AnimationStatus status) {
-      if (status != AnimationStatus.dismissed) return;
-      _releaseGesture();
-    }
-
-    // A normal pop continues from the current controller value.
-    animation.addStatusListener(onSettled);
-    _removeSettleListener = () => animation.removeStatusListener(onSettled);
-    navigator.pop();
   }
 
   @override

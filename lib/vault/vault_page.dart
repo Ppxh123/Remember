@@ -28,6 +28,9 @@ class _VaultPageState extends State<VaultPage> {
   bool _legacyCredentialActivity = false;
   int _attempt = 0;
   VaultRecord? _selected;
+  ({int? id, String query, double offset})? _returnTo;
+  bool _verifyOnResume = false;
+  final _listScroll = ScrollController();
   bool _deleting = false;
   bool _revealed = false;
   final _search = TextEditingController();
@@ -40,11 +43,16 @@ class _VaultPageState extends State<VaultPage> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      onInactive: () {
-        if (_session != null) setState(_lock);
-      },
       onHide: () {
-        if (_awaitingForeground != null ||
+        if (_session != null) {
+          _returnTo = (
+            id: _selected?.id,
+            query: _search.text,
+            offset: _listScroll.hasClients ? _listScroll.offset : 0,
+          );
+          _verifyOnResume = true;
+          setState(() => _lock(keepReturn: true));
+        } else if (_awaitingForeground != null ||
             (Platform.isAndroid && _waiting && !_legacyCredentialActivity)) {
           setState(_lock);
         }
@@ -53,6 +61,9 @@ class _VaultPageState extends State<VaultPage> {
         if (_awaitingForeground case final session?) {
           _awaitingForeground = null;
           unawaited(_showCredentials(session));
+        } else if (_verifyOnResume) {
+          _verifyOnResume = false;
+          unawaited(_unlock());
         }
       },
     );
@@ -67,7 +78,11 @@ class _VaultPageState extends State<VaultPage> {
     }
   }
 
-  void _lock({bool disposing = false}) {
+  void _lock({bool disposing = false, bool keepReturn = false}) {
+    if (!keepReturn) {
+      _returnTo = null;
+      _verifyOnResume = false;
+    }
     _attempt++;
     final session = _session ?? _awaitingForeground;
     _session = null;
@@ -103,6 +118,7 @@ class _VaultPageState extends State<VaultPage> {
     _lock(disposing: true);
     _subpageRevision.dispose();
     _search.dispose();
+    _listScroll.dispose();
     super.dispose();
   }
 
@@ -139,7 +155,7 @@ class _VaultPageState extends State<VaultPage> {
     } on VaultException catch (error) {
       if (!mounted || attempt != _attempt) return;
       setState(() {
-        _lock();
+        _lock(keepReturn: true);
         _message = switch (error.issue) {
           VaultIssue.noDeviceLock => '请先在手机系统设置中启用锁屏密码，再回来验证身份。',
           VaultIssue.cancelled => null,
@@ -149,7 +165,7 @@ class _VaultPageState extends State<VaultPage> {
     } catch (_) {
       if (!mounted || attempt != _attempt) return;
       setState(() {
-        _lock();
+        _lock(keepReturn: true);
         _message = '暂时无法打开保险箱，请重试。';
       });
     } finally {
@@ -167,14 +183,33 @@ class _VaultPageState extends State<VaultPage> {
     try {
       final credentials = await session.readRecords();
       if (!mounted || session != _session) return;
+      final location = _returnTo;
+      _returnTo = null;
       setState(() {
         _credentials = credentials;
         _waiting = false;
+        if (location != null) _search.text = location.query;
       });
+      if (location != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || session != _session) return;
+          if (_listScroll.hasClients) {
+            _listScroll.jumpTo(
+              location.offset.clamp(0.0, _listScroll.position.maxScrollExtent),
+            );
+          }
+          final record = location.id == null
+              ? null
+              : credentials
+                    .where((record) => record.id == location.id)
+                    .firstOrNull;
+          if (record != null) unawaited(_openDetails(record));
+        });
+      }
     } catch (_) {
       if (!mounted || session != _session) return;
       setState(() {
-        _lock();
+        _lock(keepReturn: true);
         _message = '暂时无法打开保险箱，请重试。';
       });
     }
@@ -447,6 +482,7 @@ class _VaultPageState extends State<VaultPage> {
           addLabel: '新建凭据',
           onAdd: _edit,
           child: ListView(
+            controller: _listScroll,
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
             children: [
               PageHeader(
@@ -588,20 +624,8 @@ class _VaultPageState extends State<VaultPage> {
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            IconButton(
-                              tooltip: _revealed ? '隐藏密码' : '显示密码',
-                              icon: AnimatedSwitcher(
-                                duration:
-                                    MediaQuery.disableAnimationsOf(context)
-                                    ? Duration.zero
-                                    : const Duration(milliseconds: 160),
-                                child: Icon(
-                                  _revealed
-                                      ? Icons.visibility_off_outlined
-                                      : Icons.visibility_outlined,
-                                  key: ValueKey(_revealed),
-                                ),
-                              ),
+                            PasswordVisibilityButton(
+                              visible: _revealed,
                               onPressed: _deleting
                                   ? null
                                   : () {
@@ -695,7 +719,9 @@ class _CredentialFormState extends State<_CredentialForm> {
   final _form = GlobalKey<FormState>();
   late final _service = TextEditingController(text: widget.initial?.service);
   late final _account = TextEditingController(text: widget.initial?.account);
-  late final _password = TextEditingController(text: widget.initial?.password);
+  late final _password = RememberPasswordController(
+    text: widget.initial?.password,
+  );
   bool _saving = false;
   bool _failed = false;
 
@@ -767,7 +793,14 @@ class _CredentialFormState extends State<_CredentialForm> {
                       const Divider(indent: 16, endIndent: 16),
                       _field('账号', _account, trim: true),
                       const Divider(indent: 16, endIndent: 16),
-                      _field('密码', _password, secret: true),
+                      RememberPasswordField(
+                        label: '密码',
+                        controller: _password,
+                        enabled: !_saving,
+                        validator: (value) =>
+                            (value ?? '').isEmpty ? '请输入密码' : null,
+                        useRegularKeyboard: Platform.isAndroid,
+                      ),
                     ],
                   ),
                   Padding(
@@ -795,18 +828,17 @@ class _CredentialFormState extends State<_CredentialForm> {
     String label,
     TextEditingController controller, {
     bool trim = false,
-    bool secret = false,
-  }) => TextFormField(
-    controller: controller,
-    enabled: !_saving,
-    decoration: InputDecoration(labelText: label),
-    obscureText: secret,
-    enableIMEPersonalizedLearning: !secret,
-    autocorrect: false,
-    enableSuggestions: false,
-    validator: (value) {
-      final text = value ?? '';
-      return (trim ? text.trim() : text).isEmpty ? '请输入$label' : null;
-    },
+  }) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    child: TextFormField(
+      controller: controller,
+      enabled: !_saving,
+      decoration: InputDecoration(labelText: label),
+      textInputAction: TextInputAction.next,
+      validator: (value) {
+        final text = value ?? '';
+        return (trim ? text.trim() : text).isEmpty ? '请输入$label' : null;
+      },
+    ),
   );
 }

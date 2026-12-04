@@ -15,6 +15,88 @@ import 'package:remember/items/items_page.dart';
 import 'package:remember/vault/credential_vault.dart';
 
 void main() {
+  testWidgets('Android 返回手势移动和取消时保持当前页，提交才返回', (tester) async {
+    final data = _MotionData();
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: data,
+        items: data,
+        timeZones: data,
+        now: () => DateTime(2026, 12, 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('添加日期'));
+    await tester.pumpAndSettle();
+    final form = find.text('新建日期');
+    final initial = tester.getRect(form);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final channel = SystemChannels.backGesture;
+    Future<void> send(String method, [double? progress]) async {
+      final arguments = progress == null
+          ? null
+          : {
+              'progress': progress,
+              'touchOffset': [24.0, 280.0],
+              'swipeEdge': 0,
+            };
+      await messenger.handlePlatformMessage(
+        channel.name,
+        channel.codec.encodeMethodCall(MethodCall(method, arguments)),
+        null,
+      );
+    }
+
+    await send('startBackGesture', .05);
+    await send('updateBackGestureProgress', .75);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.getRect(form), initial);
+    expect(find.byType(NavigationBar), findsNothing);
+    await send('cancelBackGesture');
+    await tester.pumpAndSettle();
+    expect(find.text('新建日期'), findsOneWidget);
+
+    await send('startBackGesture', .02);
+    await send('commitBackGesture');
+    await tester.pumpAndSettle();
+    expect(find.text('新建日期'), findsNothing);
+    expect(find.byType(NavigationBar), findsOneWidget);
+  });
+
+  testWidgets('Android 密码框使用普通键盘、保留中文并可切换可见性', (tester) async {
+    final controller = RememberPasswordController();
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      _host(
+        (_) => RememberPasswordField(
+          label: '密码',
+          controller: controller,
+          enabled: true,
+          validator: (_) => null,
+          useRegularKeyboard: true,
+        ),
+      ),
+    );
+    final editable = find.byType(EditableText);
+    await tester.enterText(editable, '测试密码');
+    await tester.pump();
+    final field = tester.widget<EditableText>(editable);
+    expect(field.keyboardType, TextInputType.text);
+    expect(field.enableIMEPersonalizedLearning, isFalse);
+    final context = tester.element(editable);
+    String rendered() => controller
+        .buildTextSpan(context: context, withComposing: false)
+        .toPlainText();
+    expect(rendered(), '••••');
+    await tester.tap(find.byTooltip('显示密码'));
+    await tester.pump();
+    expect(rendered(), '测试密码');
+    await tester.tap(find.byTooltip('隐藏密码'));
+    await tester.pump();
+    expect(rendered(), '••••');
+    expect(controller.text, '测试密码');
+  });
   testWidgets('M02 导航图标选中时插值线宽与颜色', (tester) async {
     var index = 0;
     await tester.pumpWidget(
@@ -185,7 +267,7 @@ void main() {
     expect(tester.widget<FractionalTranslation>(sheet).translation.dy, 0);
   });
 
-  testWidgets('M08 分段选择连续滑动并可重新定向', (tester) async {
+  testWidgets('M08 分段选择立即更新高亮位置', (tester) async {
     var selected = 0;
     await tester.pumpWidget(
       _host(
@@ -202,13 +284,10 @@ void main() {
     final initial = tester.getCenter(indicator).dx;
     await tester.tap(find.text('三'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 90));
-    final middle = tester.getCenter(indicator).dx;
-    expect(middle, greaterThan(initial));
+    final destination = tester.getCenter(indicator).dx;
+    expect(destination, greaterThan(initial));
     await tester.tap(find.text('一'));
     await tester.pump();
-    expect(tester.getCenter(indicator).dx, closeTo(middle, 1));
-    await tester.pumpAndSettle();
     expect(tester.getCenter(indicator).dx, closeTo(initial, 1));
   });
 
@@ -341,16 +420,24 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 70));
     final empty = find.text('没有符合条件的日期');
-    final fade = find
-        .ancestor(of: empty, matching: find.byType(FadeTransition))
-        .first;
     expect(
-      tester.widget<FadeTransition>(fade).opacity.value,
-      allOf(greaterThan(0), lessThan(1)),
+      tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, '生日')).selected,
+      isTrue,
     );
+    expect(empty, findsOneWidget);
     await tester.tap(find.widgetWithText(ChoiceChip, '全部'));
     await tester.pumpAndSettle();
     expect(empty, findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('日期乙'),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byType(CustomScrollView).first,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('日期乙'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(NavigationDestination, '物品'));
@@ -541,10 +628,7 @@ void main() {
         ),
       ),
     );
-    final track = find.descendant(
-      of: find.byType(RememberSwitchTile),
-      matching: find.byType(AnimatedContainer),
-    );
+    final track = find.byKey(const ValueKey('remember-switch-track'));
     final knob = find.descendant(
       of: track,
       matching: find.byWidgetPredicate(
@@ -615,9 +699,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('排序置顶'));
-    await tester.pumpAndSettle();
-    final row = find.byType(ListTile).first;
+    final row = find.widgetWithText(ListTile, '日期甲');
     await tester.ensureVisible(row);
     await tester.pumpAndSettle();
     final longPress = await tester.startGesture(tester.getCenter(row));
@@ -631,6 +713,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(data.pins.ids, [1, 2]);
     feedback.clear();
+    await tester.tap(find.text('排序置顶'));
+    await tester.pumpAndSettle();
     final handles = find.byType(ReorderableDragStartListener);
     expect(handles, findsNWidgets(2));
     await tester.ensureVisible(handles.first);
@@ -700,7 +784,7 @@ void main() {
     expect(find.byTooltip('上一张照片'), findsNothing);
   });
 
-  testWidgets('M17/M18 自动认证一次，后台首帧清除已揭示密码', (tester) async {
+  testWidgets('M17/M18 仅切入后台时上锁，重新验证恢复详情', (tester) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -749,15 +833,23 @@ void main() {
     expect(tester.widget<Opacity>(reveal).opacity, closeTo(.5, .01));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     await tester.pump();
+    expect(find.text('演示口令'), findsOneWidget);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
     expect(find.text('演示口令'), findsNothing);
     expect(find.text('保险箱已锁定'), findsOneWidget);
     expect(calls, contains('lock'));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
-    expect(calls.where((call) => call == 'unlock'), hasLength(1));
+    expect(calls.where((call) => call == 'unlock'), hasLength(2));
+    expect(find.byTooltip('显示密码'), findsOneWidget);
+    expect(find.text('演示口令'), findsNothing);
   });
 
-  testWidgets('M19 详情主题在 0、125、250 ms 同步插值', (tester) async {
+  testWidgets('M19 详情主题在下一帧更新并保留页面位置', (tester) async {
     final platform = tester.platformDispatcher;
     platform.platformBrightnessTestValue = Brightness.light;
     addTearDown(platform.clearPlatformBrightnessTestValue);
@@ -787,25 +879,15 @@ void main() {
     final light = colors(rememberTheme(Brightness.light));
     final dark = colors(rememberTheme(Brightness.dark));
     List<Color> actual() => colors(Theme.of(tester.element(anchor)));
-    Future<void> switchTheme(
-      Brightness target,
-      List<Color> from,
-      List<Color> to,
-    ) async {
-      platform.platformBrightnessTestValue = target;
+    for (final (brightness, expected) in [
+      (Brightness.dark, dark),
+      (Brightness.light, light),
+    ]) {
+      platform.platformBrightnessTestValue = brightness;
       await tester.pump();
-      expect(actual(), from);
-      await tester.pump(const Duration(milliseconds: 125));
-      for (var i = 0; i < from.length; i++) {
-        expect(actual()[i], Color.lerp(from[i], to[i], .5));
-      }
+      expect(actual(), expected);
       expect(tester.getRect(anchor), position);
-      await tester.pump(const Duration(milliseconds: 125));
-      expect(actual(), to);
     }
-
-    await switchTheme(Brightness.dark, light, dark);
-    await switchTheme(Brightness.light, dark, light);
     platform.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
       disableAnimations: true,
     );
@@ -1071,7 +1153,7 @@ class _CarouselEntries extends _LayoutEntries {
   Future<List<Uint8List>> readItemPhotos(int itemId) async => [_png, _png];
 }
 
-class _MotionCiphertexts implements CredentialCiphertextStore {
+class _MotionCiphertexts implements ManagedCredentialCiphertexts {
   const _MotionCiphertexts();
 
   @override
@@ -1082,4 +1164,20 @@ class _MotionCiphertexts implements CredentialCiphertextStore {
   @override
   Future<void> addCredentialCiphertext(Uint8List ciphertext) async =>
       throw UnimplementedError();
+
+  @override
+  Future<List<CredentialCiphertext>> readVaultRecords() async => [
+    (id: 7, ciphertext: Uint8List.fromList([1])),
+  ];
+
+  @override
+  Future<int> insertVaultRecord(Uint8List ciphertext) async =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> updateVaultRecord(int id, Uint8List ciphertext) async =>
+      throw UnimplementedError();
+
+  @override
+  Future<void> deleteVaultRecord(int id) async => throw UnimplementedError();
 }

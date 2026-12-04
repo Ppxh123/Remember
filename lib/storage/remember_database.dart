@@ -16,6 +16,7 @@ final class RememberDatabase
     implements
         ManagedDateEntries,
         ManagedItemEntries,
+        BatchItemDeletion,
         AppTimeZoneStore,
         ReminderStore,
         ReminderHistory,
@@ -239,15 +240,20 @@ final class RememberDatabase
   }
 
   @override
-  Future<void> deleteItem(int id) async {
+  Future<void> deleteItem(int id) => deleteItems({id});
+
+  @override
+  Future<void> deleteItems(Set<int> ids) async {
     await (await _open()).transaction((transaction) async {
-      await _clearItemReminder(transaction, id);
-      await transaction.delete(
-        'item_photo_chunks',
-        where: 'item_id = ?',
-        whereArgs: [id],
-      );
-      await transaction.delete('items', where: 'id = ?', whereArgs: [id]);
+      for (final id in ids) {
+        await _clearItemReminder(transaction, id);
+        await transaction.delete(
+          'item_photo_chunks',
+          where: 'item_id = ?',
+          whereArgs: [id],
+        );
+        await transaction.delete('items', where: 'id = ?', whereArgs: [id]);
+      }
     });
   }
 

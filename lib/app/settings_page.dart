@@ -36,6 +36,7 @@ class SettingsPage extends StatelessWidget {
       title: '应用外观',
       options: _appearanceLabels,
       selected: preferences.appearance,
+      waitForClosing: true,
     );
     if (selected != null && context.mounted) {
       onPreferencesChanged(preferences.copyWith(appearance: selected));
@@ -267,6 +268,41 @@ class _AppVersionState extends State<_AppVersion> {
   );
 }
 
+class RememberLaunchMark extends StatelessWidget {
+  const RememberLaunchMark({super.key, this.onEnd});
+
+  final VoidCallback? onEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return TweenAnimationBuilder<double>(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 300),
+      tween: Tween(begin: 0, end: 1),
+      curve: const Cubic(.2, .78, .25, 1),
+      onEnd: onEnd,
+      builder: (context, value, child) => Opacity(
+        opacity: .72 + value * .28,
+        child: Transform.scale(scale: .94 + value * .06, child: child),
+      ),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const _BrandIcon(size: 108),
+            const SizedBox(height: 20),
+            Text('莫忘', style: theme.textTheme.headlineLarge),
+            const SizedBox(height: 4),
+            Text('Remember', style: theme.textTheme.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _LaunchPreview extends StatelessWidget {
   const _LaunchPreview();
 
@@ -344,39 +380,42 @@ class _SettingsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return ListTile(
-      minTileHeight: 57,
-      leading: Container(
-        width: 32,
-        height: 32,
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(9),
+    return RememberPress(
+      enabled: onTap != null,
+      child: ListTile(
+        minTileHeight: 57,
+        leading: Container(
+          width: 32,
+          height: 32,
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Icon(icon, size: 18),
         ),
-        child: Icon(icon, size: 18),
+        title: Text(title),
+        trailing: onTap == null
+            ? null
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (value case final accessory?)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: MediaQuery.sizeOf(context).width * .26,
+                      ),
+                      child: DefaultTextStyle.merge(
+                        style: theme.textTheme.bodySmall,
+                        textAlign: TextAlign.end,
+                        child: accessory,
+                      ),
+                    ),
+                  const SizedBox(width: 4),
+                  const Icon(Icons.chevron_right, size: 18),
+                ],
+              ),
+        onTap: onTap,
       ),
-      title: Text(title),
-      trailing: onTap == null
-          ? null
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (value case final accessory?)
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: MediaQuery.sizeOf(context).width * .26,
-                    ),
-                    child: DefaultTextStyle.merge(
-                      style: theme.textTheme.bodySmall,
-                      textAlign: TextAlign.end,
-                      child: accessory,
-                    ),
-                  ),
-                const SizedBox(width: 4),
-                const Icon(Icons.chevron_right, size: 18),
-              ],
-            ),
-      onTap: onTap,
     );
   }
 }

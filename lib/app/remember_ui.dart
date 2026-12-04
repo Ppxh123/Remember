@@ -1,5 +1,4 @@
-import 'dart:ui';
-
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -231,16 +230,23 @@ class RememberPress extends StatefulWidget {
 
 class _RememberPressState extends State<RememberPress> {
   int? _pointer;
+  Offset? _downPosition;
 
   @override
   void didUpdateWidget(RememberPress oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!widget.enabled) _pointer = null;
+    if (!widget.enabled) {
+      _pointer = null;
+      _downPosition = null;
+    }
   }
 
   void _release(int pointer) {
     if (_pointer != pointer) return;
-    setState(() => _pointer = null);
+    setState(() {
+      _pointer = null;
+      _downPosition = null;
+    });
   }
 
   @override
@@ -248,11 +254,17 @@ class _RememberPressState extends State<RememberPress> {
     return Listener(
       onPointerDown: (event) {
         if (widget.enabled && _pointer == null) {
-          setState(() => _pointer = event.pointer);
+          setState(() {
+            _pointer = event.pointer;
+            _downPosition = event.position;
+          });
         }
       },
       onPointerMove: (event) {
-        if (!(context.size?.contains(event.localPosition) ?? true)) {
+        final start = _downPosition;
+        if (start != null &&
+            ((event.position - start).distance > kTouchSlop ||
+                !(context.size?.contains(event.localPosition) ?? true))) {
           _release(event.pointer);
         }
       },
@@ -337,12 +349,11 @@ class RememberSwitchTile extends StatelessWidget {
           onTap: onChanged == null ? null : () => onChanged(!value),
           trailing: Opacity(
             opacity: onChanged == null ? .45 : 1,
-            child: AnimatedContainer(
+            child: Container(
+              key: const ValueKey('remember-switch-track'),
               width: 48,
               height: 28,
               padding: const EdgeInsets.all(3),
-              duration: duration,
-              curve: rememberMotionCurve,
               decoration: BoxDecoration(
                 color: value ? colors.primary : colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(14),
@@ -412,9 +423,7 @@ class RememberSegments<T> extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final index = values.keys.toList().indexOf(selected);
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 230);
+    const duration = Duration.zero;
     return Material(
       color: colors.surfaceContainer,
       borderRadius: BorderRadius.circular(12),
@@ -506,9 +515,7 @@ class FilterStrip<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 200);
+    const duration = Duration.zero;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -516,36 +523,41 @@ class FilterStrip<T> extends StatelessWidget {
           for (final entry in values.entries)
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: ChoiceChip(
-                chipAnimationStyle: ChipAnimationStyle(
-                  selectAnimation: AnimationStyle(
-                    duration: duration,
-                    reverseDuration: duration,
+              child: RememberPress(
+                enabled: true,
+                child: ChoiceChip(
+                  chipAnimationStyle: ChipAnimationStyle(
+                    selectAnimation: AnimationStyle(
+                      duration: duration,
+                      reverseDuration: duration,
+                    ),
+                  ),
+                  selected: entry.key == selected,
+                  onSelected: (_) => onSelect(entry.key),
+                  label: Text(
+                    entry.value,
+                    style:
+                        (Theme.of(context).textTheme.labelLarge ??
+                                const TextStyle())
+                            .copyWith(
+                              fontWeight: entry.key == selected
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                              color: entry.key == selected
+                                  ? colors.onPrimary
+                                  : colors.onSurfaceVariant,
+                            ),
+                  ),
+                  showCheckmark: false,
+                  shape: const StadiumBorder(),
+                  side: BorderSide.none,
+                  backgroundColor: colors.surfaceContainer,
+                  selectedColor: colors.primary,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 5,
                   ),
                 ),
-                selected: entry.key == selected,
-                onSelected: (_) => onSelect(entry.key),
-                label: AnimatedDefaultTextStyle(
-                  duration: duration,
-                  style:
-                      (Theme.of(context).textTheme.labelLarge ??
-                              const TextStyle())
-                          .copyWith(
-                            fontWeight: entry.key == selected
-                                ? FontWeight.w600
-                                : FontWeight.w500,
-                            color: entry.key == selected
-                                ? colors.onPrimary
-                                : colors.onSurfaceVariant,
-                          ),
-                  child: Text(entry.value),
-                ),
-                showCheckmark: false,
-                shape: const StadiumBorder(),
-                side: BorderSide.none,
-                backgroundColor: colors.surfaceContainer,
-                selectedColor: colors.primary,
-                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
               ),
             ),
         ],
@@ -674,11 +686,18 @@ Future<T?> showChoices<T>(
   required String title,
   required Map<T, String> options,
   T? selected,
-}) => showRememberSheet<T>(
-  context,
-  builder: (_) =>
-      _ChoiceList(title: title, options: options, initial: selected),
-);
+  bool waitForClosing = false,
+}) async {
+  RememberSheetRoute<T>? route;
+  final result = await showRememberSheet<T>(
+    context,
+    onRouteCreated: (value) => route = value,
+    builder: (_) =>
+        _ChoiceList(title: title, options: options, initial: selected),
+  );
+  if (waitForClosing && result != null) await route?.completed;
+  return result;
+}
 
 class _ChoiceList<T> extends StatefulWidget {
   const _ChoiceList({required this.title, required this.options, this.initial});
@@ -722,18 +741,9 @@ class _ChoiceListState<T> extends State<_ChoiceList<T>> {
                 title: Text(entry.value),
                 trailing: SizedBox.square(
                   dimension: 24,
-                  child: TweenAnimationBuilder<double>(
-                    duration: MediaQuery.disableAnimationsOf(context)
-                        ? Duration.zero
-                        : const Duration(milliseconds: 200),
-                    tween: Tween(end: entry.key == _selected ? 1 : 0),
-                    builder: (_, opacity, _) => opacity == 0
-                        ? const SizedBox.shrink()
-                        : Opacity(
-                            opacity: opacity,
-                            child: const Icon(Icons.check),
-                          ),
-                  ),
+                  child: entry.key == _selected
+                      ? const Icon(Icons.check)
+                      : null,
                 ),
                 onTap: () => _select(entry.key),
               ),
@@ -773,18 +783,21 @@ class RememberNameField extends StatelessWidget {
         ),
         Semantics(
           label: '名称',
-          child: TextFormField(
-            controller: controller,
-            enabled: enabled,
-            textInputAction: TextInputAction.done,
-            style: theme.textTheme.titleLarge?.copyWith(
-              fontWeight: FontWeight.w500,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(3, 0, 3, 3),
+            child: TextFormField(
+              controller: controller,
+              enabled: enabled,
+              textInputAction: TextInputAction.done,
+              style: theme.textTheme.titleLarge?.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+              decoration: InputDecoration(
+                hintText: hint,
+                contentPadding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
+              ),
+              validator: validator,
             ),
-            decoration: InputDecoration(
-              hintText: hint,
-              contentPadding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
-            ),
-            validator: validator,
           ),
         ),
       ],
@@ -893,39 +906,34 @@ class _CompactPageState extends State<CompactPage> {
                     ? Duration.zero
                     : const Duration(milliseconds: 200),
                 child: ClipRect(
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: colors.surfaceContainerLowest.withValues(
-                          alpha: .84,
-                        ),
-                        border: Border(
-                          bottom: BorderSide(color: colors.outlineVariant),
-                        ),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerLowest,
+                      border: Border(
+                        bottom: BorderSide(color: colors.outlineVariant),
                       ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Row(
-                          children: [
-                            const SizedBox(width: 48, height: 48),
-                            Expanded(
-                              child: Text(
-                                widget.title,
-                                textAlign: TextAlign.center,
-                                style: theme.textTheme.titleMedium,
-                              ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        children: [
+                          const SizedBox(width: 48, height: 48),
+                          Expanded(
+                            child: Text(
+                              widget.title,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.titleMedium,
                             ),
-                            if (widget.addLabel != null)
-                              IconButton(
-                                tooltip: widget.addLabel,
-                                onPressed: widget.onAdd,
-                                icon: const Icon(Icons.add),
-                              )
-                            else
-                              const SizedBox(width: 48),
-                          ],
-                        ),
+                          ),
+                          if (widget.addLabel != null && widget.onAdd != null)
+                            IconButton(
+                              tooltip: widget.addLabel,
+                              onPressed: widget.onAdd,
+                              icon: const Icon(Icons.add),
+                            )
+                          else
+                            const SizedBox(width: 48),
+                        ],
                       ),
                     ),
                   ),
@@ -974,74 +982,74 @@ class RememberNavigation extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: radius,
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerLowest.withValues(alpha: .86),
-                  border: Border.all(color: colors.outlineVariant),
-                  borderRadius: radius,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(5),
-                  child: LayoutBuilder(
-                    builder: (context, constraints) => Stack(
-                      children: [
-                        Positioned.fill(
-                          child: AnimatedAlign(
-                            key: const ValueKey(
-                              'remember-navigation-alignment',
-                            ),
-                            alignment: Alignment(-1 + index * 2 / 3, 0),
-                            duration: duration,
-                            curve: rememberNavigationCurve,
-                            child: FractionallySizedBox(
-                              widthFactor: .25,
-                              heightFactor: 1,
-                              child: DecoratedBox(
-                                key: const ValueKey('remember-navigation-pill'),
-                                decoration: BoxDecoration(
-                                  color: colors.surfaceContainer,
-                                  borderRadius: BorderRadius.circular(30),
-                                ),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerLowest,
+                border: Border.all(color: colors.outlineVariant),
+                borderRadius: radius,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(5),
+                child: LayoutBuilder(
+                  builder: (context, constraints) => Stack(
+                    children: [
+                      Positioned.fill(
+                        child: AnimatedAlign(
+                          key: const ValueKey('remember-navigation-alignment'),
+                          alignment: Alignment(-1 + index * 2 / 3, 0),
+                          duration: duration,
+                          curve: rememberNavigationCurve,
+                          child: FractionallySizedBox(
+                            widthFactor: .25,
+                            heightFactor: 1,
+                            child: DecoratedBox(
+                              key: const ValueKey('remember-navigation-pill'),
+                              decoration: BoxDecoration(
+                                color: colors.surfaceContainer,
+                                borderRadius: BorderRadius.circular(30),
                               ),
                             ),
                           ),
                         ),
-                        NavigationBarTheme(
-                          data: NavigationBarThemeData(
-                            backgroundColor: Colors.transparent,
-                            elevation: 0,
-                            indicatorColor: Colors.transparent,
-                            labelTextStyle: WidgetStateProperty.resolveWith((
-                              states,
-                            ) {
-                              final selected = states.contains(
-                                WidgetState.selected,
-                              );
-                              return TextStyle(
-                                fontSize: 11,
-                                letterSpacing: 0,
-                                color: selected
-                                    ? colors.onSurface
-                                    : colors.onSurfaceVariant,
-                                fontWeight: selected
-                                    ? FontWeight.w600
-                                    : FontWeight.w500,
-                              );
-                            }),
-                            iconTheme: const WidgetStatePropertyAll(
-                              IconThemeData(size: 22),
-                            ),
+                      ),
+                      NavigationBarTheme(
+                        data: NavigationBarThemeData(
+                          backgroundColor: Colors.transparent,
+                          elevation: 0,
+                          indicatorColor: Colors.transparent,
+                          overlayColor: const WidgetStatePropertyAll(
+                            Colors.transparent,
                           ),
-                          child: NavigationBar(
-                            height: 58,
-                            animationDuration: duration == Duration.zero
-                                ? Duration.zero
-                                : const Duration(milliseconds: 190),
-                            selectedIndex: index,
-                            onDestinationSelected: onSelected,
-                            destinations: [
+                          labelTextStyle: WidgetStateProperty.resolveWith((
+                            states,
+                          ) {
+                            final selected = states.contains(
+                              WidgetState.selected,
+                            );
+                            return TextStyle(
+                              fontSize: 11,
+                              letterSpacing: 0,
+                              color: selected
+                                  ? colors.onSurface
+                                  : colors.onSurfaceVariant,
+                              fontWeight: selected
+                                  ? FontWeight.w600
+                                  : FontWeight.w500,
+                            );
+                          }),
+                          iconTheme: const WidgetStatePropertyAll(
+                            IconThemeData(size: 22),
+                          ),
+                        ),
+                        child: NavigationBar(
+                          height: 58,
+                          animationDuration: duration == Duration.zero
+                              ? Duration.zero
+                              : const Duration(milliseconds: 190),
+                          selectedIndex: index,
+                          onDestinationSelected: onSelected,
+                          destinations: [
+                            for (final destination in [
                               NavigationDestination(
                                 icon: _NavigationIcon(
                                   glyph: _NavGlyph.calendar,
@@ -1071,11 +1079,12 @@ class RememberNavigation extends StatelessWidget {
                                 ),
                                 label: '设置',
                               ),
-                            ],
-                          ),
+                            ])
+                              RememberPress(enabled: true, child: destination),
+                          ],
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -1259,4 +1268,100 @@ Future<bool> confirmRemoval(
     ),
   );
   return confirmed ?? false;
+}
+
+class RememberPasswordController extends TextEditingController {
+  RememberPasswordController({super.text});
+
+  bool _maskDisplay = false;
+
+  @override
+  TextSpan buildTextSpan({
+    required BuildContext context,
+    TextStyle? style,
+    required bool withComposing,
+  }) => _maskDisplay
+      ? TextSpan(style: style, text: List.filled(text.length, '•').join())
+      : super.buildTextSpan(
+          context: context,
+          style: style,
+          withComposing: withComposing,
+        );
+}
+
+class RememberPasswordField extends StatefulWidget {
+  const RememberPasswordField({
+    super.key,
+    required this.label,
+    required this.controller,
+    required this.enabled,
+    required this.validator,
+    this.useRegularKeyboard = false,
+  });
+
+  final String label;
+  final RememberPasswordController controller;
+  final bool enabled;
+  final FormFieldValidator<String> validator;
+  final bool useRegularKeyboard;
+
+  @override
+  State<RememberPasswordField> createState() => _RememberPasswordFieldState();
+}
+
+class _RememberPasswordFieldState extends State<RememberPasswordField> {
+  bool _visible = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final regular = widget.useRegularKeyboard;
+    // Flutter requests Android's password keyboard when obscureText is set.
+    // Mask the rendered text while the selected IME handles normal composition.
+    widget.controller._maskDisplay = regular && !_visible;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: TextFormField(
+        controller: widget.controller,
+        enabled: widget.enabled,
+        obscureText: !regular && !_visible,
+        keyboardType: TextInputType.text,
+        autocorrect: false,
+        enableSuggestions: regular,
+        enableIMEPersonalizedLearning: false,
+        enableInteractiveSelection: _visible,
+        validator: widget.validator,
+        decoration: InputDecoration(
+          labelText: widget.label,
+          suffixIcon: PasswordVisibilityButton(
+            visible: _visible,
+            onPressed: widget.enabled
+                ? () => setState(() => _visible = !_visible)
+                : null,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class PasswordVisibilityButton extends StatelessWidget {
+  const PasswordVisibilityButton({
+    super.key,
+    required this.visible,
+    required this.onPressed,
+  });
+  final bool visible;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => RememberPress(
+    enabled: onPressed != null,
+    child: IconButton(
+      tooltip: visible ? '隐藏密码' : '显示密码',
+      icon: Icon(
+        visible ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+      ),
+      onPressed: onPressed,
+    ),
+  );
 }

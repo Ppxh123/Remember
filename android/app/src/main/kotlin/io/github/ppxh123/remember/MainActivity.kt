@@ -110,7 +110,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onPause() {
-        vault?.lock()
+        vault?.lockForBackground()
         super.onPause()
     }
 

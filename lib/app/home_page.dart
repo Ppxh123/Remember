@@ -197,6 +197,7 @@ class _HomePageState extends State<HomePage> {
           pickPhotos: widget.pickPhotos,
           warningDays: widget.preferences.expiryWarningDays,
           grid: widget.preferences.itemGrid,
+          active: _index == 1,
           onGridChanged: (grid) =>
               _changePreferences(widget.preferences.copyWith(itemGrid: grid)),
         )
@@ -221,9 +222,6 @@ class _HomePageState extends State<HomePage> {
     ];
 
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final duration = reduceMotion
-        ? Duration.zero
-        : const Duration(milliseconds: 270);
     final dark = Theme.of(context).brightness == Brightness.dark;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
@@ -231,25 +229,7 @@ class _HomePageState extends State<HomePage> {
         resizeToAvoidBottomInset: true,
         body: SafeArea(
           bottom: false,
-          child: IndexedStack(
-            index: _index,
-            children: [
-              for (final (index, page) in pages.indexed)
-                TweenAnimationBuilder<double>(
-                  duration: duration,
-                  curve: rememberMotionCurve,
-                  tween: Tween(end: _index == index ? 1 : 0),
-                  child: page,
-                  builder: (context, value, child) => Opacity(
-                    opacity: reduceMotion ? 1 : .45 + value * .55,
-                    child: Transform.translate(
-                      offset: Offset(0, reduceMotion ? 0 : (1 - value) * 7),
-                      child: child,
-                    ),
-                  ),
-                ),
-            ],
-          ),
+          child: IndexedStack(index: _index, children: pages),
         ),
         bottomNavigationBar: _routeNavigation(reduceMotion),
       ),
@@ -274,11 +254,6 @@ class _HomePageState extends State<HomePage> {
         final hidden =
             value > 0 || transition.status != AnimationStatus.dismissed;
         final position = rememberNavigationCurve.transform(value);
-        final fade = const Interval(
-          0,
-          2 / 3,
-          curve: Curves.easeOut,
-        ).transform(value);
         // Keep the home viewport stable while an opaque page covers it.
         return IgnorePointer(
           ignoring: hidden,
@@ -286,7 +261,9 @@ class _HomePageState extends State<HomePage> {
             excluding: hidden,
             child: Opacity(
               key: const ValueKey('remember-navigation-visibility'),
-              opacity: reduceMotion ? (hidden ? 0 : 1) : 1 - fade,
+              opacity: reduceMotion
+                  ? (hidden ? 0 : 1)
+                  : (1 - value * 1.12).clamp(0, 1),
               child: Transform.translate(
                 offset: Offset(0, reduceMotion ? 0 : 95 * position),
                 child: child,

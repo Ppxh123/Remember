@@ -170,42 +170,45 @@ class _DraggableSheetState extends State<_DraggableSheet>
     child: SizedBox(
       key: _panel,
       width: double.infinity,
-      child: BottomSheet(
-        enableDrag: false,
-        showDragHandle: false,
-        onClosing: () {},
-        builder: (context) => Listener(
-          onPointerDown: (_) => _cancelled = false,
-          onPointerCancel: (_) {
-            _cancelled = true;
-            _drag.animateTo(0, curve: Curves.easeOutCubic);
-          },
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onVerticalDragUpdate: (event) => _update(event.delta.dy),
-            onVerticalDragEnd: (event) => _release(event.primaryVelocity ?? 0),
-            onVerticalDragCancel: () =>
-                _drag.animateTo(0, curve: Curves.easeOutCubic),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SizedBox(
-                  key: const ValueKey('remember-sheet-handle'),
-                  width: double.infinity,
-                  height: 28,
-                  child: Center(
-                    child: Container(
-                      width: 36,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.outlineVariant,
-                        borderRadius: BorderRadius.circular(2),
+      child: RepaintBoundary(
+        child: BottomSheet(
+          enableDrag: false,
+          showDragHandle: false,
+          onClosing: () {},
+          builder: (context) => Listener(
+            onPointerDown: (_) => _cancelled = false,
+            onPointerCancel: (_) {
+              _cancelled = true;
+              _drag.animateTo(0, curve: Curves.easeOutCubic);
+            },
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onVerticalDragUpdate: (event) => _update(event.delta.dy),
+              onVerticalDragEnd: (event) =>
+                  _release(event.primaryVelocity ?? 0),
+              onVerticalDragCancel: () =>
+                  _drag.animateTo(0, curve: Curves.easeOutCubic),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    key: const ValueKey('remember-sheet-handle'),
+                    width: double.infinity,
+                    height: 28,
+                    child: Center(
+                      child: Container(
+                        width: 36,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
                       ),
                     ),
                   ),
-                ),
-                Flexible(child: widget.child),
-              ],
+                  Flexible(child: widget.child),
+                ],
+              ),
             ),
           ),
         ),
