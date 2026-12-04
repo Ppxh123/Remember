@@ -175,7 +175,7 @@ class _ItemsPageState extends State<ItemsPage> {
     });
   }
 
-  Future<void> _add([BuildContext? source]) async {
+  Future<void> _add(BuildContext source) async {
     final previous = _entries;
     int? addedId;
     Widget form(BuildContext context) => ItemForm(
@@ -184,9 +184,7 @@ class _ItemsPageState extends State<ItemsPage> {
       pickPhotos: widget.pickPhotos,
       update: (draft) async => addedId = await widget.entries.addItem(draft),
     );
-    final route = source == null
-        ? MaterialPageRoute<ItemDraft>(builder: form)
-        : RememberZoomRoute<ItemDraft>(source, builder: form);
+    final route = RememberZoomRoute<ItemDraft>(source, builder: form);
     final saved = await Navigator.of(context).push(route);
     if (saved == null) return;
     if (mounted && addedId != null) {
@@ -216,7 +214,7 @@ class _ItemsPageState extends State<ItemsPage> {
     );
   }
 
-  Future<void> _open(ItemEntry item) async {
+  Future<void> _open(BuildContext source, ItemEntry item) async {
     if (_openingItem) return;
     _openingItem = true;
     final loading = widget.entries.readItemPhotos(item.id);
@@ -250,7 +248,8 @@ class _ItemsPageState extends State<ItemsPage> {
         ModalRoute.of(context)?.isCurrent == false) {
       return;
     }
-    final route = MaterialPageRoute<bool>(
+    final route = RememberZoomRoute<bool>(
+      source.mounted ? source : null,
       builder: (_) => _ItemDetails(
         item: item,
         photos: photos,
@@ -626,67 +625,69 @@ class _ItemsPageState extends State<ItemsPage> {
     return Semantics(
       key: ValueKey(item.id),
       selected: selected,
-      child: RememberPress(
-        enabled: !_deleting,
-        child: Material(
-          color: selected
-              ? theme.colorScheme.primaryContainer
-              : theme.colorScheme.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(20),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: _deleting
-                ? null
-                : () => _selection.isEmpty
-                      ? _open(item)
-                      : _toggleSelection(item.id),
-            onLongPress: _deleting || _manager == null
-                ? null
-                : () => _toggleSelection(item.id),
-            child: grid
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      AspectRatio(
-                        aspectRatio: 1,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            photo,
-                            if (selected)
-                              const Align(
-                                alignment: Alignment.topRight,
-                                child: Padding(
-                                  padding: EdgeInsets.all(8),
-                                  child: Icon(Icons.check_circle),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 13),
-                        child: info,
-                      ),
-                    ],
-                  )
-                : Padding(
-                    padding: const EdgeInsets.all(10),
-                    child: Row(
+      child: Builder(
+        builder: (source) => RememberPress(
+          enabled: !_deleting,
+          child: Material(
+            color: selected
+                ? theme.colorScheme.primaryContainer
+                : theme.colorScheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(20),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: _deleting
+                  ? null
+                  : () => _selection.isEmpty
+                        ? _open(source, item)
+                        : _toggleSelection(item.id),
+              onLongPress: _deleting || _manager == null
+                  ? null
+                  : () => _toggleSelection(item.id),
+              child: grid
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: SizedBox.square(dimension: 56, child: photo),
+                        AspectRatio(
+                          aspectRatio: 1,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              photo,
+                              if (selected)
+                                const Align(
+                                  alignment: Alignment.topRight,
+                                  child: Padding(
+                                    padding: EdgeInsets.all(8),
+                                    child: Icon(Icons.check_circle),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(child: info),
-                        Icon(
-                          selected ? Icons.check_circle : Icons.chevron_right,
-                          size: 18,
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 10, 12, 13),
+                          child: info,
                         ),
                       ],
+                    )
+                  : Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Row(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: SizedBox.square(dimension: 56, child: photo),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(child: info),
+                          Icon(
+                            selected ? Icons.check_circle : Icons.chevron_right,
+                            size: 18,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+            ),
           ),
         ),
       ),
@@ -909,9 +910,10 @@ class _ItemDetailsState extends State<_ItemDetails> {
     }
   }
 
-  Future<void> _editItem(List<Uint8List> photos) async {
+  Future<void> _editItem(BuildContext source, List<Uint8List> photos) async {
     final saved = await Navigator.of(context).push<ItemDraft>(
-      MaterialPageRoute(
+      RememberZoomRoute(
+        source,
         builder: (_) => ItemForm(
           entries: widget.entries,
           today: widget.today,
@@ -1015,7 +1017,7 @@ class _ItemDetailsState extends State<_ItemDetails> {
                 builder: (context, snapshot) => TextButton(
                   onPressed: _saving || !snapshot.hasData
                       ? null
-                      : () => _editItem(snapshot.data!),
+                      : () => _editItem(context, snapshot.data!),
                   child: const Text('编辑'),
                 ),
               ),

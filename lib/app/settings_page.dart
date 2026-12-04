@@ -22,7 +22,7 @@ class SettingsPage extends StatelessWidget {
   final ValueChanged<UiPreferences> onPreferencesChanged;
   final AppTimeZone? timeZone;
   final VoidCallback? onTimeZone;
-  final VoidCallback? onBackup;
+  final ValueChanged<BuildContext>? onBackup;
 
   static const _appearanceLabels = {
     ThemeMode.system: '跟随系统',
@@ -70,7 +70,7 @@ class SettingsPage extends StatelessWidget {
                 icon: Icons.contrast_outlined,
                 title: '应用外观',
                 value: Text(_appearanceLabels[preferences.appearance]!),
-                onTap: () => _chooseAppearance(context),
+                onTap: _chooseAppearance,
               ),
             ],
           ),
@@ -81,14 +81,14 @@ class SettingsPage extends StatelessWidget {
                 icon: Icons.public,
                 title: '应用时区',
                 value: timeZone == null ? null : Text(timeZone!.label),
-                onTap: onTimeZone,
+                onTap: onTimeZone == null ? null : (_) => onTimeZone!(),
               ),
               const Divider(indent: 60, endIndent: 16),
               _SettingsRow(
                 icon: Icons.notifications_none,
                 title: '到期预警',
                 value: Text('${preferences.expiryWarningDays} 天'),
-                onTap: () => _chooseWarning(context),
+                onTap: _chooseWarning,
               ),
             ],
           ),
@@ -113,8 +113,8 @@ class SettingsPage extends StatelessWidget {
               _SettingsRow(
                 icon: Icons.verified_user_outlined,
                 title: '设备身份保护',
-                onTap: () => _openInformation(
-                  context,
+                onTap: (source) => _openInformation(
+                  source,
                   title: '设备身份保护',
                   icon: Icons.verified_user_outlined,
                   heading: '私人记录，设备保护',
@@ -131,8 +131,8 @@ class SettingsPage extends StatelessWidget {
                 icon: Icons.info_outline,
                 title: '关于莫忘',
                 value: const _AppVersion(showPrefix: false),
-                onTap: () => _openInformation(
-                  context,
+                onTap: (source) => _openInformation(
+                  source,
                   title: '关于莫忘',
                   icon: Icons.event_note_outlined,
                   brand: true,
@@ -144,8 +144,11 @@ class SettingsPage extends StatelessWidget {
               _SettingsRow(
                 icon: Icons.image_outlined,
                 title: '启动画面预览',
-                onTap: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute(builder: (_) => const _LaunchPreview()),
+                onTap: (source) => Navigator.of(source).push<void>(
+                  RememberZoomRoute(
+                    source,
+                    builder: (_) => const _LaunchPreview(),
+                  ),
                 ),
               ),
             ],
@@ -156,14 +159,15 @@ class SettingsPage extends StatelessWidget {
   );
 
   void _openInformation(
-    BuildContext context, {
+    BuildContext source, {
     required String title,
     required IconData icon,
     required String heading,
     required String description,
     bool brand = false,
-  }) => Navigator.of(context).push<void>(
-    MaterialPageRoute(
+  }) => Navigator.of(source).push<void>(
+    RememberZoomRoute(
+      source,
       builder: (context) => Scaffold(
         appBar: AppBar(title: Text(title)),
         body: SafeArea(
@@ -375,7 +379,7 @@ class _SettingsRow extends StatelessWidget {
   final IconData icon;
   final String title;
   final Widget? value;
-  final VoidCallback? onTap;
+  final ValueChanged<BuildContext>? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -414,7 +418,7 @@ class _SettingsRow extends StatelessWidget {
                   const Icon(Icons.chevron_right, size: 18),
                 ],
               ),
-        onTap: onTap,
+        onTap: onTap == null ? null : () => onTap!(context),
       ),
     );
   }

@@ -48,7 +48,7 @@ void main() {
     expect(route, isA<RememberZoomRoute<DateEntry>>());
   });
 
-  testWidgets('日期封面随滚动收起，紧凑标题吸顶后可再次展开', (tester) async {
+  testWidgets('日期封面保持尺寸随列表滚动，吸顶搜索和添加在标题右侧', (tester) async {
     final data = _LongDateList();
     await tester.pumpWidget(
       MainApp(
@@ -62,20 +62,91 @@ void main() {
     final cover = find.text('置顶 · 重点日期');
     final list = find.byType(CustomScrollView).hitTestable();
     expect(cover.hitTestable(), findsOneWidget);
-    await tester.drag(list, const Offset(0, -400));
-    await tester.pumpAndSettle();
-    expect(cover, findsNothing);
-    final add = find.byTooltip('新建日期');
-    final pinnedPosition = tester.getCenter(add);
-    await tester.drag(list, const Offset(0, -210));
-    await tester.pumpAndSettle();
-    expect(tester.getCenter(add), pinnedPosition);
+    final card = find.ancestor(of: cover, matching: find.byType(InkWell)).first;
+    final initial = tester.getRect(card);
     final scrollable = find
         .descendant(of: list, matching: find.byType(Scrollable))
         .first;
-    tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+    final position = tester.state<ScrollableState>(scrollable).position;
+    position.jumpTo(75);
+    await tester.pumpAndSettle();
+    final shifted = tester.getRect(card);
+    expect(shifted.size, initial.size);
+    expect(shifted.top, closeTo(initial.top - 75, .01));
+    await tester.drag(list, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(cover.hitTestable(), findsNothing);
+    final add = find.byTooltip('新建日期');
+    final search = find.byTooltip('搜索日期');
+    final title = find.text('日期').hitTestable().first;
+    final pinnedPosition = tester.getCenter(add);
+    expect(
+      tester.getCenter(title).dx,
+      closeTo(
+        tester.view.physicalSize.width / tester.view.devicePixelRatio / 2,
+        .01,
+      ),
+    );
+    expect(
+      tester.getCenter(search).dx,
+      greaterThan(tester.getCenter(title).dx),
+    );
+    expect(
+      tester.getRect(add).left - tester.getRect(search).right,
+      greaterThanOrEqualTo(6),
+    );
+    await tester.drag(list, const Offset(0, -210));
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(add), pinnedPosition);
+    position.jumpTo(0);
     await tester.pumpAndSettle();
     expect(cover.hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('日期卡片、列表和详情编辑使用同一种全屏缩放', (tester) async {
+    final data = _MotionData();
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: data,
+        items: data,
+        timeZones: data,
+        now: () => DateTime(2026, 12, 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (final source in [
+      find
+          .ancestor(of: find.text('置顶 · 重点日期'), matching: find.byType(InkWell))
+          .first,
+      find.widgetWithText(ListTile, '日期甲'),
+    ]) {
+      final origin = tester.getCenter(source);
+      await tester.tap(source);
+      await tester.pump();
+      await tester.pump();
+      final title = find.text('日期详情');
+      final scaffold = find
+          .ancestor(of: title, matching: find.byType(Scaffold))
+          .first;
+      expect((tester.getCenter(scaffold) - origin).distance, lessThan(2));
+      await tester.pumpAndSettle();
+      final detail = ModalRoute.of(tester.element(title));
+      expect(detail, isA<RememberZoomRoute<bool>>());
+      await tester.tap(find.text('编辑'));
+      await tester.pumpAndSettle();
+      expect(
+        ModalRoute.of(tester.element(find.text('编辑日期'))),
+        isA<RememberZoomRoute<DateEntry>>(),
+      );
+      await tester.tap(find.text('取消'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(BackButton));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 270));
+      expect((tester.getCenter(scaffold) - origin).distance, lessThan(48));
+      await tester.pumpAndSettle();
+    }
   });
 
   testWidgets('Android 返回手势移动和取消时保持当前页，提交才返回', (tester) async {
@@ -816,6 +887,10 @@ void main() {
     await tester.tap(find.text('相机'));
     await tester.pumpAndSettle();
     final pages = tester.widget<PageView>(find.byType(PageView)).controller!;
+    expect(
+      ModalRoute.of(tester.element(find.text('物品详情'))),
+      isA<RememberZoomRoute<bool>>(),
+    );
     expect(pages.page, 0);
 
     await tester.tap(find.byTooltip('下一张照片'));
@@ -887,6 +962,7 @@ void main() {
     await tester.pumpAndSettle();
     final detail = find.text('凭据详情');
     final detailRoute = ModalRoute.of(tester.element(detail));
+    expect(detailRoute, isA<RememberZoomRoute<void>>());
     expect(find.text('演示口令'), findsNothing);
     await tester.tap(find.byTooltip('显示密码'));
     await tester.pump();

@@ -11,13 +11,21 @@ const rememberSheetCurve = Cubic(.2, .85, .25, 1);
 class RememberZoomRoute<T> extends MaterialPageRoute<T> {
   RememberZoomRoute(this._source, {required super.builder});
 
-  final BuildContext _source;
+  RememberZoomRoute.fromDismissedSource(
+    this._launchRect, {
+    required super.builder,
+  }) : _source = null;
+
+  final BuildContext? _source;
   Rect? _launchRect;
   Rect? _returnRect;
 
-  Rect? _sourceRect() {
-    if (!_source.mounted) return null;
-    final button = _source.findRenderObject();
+  static Rect? captureSource(BuildContext source) =>
+      _sourceRect(source, Navigator.maybeOf(source));
+
+  static Rect? _sourceRect(BuildContext? source, NavigatorState? navigator) {
+    if (source == null || !source.mounted) return null;
+    final button = source.findRenderObject();
     final overlay = navigator?.overlay?.context.findRenderObject();
     if (button is! RenderBox ||
         !button.attached ||
@@ -46,12 +54,12 @@ class RememberZoomRoute<T> extends MaterialPageRoute<T> {
   @override
   void install() {
     super.install();
-    _launchRect = _sourceRect();
+    _launchRect ??= _sourceRect(_source, navigator);
   }
 
   @override
   bool didPop(T? result) {
-    _returnRect = _sourceRect();
+    _returnRect = _sourceRect(_source, navigator);
     return super.didPop(result);
   }
 

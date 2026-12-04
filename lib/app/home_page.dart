@@ -121,12 +121,13 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Future<void> _openBackup(BackupExporter exporter) async {
+  Future<void> _openBackup(BuildContext source, BackupExporter exporter) async {
     if (_openingBackup) return;
     setState(() => _openingBackup = true);
     try {
       final restored = await Navigator.of(context).push<bool>(
-        MaterialPageRoute(
+        RememberZoomRoute(
+          source,
           builder: (context) => BackupHomePage(
             exporter: exporter,
             importer: widget.backupImporter,
@@ -215,7 +216,7 @@ class _HomePageState extends State<HomePage> {
             ? null
             : _openSettings,
         onBackup: switch (widget.backupExporter) {
-          final exporter? when !_openingBackup => () => _openBackup(exporter),
+          final exporter? => (source) => _openBackup(source, exporter),
           _ => null,
         },
       ),

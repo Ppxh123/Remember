@@ -823,7 +823,7 @@ class RememberEmptyState extends StatelessWidget {
   final String title;
   final String description;
   final String actionLabel;
-  final VoidCallback onAction;
+  final ValueChanged<BuildContext> onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -847,8 +847,13 @@ class RememberEmptyState extends StatelessWidget {
             style: theme.textTheme.bodySmall,
           ),
           const SizedBox(height: 16),
-          RememberPress.button(
-            FilledButton(onPressed: onAction, child: Text(actionLabel)),
+          Builder(
+            builder: (source) => RememberPress.button(
+              FilledButton(
+                onPressed: () => onAction(source),
+                child: Text(actionLabel),
+              ),
+            ),
           ),
         ],
       ),

@@ -98,7 +98,7 @@ class _DatePageState extends State<DatePage> {
     });
   }
 
-  Future<void> _addDate([BuildContext? source]) async {
+  Future<void> _addDate(BuildContext source) async {
     final manager = _managed;
     final reminders = widget.reminders;
     int? createdId;
@@ -121,9 +121,7 @@ class _DatePageState extends State<DatePage> {
               );
             },
     );
-    final route = source == null
-        ? MaterialPageRoute<DateEntry>(builder: form)
-        : RememberZoomRoute<DateEntry>(source, builder: form);
+    final route = RememberZoomRoute<DateEntry>(source, builder: form);
     final saved = await Navigator.of(context).push(route);
     if (saved == null) return;
     await route.completed;
@@ -157,8 +155,13 @@ class _DatePageState extends State<DatePage> {
   int _days(DateEntry entry) =>
       entry.occurrenceFor(widget.today).difference(widget.today).inDays;
 
-  Future<void> _open(DateEntry entry, DatePins pins) async {
-    final route = MaterialPageRoute<bool>(
+  Future<void> _open(
+    BuildContext source,
+    DateEntry entry,
+    DatePins pins,
+  ) async {
+    final route = RememberZoomRoute<bool>(
+      source,
       builder: (_) => _DateDetails(
         initial: entry,
         today: widget.today,
@@ -442,7 +445,7 @@ class _DatePageState extends State<DatePage> {
               entry: next,
               today: widget.today,
               pinned: pinnedIds.contains(next.id),
-              onTap: () => _open(next, pins),
+              onOpen: (source) => _open(source, next, pins),
             ),
       rows: [
         _dateFilters(),
@@ -505,48 +508,50 @@ class _DatePageState extends State<DatePage> {
       fontWeight: FontWeight.w600,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-      leading: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surfaceContainer,
-          borderRadius: BorderRadius.circular(12),
+    return Builder(
+      builder: (source) => ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+        leading: Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surfaceContainer,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(switch (entry.type) {
+            DateEntryType.birthday => Icons.card_giftcard,
+            DateEntryType.anniversary => Icons.favorite_border,
+            DateEntryType.oneTime => Icons.event_outlined,
+          }, size: 21),
         ),
-        child: Icon(switch (entry.type) {
-          DateEntryType.birthday => Icons.card_giftcard,
-          DateEntryType.anniversary => Icons.favorite_border,
-          DateEntryType.oneTime => Icons.event_outlined,
-        }, size: 21),
-      ),
-      title: Text(entry.title),
-      subtitle: Text(
-        '$date · ${entry.type.label} · ${reminded ? '提醒' : '未提醒'}',
-      ),
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (days == 0)
-            Text('今天', style: count)
-          else
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: '${days.abs()}', style: count),
-                  TextSpan(text: days > 0 ? ' 天' : ' 天前'),
-                ],
+        title: Text(entry.title),
+        subtitle: Text(
+          '$date · ${entry.type.label} · ${reminded ? '提醒' : '未提醒'}',
+        ),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (days == 0)
+              Text('今天', style: count)
+            else
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: '${days.abs()}', style: count),
+                    TextSpan(text: days > 0 ? ' 天' : ' 天前'),
+                  ],
+                ),
+                style: theme.textTheme.bodySmall,
               ),
-              style: theme.textTheme.bodySmall,
-            ),
-          const SizedBox(width: 4),
-          if (reordering)
-            const SizedBox.square(dimension: 48)
-          else
-            const Icon(Icons.chevron_right, size: 17),
-        ],
+            const SizedBox(width: 4),
+            if (reordering)
+              const SizedBox.square(dimension: 48)
+            else
+              const Icon(Icons.chevron_right, size: 17),
+          ],
+        ),
+        onTap: reordering ? null : () => _open(source, entry, pins),
       ),
-      onTap: reordering ? null : () => _open(entry, pins),
     );
   }
 
@@ -575,34 +580,29 @@ class _DatePageState extends State<DatePage> {
     }
   }
 
-  Widget _header(BuildContext context, Widget? hero) {
+  Widget _header(BuildContext context) {
     const compactHeight = 52.0;
     final theme = Theme.of(context);
     final searchLabel = _searching ? '关闭搜索' : '搜索日期';
+    final searchIcon = _searching ? Icons.close : Icons.search;
     final expanded = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PageHeader(
-            title: '日期',
-            caption:
-                '${MaterialLocalizations.of(context).formatMediumDate(widget.today)} · ${widget.timeZone.label}',
-            actions: [
-              CircleAction(
-                label: searchLabel,
-                icon: _searching ? Icons.close : Icons.search,
-                onPressed: _toggleSearch,
-              ),
-              CircleAction(
-                label: '添加日期',
-                icon: Icons.add,
-                onOpen: _addDate,
-                primary: true,
-              ),
-            ],
+      child: PageHeader(
+        title: '日期',
+        caption:
+            '${MaterialLocalizations.of(context).formatMediumDate(widget.today)} · ${widget.timeZone.label}',
+        actions: [
+          CircleAction(
+            label: searchLabel,
+            icon: searchIcon,
+            onPressed: _toggleSearch,
           ),
-          if (hero != null) ...[hero, const SizedBox(height: 14)],
+          CircleAction(
+            label: '添加日期',
+            icon: Icons.add,
+            onOpen: _addDate,
+            primary: true,
+          ),
         ],
       ),
     );
@@ -612,9 +612,7 @@ class _DatePageState extends State<DatePage> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final expandedOpacity =
-              ((constraints.maxHeight - compactHeight) /
-                      (hero == null ? 38.0 : 104.0))
-                  .clamp(0.0, 1.0);
+              ((constraints.maxHeight - compactHeight) / 38.0).clamp(0.0, 1.0);
           final compactOpacity = 1 - expandedOpacity;
           final compactActive = compactOpacity >= .5;
           final scale = MediaQuery.disableAnimationsOf(context)
@@ -663,27 +661,37 @@ class _DatePageState extends State<DatePage> {
                             opacity: compactOpacity,
                             child: Material(
                               color: theme.colorScheme.surface,
-                              child: Row(
+                              child: Stack(
+                                alignment: Alignment.center,
                                 children: [
-                                  IconButton(
-                                    tooltip: searchLabel,
-                                    onPressed: _toggleSearch,
-                                    icon: Icon(
-                                      _searching ? Icons.close : Icons.search,
-                                    ),
+                                  Text(
+                                    '日期',
+                                    style: theme.textTheme.titleMedium,
                                   ),
-                                  Expanded(
-                                    child: Text(
-                                      '日期',
-                                      textAlign: TextAlign.center,
-                                      style: theme.textTheme.titleMedium,
-                                    ),
-                                  ),
-                                  Builder(
-                                    builder: (source) => IconButton(
-                                      tooltip: '新建日期',
-                                      onPressed: () => _addDate(source),
-                                      icon: const Icon(Icons.add),
+                                  Align(
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    child: Padding(
+                                      padding: const EdgeInsetsDirectional.only(
+                                        end: 12,
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          IconButton(
+                                            tooltip: searchLabel,
+                                            onPressed: _toggleSearch,
+                                            icon: Icon(searchIcon),
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Builder(
+                                            builder: (source) => IconButton(
+                                              tooltip: '新建日期',
+                                              onPressed: () => _addDate(source),
+                                              icon: const Icon(Icons.add),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -711,7 +719,12 @@ class _DatePageState extends State<DatePage> {
         return CustomScrollView(
           controller: _scroll,
           slivers: [
-            _header(context, content.hero),
+            _header(context),
+            if (content.hero case final hero?)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+                sliver: SliverToBoxAdapter(child: hero),
+              ),
             if (_searching)
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
@@ -849,7 +862,7 @@ class _DateDetailsState extends State<_DateDetails> {
     showRememberToast(context, text);
   }
 
-  Future<void> _edit() async {
+  Future<void> _edit(BuildContext source) async {
     if (_working) return;
     setState(() => _working = true);
     final id = _entry.id!;
@@ -866,7 +879,8 @@ class _DateDetailsState extends State<_DateDetails> {
     }
     if (!mounted) return;
     final saved = await Navigator.of(context).push<DateEntry>(
-      MaterialPageRoute(
+      RememberZoomRoute(
+        source.mounted ? source : null,
         builder: (context) => DateForm(
           initial: _entry,
           initialReminder: initialReminder,
@@ -981,9 +995,11 @@ class _DateDetailsState extends State<_DateDetails> {
           title: const Text('日期详情'),
           actions: [
             if (_canManage)
-              TextButton(
-                onPressed: _working ? null : _edit,
-                child: const Text('编辑'),
+              Builder(
+                builder: (source) => TextButton(
+                  onPressed: _working ? null : () => _edit(source),
+                  child: const Text('编辑'),
+                ),
               ),
           ],
         ),
@@ -1036,10 +1052,11 @@ class _DateDetailsState extends State<_DateDetails> {
                           child: _DateActionButton(
                             label: '分享 / 存图',
                             icon: Icons.ios_share,
-                            onTap: _working
+                            onOpen: _working
                                 ? null
-                                : () => Navigator.of(context).push<void>(
-                                    MaterialPageRoute(
+                                : (source) => Navigator.of(context).push<void>(
+                                    RememberZoomRoute(
+                                      source,
                                       builder: (_) => DateSharePage(
                                         entry: entry,
                                         today: widget.today,
@@ -1133,12 +1150,14 @@ class _DateActionButton extends StatelessWidget {
   const _DateActionButton({
     required this.label,
     required this.icon,
-    required this.onTap,
+    this.onTap,
+    this.onOpen,
   });
 
   final String label;
   final IconData icon;
   final VoidCallback? onTap;
+  final ValueChanged<BuildContext>? onOpen;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -1148,7 +1167,7 @@ class _DateActionButton extends StatelessWidget {
       color: Theme.of(context).colorScheme.surfaceContainerLowest,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: onTap,
+        onTap: onOpen == null ? onTap : () => onOpen!(context),
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 76),
           child: Padding(
@@ -1252,14 +1271,14 @@ class _DateHero extends StatelessWidget {
     required this.today,
     this.detail = false,
     this.pinned = false,
-    this.onTap,
+    this.onOpen,
   });
 
   final DateEntry entry;
   final DateTime today;
   final bool detail;
   final bool pinned;
-  final VoidCallback? onTap;
+  final ValueChanged<BuildContext>? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -1270,7 +1289,7 @@ class _DateHero extends StatelessWidget {
     final narrow = MediaQuery.sizeOf(context).width <= 380;
     final numberSize = detail ? (narrow ? 88.0 : 96.0) : (narrow ? 72.0 : 80.0);
     return RememberPress(
-      enabled: onTap != null,
+      enabled: onOpen != null,
       child: Material(
         animationDuration: Duration.zero,
         color: theme.colorScheme.surfaceContainerLowest,
@@ -1280,7 +1299,7 @@ class _DateHero extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: onTap,
+          onTap: onOpen == null ? null : () => onOpen!(context),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
             child: Column(
@@ -1413,7 +1432,7 @@ class _DateHero extends StatelessWidget {
                           ],
                         ),
                       ),
-                      if (onTap != null)
+                      if (onOpen != null)
                         const Align(
                           alignment: Alignment.centerRight,
                           child: Icon(Icons.chevron_right, size: 17),

@@ -7,7 +7,7 @@ import '../app/remember_ui.dart';
 import 'backup_format.dart';
 import 'backup_importer.dart';
 
-enum _Replacement { export, confirm }
+typedef _Replacement = ({bool confirmed, Rect? exportSource});
 
 class RestorePage extends StatefulWidget {
   const RestorePage({
@@ -17,7 +17,7 @@ class RestorePage extends StatefulWidget {
   });
 
   final BackupImporter importer;
-  final Future<void> Function(BuildContext context) openExport;
+  final Future<void> Function(BuildContext context, Rect? source) openExport;
 
   @override
   State<RestorePage> createState() => _RestorePageState();
@@ -130,25 +130,33 @@ class _RestorePageState extends State<RestorePage> {
             const SizedBox(height: 8),
             const Text('备份校验通过。恢复将整体替换本机的日期、物品、凭据和应用时区。你可以先导出当前数据。'),
             const SizedBox(height: 16),
-            RememberPress.button(
-              OutlinedButton(
-                onPressed: () => Navigator.pop(context, _Replacement.export),
-                child: const Text('先导出当前数据'),
+            Builder(
+              builder: (source) => RememberPress.button(
+                OutlinedButton(
+                  onPressed: () => Navigator.pop<_Replacement>(context, (
+                    confirmed: false,
+                    exportSource: RememberZoomRoute.captureSource(source),
+                  )),
+                  child: const Text('先导出当前数据'),
+                ),
               ),
             ),
             const SizedBox(height: 8),
             RememberPress.button(
               FilledButton(
-                onPressed: () => Navigator.pop(context, _Replacement.confirm),
+                onPressed: () => Navigator.pop<_Replacement>(context, (
+                  confirmed: true,
+                  exportSource: null,
+                )),
                 child: const Text('整体替换'),
               ),
             ),
           ],
         ),
       );
-      if (choice == _Replacement.confirm) return true;
-      if (!mounted || choice != _Replacement.export) return false;
-      await widget.openExport(context);
+      if (!mounted || choice == null) return false;
+      if (choice.confirmed) return true;
+      await widget.openExport(context, choice.exportSource);
     }
   }
 

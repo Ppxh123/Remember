@@ -13,16 +13,27 @@ class BackupHomePage extends StatelessWidget {
   final BackupExporter exporter;
   final BackupImporter? importer;
 
-  Future<void> _openExport(BuildContext context) =>
-      Navigator.of(context).push<void>(
-        MaterialPageRoute(builder: (_) => BackupPage(exporter: exporter)),
-      );
+  Widget _exportPage(BuildContext context) => BackupPage(exporter: exporter);
 
-  Future<void> _restore(BuildContext context, BackupImporter importer) async {
+  Future<void> _openExportFromConfirmation(
+    BuildContext context,
+    Rect? source,
+  ) => Navigator.of(context).push<void>(
+    RememberZoomRoute.fromDismissedSource(source, builder: _exportPage),
+  );
+
+  Future<void> _restore(
+    BuildContext context,
+    BuildContext source,
+    BackupImporter importer,
+  ) async {
     final restored = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(
-        builder: (_) =>
-            RestorePage(importer: importer, openExport: _openExport),
+      RememberZoomRoute(
+        source,
+        builder: (_) => RestorePage(
+          importer: importer,
+          openExport: _openExportFromConfirmation,
+        ),
       ),
     );
     if (context.mounted && restored == true) Navigator.of(context).pop(true);
@@ -66,21 +77,27 @@ class BackupHomePage extends StatelessWidget {
               const SizedBox(height: 18),
               SurfaceGroup(
                 children: [
-                  ListTile(
-                    leading: const Icon(Icons.upload_outlined),
-                    title: const Text('导出加密备份'),
-                    subtitle: const Text('保存为 .remember 文件'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => _openExport(context),
+                  Builder(
+                    builder: (source) => ListTile(
+                      leading: const Icon(Icons.upload_outlined),
+                      title: const Text('导出加密备份'),
+                      subtitle: const Text('保存为 .remember 文件'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => Navigator.of(source).push<void>(
+                        RememberZoomRoute(source, builder: _exportPage),
+                      ),
+                    ),
                   ),
                   if (importer case final available?) ...[
                     const Divider(indent: 54, endIndent: 16),
-                    ListTile(
-                      leading: const Icon(Icons.folder_open_outlined),
-                      title: const Text('从备份恢复'),
-                      subtitle: const Text('选择文件并验证备份口令'),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => _restore(context, available),
+                    Builder(
+                      builder: (source) => ListTile(
+                        leading: const Icon(Icons.folder_open_outlined),
+                        title: const Text('从备份恢复'),
+                        subtitle: const Text('选择文件并验证备份口令'),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _restore(context, source, available),
+                      ),
                     ),
                   ],
                 ],
