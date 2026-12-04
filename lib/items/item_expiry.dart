@@ -55,6 +55,10 @@ final class ItemExpiry {
   final DateTime date;
   final ShelfLife? shelfLife;
 
+  bool precedesPurchase(DateTime purchasedOn) => date.isBefore(
+    DateTime.utc(purchasedOn.year, purchasedOn.month, purchasedOn.day),
+  );
+
   String statusOn(DateTime today) {
     final days = date.difference(today).inDays;
     return switch (days) {
@@ -64,3 +68,5 @@ final class ItemExpiry {
     };
   }
 }
+
+const expiryBeforePurchase = '到期日不能早于购入日期';

@@ -38,9 +38,15 @@ final class LunarDate {
 
   int get signedMonth => isLeapMonth ? -month : month;
 
-  String get label =>
-      '$year年${isLeapMonth ? '闰' : ''}${calendar.LunarUtil.MONTH[month]}月'
-      '${calendar.LunarUtil.DAY[day]}';
+  static String monthLabel(int month, {bool isLeapMonth = false}) =>
+      '${isLeapMonth ? '闰' : ''}${calendar.LunarUtil.MONTH[month]}月';
+
+  static String dayLabel(int day) => calendar.LunarUtil.DAY[day];
+
+  String get monthDayLabel =>
+      '${monthLabel(month, isLeapMonth: isLeapMonth)}${dayLabel(day)}';
+
+  String get label => '$year年$monthDayLabel';
 
   late final DateTime gregorianDate = _gregorian(year, signedMonth, day);
 

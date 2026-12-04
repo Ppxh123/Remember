@@ -332,10 +332,18 @@ void main() {
     await tester.tap(find.text('农历').last);
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('农历日期'));
+    await tester.pumpAndSettle();
+    expect(find.text('闰二月'), findsOneWidget);
+    expect(find.text('初十'), findsOneWidget);
+    await tester.tap(find.text('完成'));
+    await tester.pumpAndSettle();
+
     await tester.enterText(find.byType(TextFormField), '闰月生日');
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
 
+    expect(find.text('闰二月初十 · 生日 · 未提醒'), findsOneWidget);
     await tester.tap(find.widgetWithText(ListTile, '闰月生日'));
     await tester.pumpAndSettle();
     expect(find.text('生日 · 农历'), findsNWidgets(2));
@@ -687,7 +695,7 @@ void main() {
     await tester.pump(const Duration(days: 1));
     await tester.tap(find.textContaining('已过去 ·'));
     await tester.pumpAndSettle();
-    expect(find.text('1 天前'), findsOneWidget);
+    expect(find.text('1 天前', findRichText: true), findsOneWidget);
     expect(find.text('搬家'), findsOneWidget);
   });
 }
@@ -746,7 +754,7 @@ class _EmptyItems implements ItemEntries {
   Future<List<ItemEntry>> readItems() async => [];
 
   @override
-  Future<void> addItem(ItemDraft item) async => throw UnimplementedError();
+  Future<int> addItem(ItemDraft item) async => throw UnimplementedError();
 
   @override
   Future<void> updateItemExpiry(int itemId, ItemExpiry? expiry) async {}
@@ -812,7 +820,7 @@ class _ReminderItems implements ItemEntries {
     ),
   ];
   @override
-  Future<void> addItem(ItemDraft item) async => throw UnimplementedError();
+  Future<int> addItem(ItemDraft item) async => throw UnimplementedError();
   @override
   Future<void> updateItemExpiry(int itemId, ItemExpiry? expiry) async {
     this.expiry = expiry;

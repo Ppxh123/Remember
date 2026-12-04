@@ -45,7 +45,7 @@ class _VaultPageState extends State<VaultPage> {
     _lifecycle = AppLifecycleListener(
       onHide: () {
         if (_session != null) {
-          _returnTo = (
+          _returnTo ??= (
             id: _selected?.id,
             query: _search.text,
             offset: _listScroll.hasClients ? _listScroll.offset : 0,
@@ -54,7 +54,7 @@ class _VaultPageState extends State<VaultPage> {
           setState(() => _lock(keepReturn: true));
         } else if (_awaitingForeground != null ||
             (Platform.isAndroid && _waiting && !_legacyCredentialActivity)) {
-          setState(_lock);
+          setState(() => _lock(keepReturn: _returnTo != null));
         }
       },
       onResume: () {
@@ -95,7 +95,10 @@ class _VaultPageState extends State<VaultPage> {
     _selected = null;
     _search.clear();
     _message = null;
-    _dismissSubpages(refresh: !disposing);
+    _dismissSubpages(
+      refresh: !disposing,
+      keepDetail: keepReturn && _returnTo?.id != null,
+    );
     if (session != null) unawaited(_close(session));
   }
 
@@ -184,12 +187,23 @@ class _VaultPageState extends State<VaultPage> {
       final credentials = await session.readRecords();
       if (!mounted || session != _session) return;
       final location = _returnTo;
+      final record = location?.id == null
+          ? null
+          : credentials
+                .where((record) => record.id == location!.id)
+                .firstOrNull;
       _returnTo = null;
       setState(() {
         _credentials = credentials;
         _waiting = false;
+        _selected = _detailRoute == null ? null : record;
         if (location != null) _search.text = location.query;
       });
+      if (_detailRoute != null && record == null) {
+        _dismissSubpages(refresh: true);
+      } else {
+        _subpageRevision.value++;
+      }
       if (location != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted || session != _session) return;
@@ -198,12 +212,6 @@ class _VaultPageState extends State<VaultPage> {
               location.offset.clamp(0.0, _listScroll.position.maxScrollExtent),
             );
           }
-          final record = location.id == null
-              ? null
-              : credentials
-                    .where((record) => record.id == location.id)
-                    .firstOrNull;
-          if (record != null) unawaited(_openDetails(record));
         });
       }
     } catch (_) {
@@ -304,20 +312,33 @@ class _VaultPageState extends State<VaultPage> {
   String _initial(Credential credential) =>
       credential.service.characters.firstOrNull?.toUpperCase() ?? '•';
 
-  MaterialPageRoute<void> _subpage(WidgetBuilder builder) {
+  MaterialPageRoute<void> _subpage(
+    WidgetBuilder builder, {
+    BuildContext? source,
+    bool detail = false,
+  }) {
     final session = _session;
-    return MaterialPageRoute<void>(
-      builder: (context) => Scaffold(
-        body: SafeArea(
-          child: ListenableBuilder(
-            listenable: _subpageRevision,
-            builder: (context, _) => mounted && session == _session
+    Widget page(BuildContext context) => Scaffold(
+      body: SafeArea(
+        child: ListenableBuilder(
+          listenable: _subpageRevision,
+          builder: (context, _) {
+            if (!mounted) return const SizedBox.expand();
+            if (detail) {
+              return _selected == null || _waiting
+                  ? _buildLocked(context, inDetail: true)
+                  : builder(context);
+            }
+            return session == _session
                 ? builder(context)
-                : const SizedBox.expand(),
-          ),
+                : const SizedBox.expand();
+          },
         ),
       ),
     );
+    return source == null
+        ? MaterialPageRoute<void>(builder: page)
+        : RememberZoomRoute<void>(source, builder: page);
   }
 
   Future<void> _pushSubpage(MaterialPageRoute<void> route) async {
@@ -327,11 +348,14 @@ class _VaultPageState extends State<VaultPage> {
     _subpages.remove(route);
   }
 
-  void _dismissSubpages({required bool refresh}) {
+  void _dismissSubpages({required bool refresh, bool keepDetail = false}) {
     if (_subpages.isEmpty) return;
-    final closing = _subpages.toList().reversed.toList();
-    _subpages.clear();
-    _detailRoute = null;
+    final preserved = keepDetail ? _detailRoute : null;
+    final closing = _subpages.toList().reversed
+        .where((route) => route != preserved)
+        .toList();
+    _subpages.removeWhere((route) => route != preserved);
+    _detailRoute = preserved;
     _formRoute = null;
     if (refresh) _subpageRevision.value++;
     void removePages() {
@@ -352,7 +376,7 @@ class _VaultPageState extends State<VaultPage> {
     }
   }
 
-  Future<void> _edit() async {
+  Future<void> _edit([BuildContext? source]) async {
     if (_session == null || _formRoute != null) return;
     _revealed = false;
     _subpageRevision.value++;
@@ -361,6 +385,7 @@ class _VaultPageState extends State<VaultPage> {
         initial: _selected?.credential,
         save: _saveCredential,
       ),
+      source: source,
     );
     _formRoute = route;
     await _pushSubpage(route);
@@ -372,88 +397,97 @@ class _VaultPageState extends State<VaultPage> {
     FocusManager.instance.primaryFocus?.unfocus();
     _revealed = false;
     _selected = record;
-    final route = _subpage(_buildDetails);
+    final route = _subpage(_buildDetails, detail: true);
     _detailRoute = route;
     await _pushSubpage(route);
     if (_detailRoute == route) {
       _detailRoute = null;
       _selected = null;
       _revealed = false;
+      if (_returnTo case final location?) {
+        _returnTo = (id: null, query: location.query, offset: location.offset);
+      }
     }
+  }
+
+  Widget _buildLocked(BuildContext context, {bool inDetail = false}) {
+    final theme = Theme.of(context);
+    return PageWidth(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        children: [
+          if (inDetail)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: BackButton(onPressed: () => Navigator.maybePop(context)),
+            )
+          else
+            const PageHeader(title: '保险箱', caption: '私人凭据'),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 430),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 25),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 13,
+                children: [
+                  Container(
+                    width: 106,
+                    height: 106,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerLowest,
+                      borderRadius: BorderRadius.circular(32),
+                      border: Border.all(
+                        color: theme.colorScheme.outlineVariant,
+                      ),
+                    ),
+                    child: const Icon(Icons.lock_outline, size: 48),
+                  ),
+                  Text(
+                    '保险箱已锁定',
+                    style: theme.textTheme.titleLarge,
+                    textAlign: TextAlign.center,
+                  ),
+                  Text(
+                    '使用设备身份验证，\n安全访问你的账号凭据。',
+                    style: theme.textTheme.bodySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                  if (_message case final message?)
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(message, textAlign: TextAlign.center),
+                    ),
+                  SizedBox(
+                    width: 220,
+                    child: RememberPress.button(
+                      FilledButton.icon(
+                        onPressed: _waiting ? null : _unlock,
+                        icon: const Icon(Icons.face_unlock_outlined),
+                        label: Text(_waiting ? '正在验证' : '验证身份'),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    '离开保险箱时自动上锁',
+                    style: theme.textTheme.bodySmall,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_session == null || _waiting) return _buildLocked(context);
     final theme = Theme.of(context);
-    if (_session == null || _waiting) {
-      return PageWidth(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-          children: [
-            const PageHeader(title: '保险箱', caption: '私人凭据'),
-            ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 430),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 25,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: 13,
-                  children: [
-                    Container(
-                      width: 106,
-                      height: 106,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerLowest,
-                        borderRadius: BorderRadius.circular(32),
-                        border: Border.all(
-                          color: theme.colorScheme.outlineVariant,
-                        ),
-                      ),
-                      child: const Icon(Icons.lock_outline, size: 48),
-                    ),
-                    Text(
-                      '保险箱已锁定',
-                      style: theme.textTheme.titleLarge,
-                      textAlign: TextAlign.center,
-                    ),
-                    Text(
-                      '使用设备身份验证，\n安全访问你的账号凭据。',
-                      style: theme.textTheme.bodySmall,
-                      textAlign: TextAlign.center,
-                    ),
-                    if (_message case final message?)
-                      Semantics(
-                        liveRegion: true,
-                        child: Text(message, textAlign: TextAlign.center),
-                      ),
-                    SizedBox(
-                      width: 220,
-                      child: RememberPress.button(
-                        FilledButton.icon(
-                          onPressed: _waiting ? null : _unlock,
-                          icon: const Icon(Icons.face_unlock_outlined),
-                          label: Text(_waiting ? '正在验证' : '验证身份'),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      '离开保险箱时自动上锁',
-                      style: theme.textTheme.bodySmall,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
 
     final query = _search.text.trim().toLowerCase();
     final matches = _credentials
@@ -480,7 +514,7 @@ class _VaultPageState extends State<VaultPage> {
         child: CompactPage(
           title: '保险箱',
           addLabel: '新建凭据',
-          onAdd: _edit,
+          onOpenAdd: _edit,
           child: ListView(
             controller: _listScroll,
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
@@ -498,7 +532,7 @@ class _VaultPageState extends State<VaultPage> {
                     label: '添加凭据',
                     icon: Icons.add,
                     primary: true,
-                    onPressed: _edit,
+                    onOpen: _edit,
                   ),
                 ],
               ),

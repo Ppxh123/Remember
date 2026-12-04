@@ -106,6 +106,10 @@ class _ItemFormState extends State<ItemForm> {
   bool get _validPurchase =>
       _purchasedOn != null && !_purchasedOn!.isAfter(widget.today);
 
+  bool get _expiryConflict =>
+      _purchasedOn != null &&
+      (_expiry?.precedesPurchase(_purchasedOn!) ?? false);
+
   Future<void> _clearPurchaseDate() async {
     if (_expiry != null &&
         !await confirmRemoval(
@@ -129,9 +133,15 @@ class _ItemFormState extends State<ItemForm> {
     final selected = await pickItemExpiry(
       context,
       today: widget.today,
+      purchasedOn: _purchasedOn!,
       initial: _expiry,
     );
-    if (mounted && selected != null) setState(() => _expiry = selected.expiry);
+    if (mounted && selected != null) {
+      setState(() {
+        _expiry = selected.expiry;
+        _error = null;
+      });
+    }
   }
 
   Future<void> _save() async {
@@ -144,6 +154,7 @@ class _ItemFormState extends State<ItemForm> {
       setState(() => _error = '请先填写购入日期，或清除原有到期日');
       return;
     }
+    if (_expiryConflict) return;
     setState(() {
       _busy = true;
       _error = null;
@@ -155,7 +166,12 @@ class _ItemFormState extends State<ItemForm> {
         expiry: _expiry,
         photos: List.of(_photos),
       );
-      await (widget.update ?? widget.entries.addItem)(draft);
+      final update = widget.update;
+      if (update == null) {
+        await widget.entries.addItem(draft);
+      } else {
+        await update(draft);
+      }
       if (mounted) {
         HapticFeedback.lightImpact();
         Navigator.of(context).pop(draft);
@@ -333,7 +349,12 @@ class _ItemFormState extends State<ItemForm> {
                                     : '${expiryLabel(context, _expiry!)} · 请校正购入日期'
                               : _expiry == null
                               ? '未设置'
+                              : _expiryConflict
+                              ? '${expiryLabel(context, _expiry!)} · $expiryBeforePurchase'
                               : expiryLabel(context, _expiry!),
+                          style: _expiryConflict
+                              ? TextStyle(color: colors.error)
+                              : null,
                         ),
                         trailing: !_validPurchase && _expiry != null
                             ? IconButton(

@@ -31,7 +31,7 @@ final class ItemDraft {
 
 abstract interface class ItemEntries {
   Future<List<ItemEntry>> readItems();
-  Future<void> addItem(ItemDraft item);
+  Future<int> addItem(ItemDraft item);
   Future<void> updateItemExpiry(int itemId, ItemExpiry? expiry);
   Future<List<Uint8List>> readItemPhotos(int itemId);
 }

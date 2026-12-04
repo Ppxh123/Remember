@@ -5,7 +5,8 @@ import 'package:flutter/services.dart';
 import 'remember_motion.dart';
 import 'remember_sheet.dart';
 
-export 'remember_motion.dart' show showRememberToast, dismissRememberToast;
+export 'remember_motion.dart'
+    show RememberZoomRoute, showRememberToast, dismissRememberToast;
 
 ThemeData rememberTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
@@ -184,23 +185,26 @@ class CircleAction extends StatelessWidget {
     super.key,
     required this.label,
     required this.icon,
-    required this.onPressed,
+    this.onPressed,
+    this.onOpen,
     this.primary = false,
-  });
+  }) : assert(onPressed == null || onOpen == null);
 
   final String label;
   final IconData icon;
   final VoidCallback? onPressed;
+  final ValueChanged<BuildContext>? onOpen;
   final bool primary;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final press = onOpen == null ? onPressed : () => onOpen!(context);
     return RememberPress(
-      enabled: onPressed != null,
+      enabled: press != null,
       child: IconButton.filled(
         tooltip: label,
-        onPressed: onPressed,
+        onPressed: press,
         style: IconButton.styleFrom(
           backgroundColor: primary
               ? colors.primary
@@ -858,13 +862,13 @@ class CompactPage extends StatefulWidget {
     required this.title,
     required this.child,
     this.addLabel,
-    this.onAdd,
+    this.onOpenAdd,
   });
 
   final String title;
   final Widget child;
   final String? addLabel;
-  final VoidCallback? onAdd;
+  final ValueChanged<BuildContext>? onOpenAdd;
 
   @override
   State<CompactPage> createState() => _CompactPageState();
@@ -925,11 +929,14 @@ class _CompactPageState extends State<CompactPage> {
                               style: theme.textTheme.titleMedium,
                             ),
                           ),
-                          if (widget.addLabel != null && widget.onAdd != null)
-                            IconButton(
-                              tooltip: widget.addLabel,
-                              onPressed: widget.onAdd,
-                              icon: const Icon(Icons.add),
+                          if (widget.addLabel != null &&
+                              widget.onOpenAdd != null)
+                            Builder(
+                              builder: (source) => IconButton(
+                                tooltip: widget.addLabel,
+                                onPressed: () => widget.onOpenAdd!(source),
+                                icon: const Icon(Icons.add),
+                              ),
                             )
                           else
                             const SizedBox(width: 48),

@@ -1,6 +1,7 @@
+import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show SynchronousFuture;
+import 'package:flutter/foundation.dart' show SynchronousFuture, listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart'
     show MatrixUtils, RenderAbstractViewport;
@@ -60,6 +61,7 @@ class _ItemsPageState extends State<ItemsPage> {
   final _selection = <int>{};
   bool _deleting = false;
   bool _confirmingDeletion = false;
+  bool _openingItem = false;
 
   ManagedItemEntries? get _manager => switch (widget.entries) {
     final ManagedItemEntries manager => manager,
@@ -80,16 +82,14 @@ class _ItemsPageState extends State<ItemsPage> {
   }
 
   _ItemCover _coverFor(ItemEntry item) {
-    final cover =
-        _covers.remove(item.id) ??
-        _ItemCover(
-          _manager?.readItemCover(item.id) ??
-              widget.entries
-                  .readItemPhotos(item.id)
-                  .then((photos) => photos.firstOrNull),
-        );
+    final cover = _covers.remove(item.id) ?? _ItemCover(_readCover(item.id));
     _storeCover(item.id, cover);
     return cover;
+  }
+
+  Future<Uint8List?> _readCover(int id) async {
+    final bytes = await _manager?.readItemCover(id);
+    return bytes ?? (await widget.entries.readItemPhotos(id)).firstOrNull;
   }
 
   void _storeCover(int id, _ItemCover cover) {
@@ -175,17 +175,23 @@ class _ItemsPageState extends State<ItemsPage> {
     });
   }
 
-  Future<void> _add() async {
+  Future<void> _add([BuildContext? source]) async {
     final previous = _entries;
-    final route = MaterialPageRoute<ItemDraft>(
-      builder: (_) => ItemForm(
-        today: widget.today,
-        entries: widget.entries,
-        pickPhotos: widget.pickPhotos,
-      ),
+    int? addedId;
+    Widget form(BuildContext context) => ItemForm(
+      today: widget.today,
+      entries: widget.entries,
+      pickPhotos: widget.pickPhotos,
+      update: (draft) async => addedId = await widget.entries.addItem(draft),
     );
+    final route = source == null
+        ? MaterialPageRoute<ItemDraft>(builder: form)
+        : RememberZoomRoute<ItemDraft>(source, builder: form);
     final saved = await Navigator.of(context).push(route);
     if (saved == null) return;
+    if (mounted && addedId != null) {
+      _storeCover(addedId!, _ItemCover.ready(saved.photos.firstOrNull));
+    }
     await route.completed;
     if (mounted) await _refreshAfterMutation(previous);
   }
@@ -211,7 +217,39 @@ class _ItemsPageState extends State<ItemsPage> {
   }
 
   Future<void> _open(ItemEntry item) async {
-    final photos = widget.entries.readItemPhotos(item.id);
+    if (_openingItem) return;
+    _openingItem = true;
+    final loading = widget.entries.readItemPhotos(item.id);
+    Future<List<Uint8List>> photos = loading;
+    try {
+      final values = List<Uint8List>.of(await loading);
+      if (!mounted ||
+          !widget.active ||
+          ModalRoute.of(context)?.isCurrent == false) {
+        return;
+      }
+      final first = values.firstOrNull;
+      if (first != null) {
+        final cover = _covers[item.id]?.bytes;
+        if (cover != null && listEquals(cover, first)) values[0] = cover;
+        unawaited(
+          precacheImage(MemoryImage(values.first), context, onError: (_, _) {}),
+        );
+        if (cover != values.first) {
+          setState(() => _storeCover(item.id, _ItemCover.ready(values.first)));
+        }
+      }
+      photos = SynchronousFuture(values);
+    } catch (_) {
+      // The detail page shows the existing photo read error.
+    } finally {
+      _openingItem = false;
+    }
+    if (!mounted ||
+        !widget.active ||
+        ModalRoute.of(context)?.isCurrent == false) {
+      return;
+    }
     final route = MaterialPageRoute<bool>(
       builder: (_) => _ItemDetails(
         item: item,
@@ -256,7 +294,7 @@ class _ItemsPageState extends State<ItemsPage> {
       child: CompactPage(
         title: '物品',
         addLabel: '新建物品',
-        onAdd: _selection.isEmpty ? _add : null,
+        onOpenAdd: _selection.isEmpty ? _add : null,
         child: FutureBuilder(
           future: _entries,
           builder: (context, snapshot) {
@@ -298,7 +336,7 @@ class _ItemsPageState extends State<ItemsPage> {
                             CircleAction(
                               label: '添加物品',
                               icon: Icons.add,
-                              onPressed: _add,
+                              onOpen: _add,
                               primary: true,
                             )
                           else ...[
@@ -553,8 +591,13 @@ class _ItemsPageState extends State<ItemsPage> {
             fit: BoxFit.cover,
             cacheWidth: 420,
             excludeFromSemantics: true,
-            errorBuilder: (context, error, stack) =>
-                _photoPlaceholder(context, onRetry: retryCover),
+            errorBuilder: (context, error, stack) => Image.memory(
+              bytes,
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              errorBuilder: (_, _, _) =>
+                  _photoPlaceholder(context, onRetry: retryCover),
+            ),
           );
     final itemCover = _coverFor(item);
     final photo = itemCover.loaded
@@ -894,7 +937,7 @@ class _ItemDetailsState extends State<_ItemDetails> {
         expiry: saved.expiry,
       );
       _expiry = saved.expiry;
-      _photos = Future.value(saved.photos);
+      _photos = SynchronousFuture(saved.photos);
       _photoRevision++;
     });
     widget.onChanged(saved);
@@ -927,6 +970,7 @@ class _ItemDetailsState extends State<_ItemDetails> {
     final selected = await pickItemExpiry(
       context,
       today: widget.today,
+      purchasedOn: purchased,
       initial: _expiry,
     );
     if (selected == null || !mounted) return;

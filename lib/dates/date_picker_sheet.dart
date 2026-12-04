@@ -7,12 +7,14 @@ Future<DateTime?> pickGregorianDate(
   BuildContext context, {
   required DateTime initialDate,
   required DateTime today,
+  DateTime? firstDate,
   DateTime? lastDate,
 }) => showRememberSheet<DateTime>(
   context,
   builder: (_) => _GregorianPicker(
     initialDate: initialDate,
     today: today,
+    firstDate: firstDate,
     lastDate: lastDate,
   ),
 );
@@ -45,10 +47,12 @@ class _GregorianPicker extends StatefulWidget {
   const _GregorianPicker({
     required this.initialDate,
     required this.today,
+    this.firstDate,
     this.lastDate,
   });
   final DateTime initialDate;
   final DateTime today;
+  final DateTime? firstDate;
   final DateTime? lastDate;
 
   @override
@@ -56,7 +60,9 @@ class _GregorianPicker extends StatefulWidget {
 }
 
 class _GregorianPickerState extends State<_GregorianPicker> {
-  static final _first = DateTime(1);
+  late final _first = widget.firstDate == null
+      ? DateTime(1)
+      : _local(widget.firstDate!);
   late final _last = widget.lastDate == null
       ? DateTime(9999, 12, 31)
       : _local(widget.lastDate!);
@@ -66,7 +72,10 @@ class _GregorianPickerState extends State<_GregorianPicker> {
 
   DateTime _local(DateTime date) => DateTime(date.year, date.month, date.day);
 
-  DateTime _bounded(DateTime date) => date.isAfter(_last) ? _last : date;
+  DateTime _bounded(DateTime date) {
+    if (date.isBefore(_first)) return _first;
+    return date.isAfter(_last) ? _last : date;
+  }
 
   void _changeDate({int? year, int? month, int? day}) {
     final y = year ?? _date.year;
@@ -102,7 +111,7 @@ class _GregorianPickerState extends State<_GregorianPicker> {
                     Expanded(
                       child: DateWheel(
                         label: '年份',
-                        first: 1,
+                        first: _first.year,
                         last: _last.year,
                         value: _date.year,
                         suffix: '年',
@@ -112,7 +121,7 @@ class _GregorianPickerState extends State<_GregorianPicker> {
                     Expanded(
                       child: DateWheel(
                         label: '月份',
-                        first: 1,
+                        first: _date.year == _first.year ? _first.month : 1,
                         last: _date.year == _last.year ? _last.month : 12,
                         value: _date.month,
                         suffix: '月',
@@ -122,7 +131,11 @@ class _GregorianPickerState extends State<_GregorianPicker> {
                     Expanded(
                       child: DateWheel(
                         label: '日期',
-                        first: 1,
+                        first:
+                            _date.year == _first.year &&
+                                _date.month == _first.month
+                            ? _first.day
+                            : 1,
                         last:
                             _date.year == _last.year &&
                                 _date.month == _last.month
@@ -147,10 +160,12 @@ class _GregorianPickerState extends State<_GregorianPicker> {
         Align(
           alignment: Alignment.centerRight,
           child: TextButton(
-            onPressed: () => setState(() {
-              _date = _bounded(_local(widget.today));
-              _calendarRevision++;
-            }),
+            onPressed: _local(widget.today).isBefore(_first)
+                ? null
+                : () => setState(() {
+                    _date = _bounded(_local(widget.today));
+                    _calendarRevision++;
+                  }),
             child: const Text('回到今天'),
           ),
         ),
@@ -383,7 +398,8 @@ class DateWheel extends StatefulWidget {
     required this.first,
     required this.last,
     required this.value,
-    required this.suffix,
+    this.suffix = '',
+    this.formatValue,
     required this.onChanged,
   });
   final String label;
@@ -391,6 +407,7 @@ class DateWheel extends StatefulWidget {
   final int last;
   final int value;
   final String suffix;
+  final String Function(int)? formatValue;
   final ValueChanged<int> onChanged;
 
   @override
@@ -456,7 +473,8 @@ class _DateWheelState extends State<DateWheel> {
             },
             itemBuilder: (context, index) => Center(
               child: Text(
-                '${widget.first + index}${widget.suffix}',
+                widget.formatValue?.call(widget.first + index) ??
+                    '${widget.first + index}${widget.suffix}',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: widget.first + index == widget.value
                       ? FontWeight.w600

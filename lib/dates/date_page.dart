@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderProxyBox;
 import 'package:flutter/services.dart';
 
 import '../app/remember_ui.dart';
@@ -77,6 +78,7 @@ class _DatePageState extends State<DatePage> {
   }
 
   final _search = TextEditingController();
+  final _scroll = ScrollController();
   bool _searching = false;
   bool _showPast = false;
   DateEntryType? _type;
@@ -85,6 +87,7 @@ class _DatePageState extends State<DatePage> {
   @override
   void dispose() {
     _search.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -95,41 +98,47 @@ class _DatePageState extends State<DatePage> {
     });
   }
 
-  Future<void> _addDate() async {
+  Future<void> _addDate([BuildContext? source]) async {
     final manager = _managed;
     final reminders = widget.reminders;
     int? createdId;
-    final route = MaterialPageRoute<DateEntry>(
-      builder: (_) => DateForm(
-        today: widget.today,
-        save: manager == null
-            ? widget.entries.add
-            : (entry) async {
-                createdId = await manager.createDate(entry);
-              },
-        onReminderSaved: manager == null || reminders == null
-            ? null
-            : (edit) async {
-                if (edit.options == null) return null;
-                return reminderFeedback(
-                  await reminders.save((
-                    scope: ReminderScope.date,
-                    id: createdId!,
-                  ), edit.options),
-                );
-              },
-      ),
+    Widget form(BuildContext context) => DateForm(
+      today: widget.today,
+      save: manager == null
+          ? widget.entries.add
+          : (entry) async {
+              createdId = await manager.createDate(entry);
+            },
+      onReminderSaved: manager == null || reminders == null
+          ? null
+          : (edit) async {
+              if (edit.options == null) return null;
+              return reminderFeedback(
+                await reminders.save((
+                  scope: ReminderScope.date,
+                  id: createdId!,
+                ), edit.options),
+              );
+            },
     );
+    final route = source == null
+        ? MaterialPageRoute<DateEntry>(builder: form)
+        : RememberZoomRoute<DateEntry>(source, builder: form);
     final saved = await Navigator.of(context).push(route);
     if (saved == null) return;
     await route.completed;
     if (mounted) _reload();
   }
 
-  void _toggleSearch() => setState(() {
-    _searching = !_searching;
-    if (!_searching) _search.clear();
-  });
+  void _toggleSearch() {
+    setState(() {
+      _searching = !_searching;
+      if (!_searching) _search.clear();
+    });
+    if (_searching && _scroll.hasClients && _scroll.offset > 0) {
+      _scroll.jumpTo(0);
+    }
+  }
 
   Future<void> _chooseOrder() async {
     final selected = await showChoices(
@@ -213,16 +222,22 @@ class _DatePageState extends State<DatePage> {
     }
   }
 
-  List<Widget> _content(
+  ({Widget? hero, List<Widget> rows}) _content(
     AsyncSnapshot<({List<DateEntry> dates, DatePins pins, Set<int> reminders})>
     snapshot,
   ) {
     if (snapshot.hasError) {
-      return [TextButton(onPressed: _reload, child: const Text('读取失败，重试'))];
+      return (
+        hero: null,
+        rows: [TextButton(onPressed: _reload, child: const Text('读取失败，重试'))],
+      );
     }
     final data = snapshot.data;
     if (data == null) {
-      return [const Center(child: CircularProgressIndicator())];
+      return (
+        hero: null,
+        rows: [const Center(child: CircularProgressIndicator())],
+      );
     }
     final entries = data.dates;
     final pins = data.pins;
@@ -420,38 +435,33 @@ class _DatePageState extends State<DatePage> {
         ),
       ],
     ];
-    return [
-      _DateResultTransition(
-        result: next != null,
-        children: [
-          if (next != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: _DateHero(
-                entry: next,
-                today: widget.today,
-                pinned: pinnedIds.contains(next.id),
-                onTap: () => _open(next, pins),
-              ),
+    return (
+      hero: next == null
+          ? null
+          : _DateHero(
+              entry: next,
+              today: widget.today,
+              pinned: pinnedIds.contains(next.id),
+              onTap: () => _open(next, pins),
             ),
-        ],
-      ),
-      _dateFilters(),
-      if (results.any((result) => result is SliverReorderableList))
-        ...results
-      else
-        _DateResultTransition(
-          result: (
-            _type,
-            query,
-            entries.isEmpty,
-            shownPins.length,
-            future.length,
-            past.length,
+      rows: [
+        _dateFilters(),
+        if (results.any((result) => result is SliverReorderableList))
+          ...results
+        else
+          _DateResultTransition(
+            result: (
+              _type,
+              query,
+              entries.isEmpty,
+              shownPins.length,
+              future.length,
+              past.length,
+            ),
+            children: results,
           ),
-          children: results,
-        ),
-    ];
+      ],
+    );
   }
 
   Widget _dateFilters() => FilterStrip<DateEntryType?>(
@@ -485,7 +495,16 @@ class _DatePageState extends State<DatePage> {
     bool reordering = false,
   }) {
     final theme = Theme.of(context);
-    final locale = MaterialLocalizations.of(context);
+    final occurrence = entry.occurrenceFor(widget.today);
+    final date =
+        entry.lunarDate?.monthDayLabel ??
+        '${occurrence.month}月${occurrence.day}日';
+    final days = _days(entry);
+    final count = theme.textTheme.titleMedium?.copyWith(
+      color: theme.colorScheme.onSurface,
+      fontWeight: FontWeight.w600,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
       leading: Container(
@@ -503,12 +522,23 @@ class _DatePageState extends State<DatePage> {
       ),
       title: Text(entry.title),
       subtitle: Text(
-        '${entry.lunarDate?.label ?? locale.formatMediumDate(entry.occurrenceFor(widget.today))} · ${entry.type.label}${reminded ? ' · 已设提醒' : ''}',
+        '$date · ${entry.type.label} · ${reminded ? '提醒' : '未提醒'}',
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(_daysLabel(_days(entry)), style: theme.textTheme.bodySmall),
+          if (days == 0)
+            Text('今天', style: count)
+          else
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: '${days.abs()}', style: count),
+                  TextSpan(text: days > 0 ? ' 天' : ' 天前'),
+                ],
+              ),
+              style: theme.textTheme.bodySmall,
+            ),
           const SizedBox(width: 4),
           if (reordering)
             const SizedBox.square(dimension: 48)
@@ -545,57 +575,180 @@ class _DatePageState extends State<DatePage> {
     }
   }
 
+  Widget _header(BuildContext context, Widget? hero) {
+    const compactHeight = 52.0;
+    final theme = Theme.of(context);
+    final searchLabel = _searching ? '关闭搜索' : '搜索日期';
+    final expanded = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          PageHeader(
+            title: '日期',
+            caption:
+                '${MaterialLocalizations.of(context).formatMediumDate(widget.today)} · ${widget.timeZone.label}',
+            actions: [
+              CircleAction(
+                label: searchLabel,
+                icon: _searching ? Icons.close : Icons.search,
+                onPressed: _toggleSearch,
+              ),
+              CircleAction(
+                label: '添加日期',
+                icon: Icons.add,
+                onOpen: _addDate,
+                primary: true,
+              ),
+            ],
+          ),
+          if (hero != null) ...[hero, const SizedBox(height: 14)],
+        ],
+      ),
+    );
+    return SliverResizingHeader(
+      minExtentPrototype: const SizedBox(height: compactHeight),
+      maxExtentPrototype: _HeaderExtent(child: expanded),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final expandedOpacity =
+              ((constraints.maxHeight - compactHeight) /
+                      (hero == null ? 38.0 : 104.0))
+                  .clamp(0.0, 1.0);
+          final compactOpacity = 1 - expandedOpacity;
+          final compactActive = compactOpacity >= .5;
+          final scale = MediaQuery.disableAnimationsOf(context)
+              ? 1.0
+              : .93 + .07 * expandedOpacity;
+          return ClipRect(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (expandedOpacity > 0)
+                  IgnorePointer(
+                    ignoring: compactActive,
+                    child: ExcludeSemantics(
+                      excluding: compactActive,
+                      child: ExcludeFocus(
+                        excluding: compactActive,
+                        child: Opacity(
+                          opacity: expandedOpacity,
+                          child: OverflowBox(
+                            alignment: Alignment.topCenter,
+                            minHeight: 0,
+                            maxHeight: double.infinity,
+                            child: Transform.scale(
+                              scale: scale,
+                              alignment: Alignment.topCenter,
+                              child: expanded,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (compactOpacity > 0)
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: compactHeight,
+                    child: IgnorePointer(
+                      ignoring: !compactActive,
+                      child: ExcludeSemantics(
+                        excluding: !compactActive,
+                        child: ExcludeFocus(
+                          excluding: !compactActive,
+                          child: Opacity(
+                            opacity: compactOpacity,
+                            child: Material(
+                              color: theme.colorScheme.surface,
+                              child: Row(
+                                children: [
+                                  IconButton(
+                                    tooltip: searchLabel,
+                                    onPressed: _toggleSearch,
+                                    icon: Icon(
+                                      _searching ? Icons.close : Icons.search,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      '日期',
+                                      textAlign: TextAlign.center,
+                                      style: theme.textTheme.titleMedium,
+                                    ),
+                                  ),
+                                  Builder(
+                                    builder: (source) => IconButton(
+                                      tooltip: '新建日期',
+                                      onPressed: () => _addDate(source),
+                                      icon: const Icon(Icons.add),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => PageWidth(
-    child: CompactPage(
-      title: '日期',
-      addLabel: '新建日期',
-      onAdd: _addDate,
-      child: FutureBuilder(
-        future: _entries,
-        builder: (context, snapshot) => CustomScrollView(
+    child: FutureBuilder(
+      future: _entries,
+      builder: (context, snapshot) {
+        final content = _content(snapshot);
+        return CustomScrollView(
+          controller: _scroll,
           slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              sliver: SliverList.list(
-                children: [
-                  PageHeader(
-                    title: '日期',
-                    caption:
-                        '${MaterialLocalizations.of(context).formatMediumDate(widget.today)} · ${widget.timeZone.label}',
-                    actions: [
-                      CircleAction(
-                        label: _searching ? '关闭搜索' : '搜索日期',
-                        icon: _searching ? Icons.close : Icons.search,
-                        onPressed: _toggleSearch,
-                      ),
-                      CircleAction(
-                        label: '添加日期',
-                        icon: Icons.add,
-                        onPressed: _addDate,
-                        primary: true,
-                      ),
-                    ],
+            _header(context, content.hero),
+            if (_searching)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                sliver: SliverToBoxAdapter(
+                  child: SearchField(
+                    hint: '搜索日期',
+                    controller: _search,
+                    autofocus: true,
+                    onChanged: (_) => setState(() {}),
                   ),
-                  if (_searching) ...[
-                    SearchField(
-                      hint: '搜索日期',
-                      controller: _search,
-                      autofocus: true,
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                ],
+                ),
               ),
-            ),
-            ..._dateSlivers(_content(snapshot)),
+            ..._dateSlivers(content.rows),
             const SliverToBoxAdapter(child: SizedBox(height: 24)),
           ],
-        ),
-      ),
+        );
+      },
     ),
   );
+}
+
+// The sliver measures this copy and paints the live header separately.
+class _HeaderExtent extends SingleChildRenderObjectWidget {
+  const _HeaderExtent({required super.child});
+
+  @override
+  RenderProxyBox createRenderObject(BuildContext context) => RenderProxyBox();
+
+  @override
+  SingleChildRenderObjectElement createElement() => _HeaderExtentElement(this);
+}
+
+class _HeaderExtentElement extends SingleChildRenderObjectElement {
+  _HeaderExtentElement(super.widget);
+
+  @override
+  void debugVisitOnstageChildren(ElementVisitor visitor) {}
 }
 
 class _DateResultTransition extends StatelessWidget {
@@ -1092,12 +1245,6 @@ class _BirthdayMetrics extends StatelessWidget {
     );
   }
 }
-
-String _daysLabel(int days) => switch (days) {
-  > 0 => '$days 天',
-  0 => '今天',
-  _ => '${days.abs()} 天前',
-};
 
 class _DateHero extends StatelessWidget {
   const _DateHero({

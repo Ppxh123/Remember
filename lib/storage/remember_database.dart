@@ -182,17 +182,29 @@ final class RememberDatabase
     ];
   }
 
-  Map<String, Object?> _itemValues(ItemDraft item) => {
-    'name': item.name,
-    'purchased_on': item.purchasedOn?.millisecondsSinceEpoch,
-    ..._expiryValues(item.expiry),
-  };
+  Map<String, Object?> _itemValues(ItemDraft item) {
+    _validateExpiry(item.expiry, item.purchasedOn);
+    return {
+      'name': item.name,
+      'purchased_on': item.purchasedOn?.millisecondsSinceEpoch,
+      ..._expiryValues(item.expiry),
+    };
+  }
+
+  void _validateExpiry(ItemExpiry? expiry, DateTime? purchasedOn) {
+    if (expiry == null) return;
+    if (purchasedOn == null) throw ArgumentError('请先填写购入日期');
+    if (expiry.precedesPurchase(purchasedOn)) {
+      throw ArgumentError(expiryBeforePurchase);
+    }
+  }
 
   @override
-  Future<void> addItem(ItemDraft item) async {
-    await (await _open()).transaction((transaction) async {
+  Future<int> addItem(ItemDraft item) async {
+    return (await _open()).transaction((transaction) async {
       final id = await transaction.insert('items', _itemValues(item));
       await _writePhotos(transaction, id, item.photos);
+      return id;
     });
   }
 
@@ -268,6 +280,22 @@ final class RememberDatabase
   @override
   Future<void> updateItemExpiry(int itemId, ItemExpiry? expiry) async {
     await (await _open()).transaction((transaction) async {
+      if (expiry != null) {
+        final rows = await transaction.query(
+          'items',
+          columns: ['purchased_on'],
+          where: 'id = ?',
+          whereArgs: [itemId],
+        );
+        if (rows.isEmpty) throw StateError('Item no longer exists');
+        final purchased = rows.single['purchased_on'] as int?;
+        _validateExpiry(
+          expiry,
+          purchased == null
+              ? null
+              : DateTime.fromMillisecondsSinceEpoch(purchased, isUtc: true),
+        );
+      }
       await transaction.update(
         'items',
         _expiryValues(expiry),

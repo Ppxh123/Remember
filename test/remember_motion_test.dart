@@ -15,6 +15,69 @@ import 'package:remember/items/items_page.dart';
 import 'package:remember/vault/credential_vault.dart';
 
 void main() {
+  testWidgets('日期新建页从图标位置展开并保持表单状态', (tester) async {
+    final data = _MotionData();
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: data,
+        items: data,
+        timeZones: data,
+        now: () => DateTime(2026, 12, 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final add = find.byTooltip('添加日期');
+    final origin = tester.getCenter(add);
+    await tester.tap(add);
+    await tester.pump();
+    await tester.pump();
+    final zoom = find.byKey(const ValueKey('remember-zoom-scale'));
+    expect(zoom, findsOneWidget);
+    final title = find.text('新建日期');
+    final scaffold = find
+        .ancestor(of: title, matching: find.byType(Scaffold))
+        .first;
+    expect((tester.getCenter(scaffold) - origin).distance, lessThan(2));
+    final firstFrame = tester.getRect(title);
+    final field = tester.element(find.byType(TextFormField));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(title).width, greaterThan(firstFrame.width));
+    expect(tester.element(find.byType(TextFormField)), same(field));
+    await tester.enterText(find.byType(TextFormField), '临时日期');
+    final route = ModalRoute.of(tester.element(title));
+    expect(route, isA<RememberZoomRoute<DateEntry>>());
+  });
+
+  testWidgets('日期封面随滚动收起，紧凑标题吸顶后可再次展开', (tester) async {
+    final data = _LongDateList();
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: data,
+        items: data,
+        timeZones: data,
+        now: () => DateTime(2026, 12, 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final cover = find.text('置顶 · 重点日期');
+    final list = find.byType(CustomScrollView).hitTestable();
+    expect(cover.hitTestable(), findsOneWidget);
+    await tester.drag(list, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(cover, findsNothing);
+    final add = find.byTooltip('新建日期');
+    final pinnedPosition = tester.getCenter(add);
+    await tester.drag(list, const Offset(0, -210));
+    await tester.pumpAndSettle();
+    expect(tester.getCenter(add), pinnedPosition);
+    final scrollable = find
+        .descendant(of: list, matching: find.byType(Scrollable))
+        .first;
+    tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+    await tester.pumpAndSettle();
+    expect(cover.hitTestable(), findsOneWidget);
+  });
+
   testWidgets('Android 返回手势移动和取消时保持当前页，提交才返回', (tester) async {
     final data = _MotionData();
     await tester.pumpWidget(
@@ -822,6 +885,8 @@ void main() {
 
     await tester.tap(find.text('测试凭据'));
     await tester.pumpAndSettle();
+    final detail = find.text('凭据详情');
+    final detailRoute = ModalRoute.of(tester.element(detail));
     expect(find.text('演示口令'), findsNothing);
     await tester.tap(find.byTooltip('显示密码'));
     await tester.pump();
@@ -839,6 +904,10 @@ void main() {
     await tester.pump();
     expect(find.text('演示口令'), findsNothing);
     expect(find.text('保险箱已锁定'), findsOneWidget);
+    expect(
+      ModalRoute.of(tester.element(find.text('保险箱已锁定'))),
+      same(detailRoute),
+    );
     expect(calls, contains('lock'));
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -846,6 +915,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls.where((call) => call == 'unlock'), hasLength(2));
     expect(find.byTooltip('显示密码'), findsOneWidget);
+    expect(ModalRoute.of(tester.element(detail)), same(detailRoute));
     expect(find.text('演示口令'), findsNothing);
   });
 
@@ -1100,7 +1170,7 @@ class _LayoutEntries implements ItemEntries {
   }
 
   @override
-  Future<void> addItem(ItemDraft item) async => throw UnimplementedError();
+  Future<int> addItem(ItemDraft item) async => throw UnimplementedError();
 
   @override
   Future<void> updateItemExpiry(int itemId, _) async =>
@@ -1151,6 +1221,19 @@ class _CarouselEntries extends _LayoutEntries {
 
   @override
   Future<List<Uint8List>> readItemPhotos(int itemId) async => [_png, _png];
+}
+
+class _LongDateList extends _MotionData {
+  @override
+  Future<List<DateEntry>> read() async => [
+    ...await super.read(),
+    for (var index = 3; index <= 25; index++)
+      DateEntry(
+        id: index,
+        title: '日期 $index',
+        targetDate: DateTime(2026, 12, index),
+      ),
+  ];
 }
 
 class _MotionCiphertexts implements ManagedCredentialCiphertexts {

@@ -1,11 +1,133 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter/services.dart';
 
 const rememberMotionCurve = Cubic(.2, .78, .25, 1);
 const rememberNavigationCurve = Cubic(.2, .8, .25, 1);
 const rememberSheetCurve = Cubic(.2, .85, .25, 1);
+
+class RememberZoomRoute<T> extends MaterialPageRoute<T> {
+  RememberZoomRoute(this._source, {required super.builder});
+
+  final BuildContext _source;
+  Rect? _launchRect;
+  Rect? _returnRect;
+
+  Rect? _sourceRect() {
+    if (!_source.mounted) return null;
+    final button = _source.findRenderObject();
+    final overlay = navigator?.overlay?.context.findRenderObject();
+    if (button is! RenderBox ||
+        !button.attached ||
+        !button.hasSize ||
+        overlay is! RenderBox ||
+        !overlay.hasSize) {
+      return null;
+    }
+    final rect = MatrixUtils.transformRect(
+      button.getTransformTo(overlay),
+      Offset.zero & button.size,
+    );
+    final viewport = RenderAbstractViewport.maybeOf(button);
+    if (viewport != null &&
+        !viewport.paintBounds.contains(
+          MatrixUtils.transformPoint(
+            button.getTransformTo(viewport),
+            button.size.center(Offset.zero),
+          ),
+        )) {
+      return null;
+    }
+    return (Offset.zero & overlay.size).contains(rect.center) ? rect : null;
+  }
+
+  @override
+  void install() {
+    super.install();
+    _launchRect = _sourceRect();
+  }
+
+  @override
+  bool didPop(T? result) {
+    _returnRect = _sourceRect();
+    return super.didPop(result);
+  }
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 340);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 280);
+
+  @override
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final fallback = super.buildTransitions(
+      context,
+      animation,
+      secondaryAnimation,
+      child,
+    );
+    if (MediaQuery.disableAnimationsOf(context) || _launchRect == null) {
+      return fallback;
+    }
+    return _PredictiveBack(
+      route: this,
+      child: AnimatedBuilder(
+        animation: animation,
+        child: child,
+        builder: (context, child) {
+          final returning = animation.status == AnimationStatus.reverse;
+          final source = returning ? _returnRect : _launchRect;
+          final progress = rememberMotionCurve.transform(animation.value);
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              final size = constraints.biggest;
+              final midpoint = size.center(Offset.zero);
+              final fromScale = source == null
+                  ? 1.0
+                  : (source.shortestSide / size.shortestSide).clamp(.01, 1.0);
+              final scale = fromScale + (1 - fromScale) * progress;
+              final offset = source == null
+                  ? Offset(0, 7 * (1 - progress))
+                  : Offset.lerp(
+                      source.center - midpoint,
+                      Offset.zero,
+                      progress,
+                    )!;
+              return Transform.translate(
+                offset: offset,
+                child: Transform.scale(
+                  key: const ValueKey('remember-zoom-scale'),
+                  scale: scale,
+                  child: ClipRRect(
+                    clipBehavior: source == null || progress == 1
+                        ? Clip.none
+                        : Clip.antiAlias,
+                    borderRadius: BorderRadius.circular(72 * (1 - progress)),
+                    child: ColoredBox(
+                      color: Theme.of(context).scaffoldBackgroundColor,
+                      child: Opacity(
+                        opacity: (progress * 3).clamp(0, 1),
+                        child: child,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
 
 class RememberAndroidTransitions extends PageTransitionsBuilder {
   const RememberAndroidTransitions({this.fadeOnly = false});

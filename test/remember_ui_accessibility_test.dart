@@ -234,7 +234,7 @@ class _Fixture implements DateEntries, ItemEntries, AppTimeZoneStore {
   ];
 
   @override
-  Future<void> addItem(ItemDraft item) async {}
+  Future<int> addItem(ItemDraft item) async => 1;
 
   @override
   Future<void> updateItemExpiry(int itemId, _) async {}

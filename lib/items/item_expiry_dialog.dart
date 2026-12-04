@@ -9,16 +9,27 @@ typedef ExpiryEdit = ({ItemExpiry? expiry});
 Future<ExpiryEdit?> pickItemExpiry(
   BuildContext context, {
   required DateTime today,
+  required DateTime purchasedOn,
   ItemExpiry? initial,
 }) => showRememberSheet(
   context,
-  builder: (_) => ItemExpiryDialog(today: today, initialExpiry: initial),
+  builder: (_) => ItemExpiryDialog(
+    today: today,
+    purchasedOn: purchasedOn,
+    initialExpiry: initial,
+  ),
 );
 
 class ItemExpiryDialog extends StatefulWidget {
-  const ItemExpiryDialog({required this.today, this.initialExpiry, super.key});
+  const ItemExpiryDialog({
+    required this.today,
+    required this.purchasedOn,
+    this.initialExpiry,
+    super.key,
+  });
 
   final DateTime today;
+  final DateTime purchasedOn;
   final ItemExpiry? initialExpiry;
 
   @override
@@ -49,6 +60,7 @@ class _ItemExpiryDialogState extends State<ItemExpiryDialog> {
       context,
       initialDate: _calculate ? _producedOn : _directDate,
       today: widget.today,
+      firstDate: _calculate ? null : widget.purchasedOn,
     );
     if (selected == null || !mounted) return;
     final date = DateTime.utc(selected.year, selected.month, selected.day);
@@ -83,6 +95,10 @@ class _ItemExpiryDialogState extends State<ItemExpiryDialog> {
         () =>
             _error = amount == null || amount < 1 ? '请输入正整数保质期' : '推算日期超出可录入范围',
       );
+      return;
+    }
+    if (expiry.precedesPurchase(widget.purchasedOn)) {
+      setState(() => _error = expiryBeforePurchase);
       return;
     }
     Navigator.pop(context, (expiry: expiry));
@@ -128,10 +144,7 @@ class _ItemExpiryDialogState extends State<ItemExpiryDialog> {
                         TextFormField(
                           controller: _quantity,
                           keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            labelText: '保质期',
-                            errorText: _error,
-                          ),
+                          decoration: InputDecoration(labelText: '保质期'),
                           onChanged: (_) => setState(() => _error = null),
                         ),
                         const Divider(indent: 16, endIndent: 16),
@@ -165,6 +178,14 @@ class _ItemExpiryDialogState extends State<ItemExpiryDialog> {
             child: Text(
               '预计${expiryLabel(context, preview)}',
               style: theme.textTheme.bodySmall,
+            ),
+          ),
+        if (_error case final message?)
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              message,
+              style: TextStyle(color: theme.colorScheme.error),
             ),
           ),
         const SizedBox(height: 12),
