@@ -1,0 +1,7 @@
+API 36, RememberVaultQA36. Isolated SQLite seeded with two undated and dated fixture branches.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/android_supplemental_states_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_ITEM_DETAIL_FALLBACKS_ONLY=true
+Both detail screens had no photo carousel. The purchase-only and expiry-only branches retain prior evidence.
+I/flutter (10231): 00:00 +0: Android 物品详情隐去空数字并优先显示到期天数
+I/flutter (10231): ITEM_DETAIL_FALLBACKS undated: no day card; both: expiry 4 days, no holding 11 days
+I/flutter (10231): 00:08 +2: All tests passed!
+All tests passed.

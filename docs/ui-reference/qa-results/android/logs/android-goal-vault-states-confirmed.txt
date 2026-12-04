@@ -1,0 +1,377 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             20.6s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,476ms
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:60039/8aywqh-XK9o=/
+VMServiceFlutterDriver: Isolate found with number: 2982275108366607
+VMServiceFlutterDriver: Isolate 2982275108366607 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 4728): 00:00 +0: Android 保险箱取消认证、深色搜索及独立库 CRUD
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller( 4728): Installing profile for io.github.ppxh123.remember
+D/InsetsController( 4728): hide(ime(), fromIme=false)
+I/ImeTracker( 4728): io.github.ppxh123.remember:80ca9bc8: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 4728): AssetManager2(0x7ee404c656d8) locale list changing from [] to [en-US]
+I/pxh123.remember( 4728): AssetManager2(0x7ee404c63158) locale list changing from [] to [en-US]
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/ImeTracker( 4728): io.github.ppxh123.remember:f1a4166d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+D/InsetsController( 4728): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 4728): io.github.ppxh123.remember:eed7670b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+I/ImeTracker( 4728): io.github.ppxh123.remember:eed7670b: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 4728): The input method toggled cursor monitoring on
+I/ImeTracker( 4728): io.github.ppxh123.remember:d7528653: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+I/ImeTracker( 4728): io.github.ppxh123.remember:d7528653: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/ImeTracker( 4728): io.github.ppxh123.remember:ef42b83b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+I/ImeTracker( 4728): io.github.ppxh123.remember:ef42b83b: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+W/RemoteInputConnectionImpl( 4728): getSurroundingText on inactive InputConnection
+I/ImeTracker( 4728): io.github.ppxh123.remember:913e78c3: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+I/ImeTracker( 4728): io.github.ppxh123.remember:913e78c3: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/ImeTracker( 4728): io.github.ppxh123.remember:eae7360: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+I/ImeTracker( 4728): io.github.ppxh123.remember:eae7360: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+W/RemoteInputConnectionImpl( 4728): requestCursorUpdates on inactive InputConnection
+W/RemoteInputConnectionImpl( 4728): getSurroundingText on inactive InputConnection
+W/InteractionJankMonitor( 4728): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.ppxh123.remember
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/InputConnectionAdaptor( 4728): The input method toggled cursor monitoring on
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+I/ImeTracker( 4728): io.github.ppxh123.remember:f1a4166d: onShown
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99582, 22485080, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99604, 20948921, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed App frame:UNKNOWN: 3, 99626, 59673462, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:UNKNOWN: 3, 99626, 59673462, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99663, 14935550, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99685, 8578469, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99707, 15157159, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99729, 12606739, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99751, 16207121, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99794, 37257261, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99838, 14685723, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99874, 26659161, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99918, 7628988, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99947, 9033961, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 99976, 18720895, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 4728): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-80
+I/ImeTracker( 4728): io.github.ppxh123.remember:ef626b8d: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 4728): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 4728): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@6da9601
+D/InsetsController( 4728): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 4728): Compat change id reported: 395521150; UID 10226; state: ENABLED
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+E/flutter ( 4728): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+I/ImeTracker( 4728): system_server:290dfd17: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100372, 51980029, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100403, 8909166, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100425, 11210896, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100440, 9895173, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100462, 9193440, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100484, 11583121, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100506, 18319173, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100528, 9578434, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100543, 6810098, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100565, 15694101, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100580, 9771773, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100602, 11346696, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100624, 10970779, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100653, 8000755, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100682, 6028331, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100711, 7264564, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100740, 9586010, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 100769, 44828486, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 4728): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-81
+I/ImeTracker( 4728): io.github.ppxh123.remember:32764f79: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+D/InsetsController( 4728): Setting requestedVisibleTypes to -1 (was -9)
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/InputConnectionAdaptor( 4728): The input method toggled cursor monitoring on
+I/ImeTracker( 4728): system_server:ef6d6758: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/AssistStructure( 4728): Flattened final assist data: 488 bytes, containing 1 windows, 3 views
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+I/ImeTracker( 4728): io.github.ppxh123.remember:32764f79: onShown
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+I/ImeTracker( 4728): io.github.ppxh123.remember:65e2edfb: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 4728): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 4728): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@6da9601
+D/InsetsController( 4728): Setting requestedVisibleTypes to -9 (was -1)
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+I/ImeTracker( 4728): system_server:e9215bc4: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102073, 9823493, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102095, 7655967, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102110, 8758428, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102125, 8010495, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102140, 9056376, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102155, 7261390, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed App frame:UNKNOWN: 3, 102170, 50232023, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:UNKNOWN: 3, 102170, 50232023, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102177, 5021904, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102192, 9335645, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102207, 8319269, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102222, 8415140, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102244, 7823861, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102266, 6026984, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102288, 7481235, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102310, 21803499, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102325, 10405620, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 102340, 15045287, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 4728): Not triggering com.android.telemetry.interaction-jank-monitor-81 - not enough time since last trigger
+E/flutter ( 4728): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+I/pxh123.remember( 4728): AssetManager2(0x7ee404c90978) locale list changing from [] to [en-US]
+I/ImeTracker( 4728): io.github.ppxh123.remember:e06650b8: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+D/InsetsController( 4728): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 4728): io.github.ppxh123.remember:e7d6458c: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+I/ImeTracker( 4728): io.github.ppxh123.remember:e7d6458c: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 4728): The input method toggled cursor monitoring on
+I/ImeTracker( 4728): io.github.ppxh123.remember:479ddecb: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 4728): hide(ime(), fromIme=false)
+D/InsetsController( 4728): Setting requestedVisibleTypes to -9 (was -1)
+I/pxh123.remember( 4728): AssetManager2(0x7ee404c8c7d8) locale list changing from [] to [en-US]
+W/WindowOnBackDispatcher( 4728): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@6da9601
+I/ImeTracker( 4728): system_server:e60d87b1: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 4728): io.github.ppxh123.remember:df2e7d95: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+D/InsetsController( 4728): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 4728): io.github.ppxh123.remember:5ff2fdfd: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4728): show(ime(), fromIme=false)
+I/ImeTracker( 4728): io.github.ppxh123.remember:5ff2fdfd: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/InputConnectionAdaptor( 4728): The input method toggled cursor monitoring on
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+I/ImeTracker( 4728): system_server:96a371f0: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 4728): io.github.ppxh123.remember:41b70268: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 4728): hide(ime(), fromIme=false)
+D/InsetsController( 4728): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker( 4728): io.github.ppxh123.remember:df2e7d95: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+D/FlutterJNI( 4728): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 4728): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@6da9601
+I/ImeTracker( 4728): system_server:eec89fd: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103770, 7846120, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103792, 4949160, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103807, 6773018, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103829, 6331515, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103851, 8336986, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103873, 8341890, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103895, 8506666, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103917, 7888125, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103939, 6956939, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103961, 6797389, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 103983, 7589676, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 104005, 4895656, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 104027, 8094494, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 104049, 5700157, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 104071, 7781600, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 104093, 5549529, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 104108, 8151872, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 104130, 8552488, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4728): Missed SF frame:JANK_COMPOSER, 104152, 19914248, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 4728): Not triggering com.android.telemetry.interaction-jank-monitor-81 - not enough time since last trigger
+W/WindowOnBackDispatcher( 4728): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@687f51e
+I/flutter ( 4728): 00:15 +1: Android 保险箱关闭后拒绝迟到认证并销毁后台草稿
+I/flutter ( 4728): ══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+I/flutter ( 4728): The following assertion was thrown while dispatching notifications for
+I/flutter ( 4728): WidgetsBindingObserver.didChangeAppLifecycleState:
+I/flutter ( 4728): Invalid state transition from AppLifecycleState.resumed to AppLifecycleState.paused
+I/flutter ( 4728): 'package:flutter/src/widgets/app_lifecycle_listener.dart':
+I/flutter ( 4728): Failed assertion: line 257 pos 11: 'previousState == null || previousState ==
+I/flutter ( 4728): AppLifecycleState.hidden'
+I/flutter ( 4728): 
+I/flutter ( 4728): Either the assertion indicates an error in the framework itself, or we should provide substantially
+I/flutter ( 4728): more information in this error message to help you determine and fix the underlying cause.
+I/flutter ( 4728): In either case, please report this assertion by filing a bug on GitHub:
+I/flutter ( 4728):   https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+I/flutter ( 4728): 
+I/flutter ( 4728): When the exception was thrown, this was the stack:
+I/flutter ( 4728): #2      AppLifecycleListener.didChangeAppLifecycleState (package:flutter/src/widgets/app_lifecycle_listener.dart:257:11)
+I/flutter ( 4728): #3      WidgetsBinding.handleAppLifecycleStateChanged (package:flutter/src/widgets/binding.dart:1334:18)
+I/flutter ( 4728): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_vault_states_test.dart:142:13)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): (elided 2 frames from class _AssertionError)
+I/flutter ( 4728): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4728): ══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+I/flutter ( 4728): The following assertion was thrown while dispatching notifications for
+I/flutter ( 4728): WidgetsBindingObserver.didChangeAppLifecycleState:
+I/flutter ( 4728): Invalid state transition from AppLifecycleState.resumed to AppLifecycleState.paused
+I/flutter ( 4728): 'package:flutter/src/widgets/app_lifecycle_listener.dart':
+I/flutter ( 4728): Failed assertion: line 257 pos 11: 'previousState == null || previousState ==
+I/flutter ( 4728): AppLifecycleState.hidden'
+I/flutter ( 4728): 
+I/flutter ( 4728): Either the assertion indicates an error in the framework itself, or we should provide substantially
+I/flutter ( 4728): more information in this error message to help you determine and fix the underlying cause.
+I/flutter ( 4728): In either case, please report this assertion by filing a bug on GitHub:
+I/flutter ( 4728):   https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+I/flutter ( 4728): 
+I/flutter ( 4728): When the exception was thrown, this was the stack:
+I/flutter ( 4728): #2      AppLifecycleListener.didChangeAppLifecycleState (package:flutter/src/widgets/app_lifecycle_listener.dart:257:11)
+I/flutter ( 4728): #3      WidgetsBinding.handleAppLifecycleStateChanged (package:flutter/src/widgets/binding.dart:1334:18)
+I/flutter ( 4728): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_vault_states_test.dart:142:13)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): (elided 2 frames from class _AssertionError)
+I/flutter ( 4728): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4728): ══╡ EXCEPTION CAUGHT BY WIDGETS LIBRARY ╞═══════════════════════════════════════════════════════════
+I/flutter ( 4728): The following assertion was thrown while dispatching notifications for
+I/flutter ( 4728): WidgetsBindingObserver.didChangeAppLifecycleState:
+I/flutter ( 4728): Invalid state transition from AppLifecycleState.resumed to AppLifecycleState.paused
+I/flutter ( 4728): 'package:flutter/src/widgets/app_lifecycle_listener.dart':
+I/flutter ( 4728): Failed assertion: line 257 pos 11: 'previousState == null || previousState ==
+I/flutter ( 4728): AppLifecycleState.hidden'
+I/flutter ( 4728): 
+I/flutter ( 4728): Either the assertion indicates an error in the framework itself, or we should provide substantially
+I/flutter ( 4728): more information in this error message to help you determine and fix the underlying cause.
+I/flutter ( 4728): In either case, please report this assertion by filing a bug on GitHub:
+I/flutter ( 4728):   https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+I/flutter ( 4728): 
+I/flutter ( 4728): When the exception was thrown, this was the stack:
+I/flutter ( 4728): #2      AppLifecycleListener.didChangeAppLifecycleState (package:flutter/src/widgets/app_lifecycle_listener.dart:257:11)
+I/flutter ( 4728): #3      WidgetsBinding.handleAppLifecycleStateChanged (package:flutter/src/widgets/binding.dart:1334:18)
+I/flutter ( 4728): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_vault_states_test.dart:142:13)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 4728): <asynchronous suspension>
+I/flutter ( 4728): (elided 2 frames from class _AssertionError)
+I/flutter ( 4728): ════════════════════════════════════════════════════════════════════════════════════════════════════
+E/FrameTracker( 4728): force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+Unhandled exception:
+DriverError: Failed to fulfill RequestData due to remote error
+Original error: ext.flutter.driver: (112) Service has disappeared
+Original stack trace:
+#0      new _OutstandingRequest (package:vm_service/src/vm_service.dart:280:34)
+#1      VmService._call.<anonymous closure> (package:vm_service/src/vm_service.dart:1962:25)
+#2      VmService._call (package:vm_service/src/vm_service.dart:1974:8)
+#3      VmService.callServiceExtension (package:vm_service/src/vm_service.dart:1913:14)
+#4      VMServiceFlutterDriver.sendCommand (package:flutter_driver/src/driver/vmservice_driver.dart:327:12)
+#5      FlutterDriver.requestData (package:flutter_driver/src/driver/driver.dart:585:13)
+#6      integrationDriver (package:integration_test/integration_test_driver_extended.dart:87:38)
+<asynchronous suspension>
+
+
+#0      VMServiceFlutterDriver.sendCommand (package:flutter_driver/src/driver/vmservice_driver.dart:340:7)
+<asynchronous suspension>
+#1      FlutterDriver.requestData (package:flutter_driver/src/driver/driver.dart:585:7)
+<asynchronous suspension>
+#2      integrationDriver (package:integration_test/integration_test_driver_extended.dart:87:25)
+<asynchronous suspension>
+Leaving the application running.

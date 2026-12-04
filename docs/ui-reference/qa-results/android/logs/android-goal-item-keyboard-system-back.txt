@@ -1,0 +1,4 @@
+Empty date name kept the create form open and exposed the required-name error.
+First Android Back dismissed the real IME and retained the unsaved item draft.
+Second Android Back returned to the selected item tab. The draft was absent from the item list.
+Normal-entry APK 0.1.0+1, RememberVaultQA36 (emulator-5564).

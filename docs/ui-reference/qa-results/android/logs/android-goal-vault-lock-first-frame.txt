@@ -1,0 +1,9 @@
+The full unit/widget suite found the locked screen missing on the first frame after lifecycle inactivity. The password was already redacted, but the inactive detail route was removed after the frame.
+With the Flutter scheduler idle, vault lock now removes its private routes before the next frame. During framework disposal or a frame callback, the guarded redaction still applies immediately while route removal waits for a safe opportunity.
+flutter test --no-pub --name 'M17/M18' test/remember_motion_test.dart --reporter expanded
+Confirmed the existing assertion: on the first inactive frame, the revealed password is absent and the locked vault is visible. The targeted test and full suite passed.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_VAULT_PREDICTIVE_ONLY=true integration_test/android_vault_states_test.dart
+API 36, independent SQLite and deterministic platform gesture callbacks. Retained edit draft on cancel, committed to credential details, and cleared the private page stack and navigation gesture when locking during an active Back gesture.
+VAULT_PREDICTIVE edit drag=3.8500000000000005 -> 1.4 -> 0; draft retained; commit and lock passed
+00:16 +1: All tests passed!
+The native gesture run remains in android-goal-vault-predictive-navigation.txt.

@@ -1,0 +1,136 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             30.2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           7.0s
+I/WindowExtensionsImpl( 8107): Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+D/FlutterRenderer( 8107): Width is zero. 0,0
+D/FlutterJNI( 8107): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:54076/[redacted]
+VMServiceFlutterDriver: Isolate found with number: 1366008164384903
+I/pxh123.remember( 8107): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+VMServiceFlutterDriver: Isolate 1366008164384903 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/Choreographer( 8107): Skipped 366 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl( 8107): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@d7372a7, of which baseContext=android.app.ContextImpl@fe461f9
+D/ProfileInstaller( 8107): Installing profile for io.github.ppxh123.remember
+D/FlutterJNI( 8107): Sending viewport metrics to the engine.
+I/flutter ( 8107): 00:00 +0: Android 四入口、日期筛选、物品到期筛选和应用偏好
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 8107): Skipped 41 frames!  The application may be doing too much work on its main thread.
+I/Choreographer( 8107): Skipped 32 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 8107): Davey! duration=704ms; Flags=1, FrameTimelineVsyncId=529292, IntendedVsync=7719394428045, Vsync=7719927761357, InputEventId=0, HandleInputStart=7719938015157, AnimationStart=7719938016514, PerformTraversalsStart=7719938016929, DrawStart=7719954587507, FrameDeadline=7719411094711, FrameStartTime=7719929800040, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=7719959612794, SyncStart=7719962063507, IssueDrawCommandsStart=7719974424763, SwapBuffers=7720081954435, FrameCompleted=7720101521654, DequeueBufferDuration=14074741, QueueBufferDuration=1105666, GpuCompleted=7720097520578, SwapBuffersCompleted=7720101521654, DisplayPresentTime=0, CommandSubmissionCompleted=7720081954435, 
+D/InsetsController( 8107): hide(ime(), fromIme=false)
+I/ImeTracker( 8107): io.github.ppxh123.remember:e42cf087: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 8107): NativeAlloc concurrent mark compact GC freed 2376KB AllocSpace bytes, 6(116KB) LOS objects, 49% free, 2564KB/5128KB, paused 54us,12.096ms total 67.943ms
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/pxh123.remember( 8107): AssetManager2(0x78ae0637eeb8) locale list changing from [] to [en-US]
+I/pxh123.remember( 8107): NativeAlloc concurrent mark compact GC freed 358KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2576KB/5152KB, paused 1.404ms,19.266ms total 111.145ms
+I/flutter ( 8107): UI_QA captured 01-date-home
+I/pxh123.remember( 8107): AssetManager2(0x78ae06391478) locale list changing from [] to [en-US]
+I/flutter ( 8107): UI_QA captured 02-date-create-once
+I/flutter ( 8107): UI_QA captured 05-date-create-birthday
+W/WindowOnBackDispatcher( 8107): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@a7f35f
+I/pxh123.remember( 8107): AssetManager2(0x78ae0636bc78) locale list changing from [] to [en-US]
+I/ImeTracker( 8107): io.github.ppxh123.remember:eaea4df: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 8107): show(ime(), fromIme=false)
+D/InsetsController( 8107): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 8107): io.github.ppxh123.remember:33819750: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 8107): show(ime(), fromIme=false)
+I/ImeTracker( 8107): io.github.ppxh123.remember:33819750: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/Choreographer( 8107): Skipped 49 frames!  The application may be doing too much work on its main thread.
+D/InputConnectionAdaptor( 8107): The input method toggled cursor monitoring on
+W/pxh123.remember( 8107): Long monitor contention with owner flutter-worker-1 (8127) at boolean android.os.MessageQueue.enqueueMessageLegacy(android.os.Message, long)(MessageQueue.java:1388) waiters=0 in android.os.Message android.os.MessageQueue.nextLegacy() for 128ms
+I/HWUI    ( 8107): Davey! duration=894ms; Flags=0, FrameTimelineVsyncId=531404, IntendedVsync=7737694427313, Vsync=7738511093947, InputEventId=0, HandleInputStart=7738524125978, AnimationStart=7738524127558, PerformTraversalsStart=7738524127790, DrawStart=7738524235355, FrameDeadline=7737711093979, FrameStartTime=7738515371177, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=7738524306267, SyncStart=7738534598782, IssueDrawCommandsStart=7738534636585, SwapBuffers=7738555608256, FrameCompleted=7738599125225, DequeueBufferDuration=3234, QueueBufferDuration=231956, GpuCompleted=7738599125225, SwapBuffersCompleted=7738591101512, DisplayPresentTime=0, CommandSubmissionCompleted=7738555608256, 
+I/ImeTracker( 8107): io.github.ppxh123.remember:352ab5: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 8107): hide(ime(), fromIme=false)
+D/InsetsController( 8107): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 8107): Compat change id reported: 395521150; UID 10226; state: ENABLED
+I/flutter ( 8107): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 8107): The following StateError was thrown running a test:
+I/flutter ( 8107): Bad state: No element
+I/flutter ( 8107): 
+I/flutter ( 8107): When the exception was thrown, this was the stack:
+I/flutter ( 8107): #0      Iterable.single (dart:core/iterable.dart:694:25)
+I/flutter ( 8107): #1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+I/flutter ( 8107): #2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+I/flutter ( 8107): #3      _tap (file:///D:/Codex/Item/Remember/integration_test/ui_redesign_test.dart:359:16)
+I/flutter ( 8107): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/ui_redesign_test.dart:197:11)
+I/flutter ( 8107): <asynchronous suspension>
+I/flutter ( 8107): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 8107): <asynchronous suspension>
+I/flutter ( 8107): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 8107): <asynchronous suspension>
+I/flutter ( 8107): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 8107): <asynchronous suspension>
+I/flutter ( 8107): 
+I/flutter ( 8107): The test description was:
+I/flutter ( 8107):   Android 四入口、日期筛选、物品到期筛选和应用偏好
+I/flutter ( 8107): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 8107): 00:24 +0: Android 四入口、日期筛选、物品到期筛选和应用偏好 [E]
+I/flutter ( 8107):   Test failed. See exception logs above.
+I/flutter ( 8107):   The test description was: Android 四入口、日期筛选、物品到期筛选和应用偏好
+I/flutter ( 8107):   
+W/RemoteInputConnectionImpl( 8107): getSurroundingText on inactive InputConnection
+W/WindowOnBackDispatcher( 8107): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@4ab9030
+I/ImeTracker( 8107): system_server:3073b521: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/flutter ( 8107): 00:24 +0 -1: Android 正常速度操作链
+I/flutter ( 8107): REMEMBER_MOTION_RECORDING_READY
+I/flutter ( 8107): REMEMBER_MOTION_RECORDING_DONE
+I/flutter ( 8107): 00:51 +1 -1: Android 导航滑块、外观弹层及主题有可观测中间态
+I/pxh123.remember( 8107): Background concurrent mark compact GC freed 1282KB AllocSpace bytes, 10(668KB) LOS objects, 49% free, 3124KB/6248KB, paused 114us,8.050ms total 70.574ms
+I/flutter ( 8107): UI_MOTION M02 center-x: 65.67857142857143, 332.4470797374845, 345.75
+I/pxh123.remember( 8107): NativeAlloc concurrent mark compact GC freed 304KB AllocSpace bytes, 16(1940KB) LOS objects, 49% free, 2612KB/5224KB, paused 136us,16.110ms total 59.839ms
+I/flutter ( 8107): UI_MOTION M05 top-y: 914.2857142857143, 614.9422211706506, 612.2857142857143
+I/flutter ( 8107): UI_MOTION M19 background: Color(alpha: 1.0000, red: 0.9608, green: 0.9608, blue: 0.9686, colorSpace: ColorSpace.sRGB), Color(alpha: 1.0000, red: 0.2722, green: 0.2722, blue: 0.2744, colorSpace: ColorSpace.sRGB), Color(alpha: 1.0000, red: 0.0000, green: 0.0000, blue: 0.0000, colorSpace: ColorSpace.sRGB)
+I/pxh123.remember( 8107): NativeAlloc concurrent mark compact GC freed 328KB AllocSpace bytes, 16(1904KB) LOS objects, 49% free, 2652KB/5304KB, paused 90us,12.997ms total 51.976ms
+I/flutter ( 8107): 01:27 +2 -1: (tearDownAll)
+I/Choreographer( 8107): Skipped 52 frames!  The application may be doing too much work on its main thread.
+I/flutter ( 8107): 01:28 +3 -1: Some tests failed.
+I/HWUI    ( 8107): Davey! duration=955ms; Flags=0, FrameTimelineVsyncId=538699, IntendedVsync=7806744424551, Vsync=7807611091183, InputEventId=0, HandleInputStart=7807623908558, AnimationStart=7807623910200, PerformTraversalsStart=7807623910863, DrawStart=7807626256799, FrameDeadline=7806761091217, FrameStartTime=7807622373339, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=7807626395080, SyncStart=7807628806724, IssueDrawCommandsStart=7807628846383, SwapBuffers=7807659458766, FrameCompleted=7807702695177, DequeueBufferDuration=2707, QueueBufferDuration=184546, GpuCompleted=7807702695177, SwapBuffersCompleted=7807673609028, DisplayPresentTime=0, CommandSubmissionCompleted=7807659458766, 
+Failure Details:
+Failure in method: Android 四入口、日期筛选、物品到期筛选和应用偏好
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      _tap (file:///D:/Codex/Item/Remember/integration_test/ui_redesign_test.dart:359:16)
+#4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/ui_redesign_test.dart:197:11)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+The test description was:
+  Android 四入口、日期筛选、物品到期筛选和应用偏好
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+Leaving the application running.

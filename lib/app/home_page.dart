@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../backup/backup_exporter.dart';
 import '../backup/backup_importer.dart';
@@ -16,6 +17,10 @@ import '../vault/credential_vault.dart';
 import '../vault/vault_page.dart';
 import 'app_calendar.dart';
 import 'time_zone_dialog.dart';
+import 'remember_ui.dart';
+import 'remember_motion.dart';
+import 'settings_page.dart';
+import 'ui_preferences.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({
@@ -24,19 +29,25 @@ class HomePage extends StatefulWidget {
     required this.items,
     required this.reminders,
     required this.vault,
+    required this.autoUnlockVault,
     required this.backupExporter,
     this.backupImporter,
     required this.pickPhotos,
     required this.calendarStore,
     required this.now,
+    required this.preferences,
+    required this.onPreferencesChanged,
     required this.deviceDayAt,
     required this.deviceTimeChanges,
   });
 
+  final UiPreferences preferences;
+  final Future<void> Function(UiPreferences) onPreferencesChanged;
   final DateEntries entries;
   final ItemEntries items;
   final Reminders? reminders;
   final CredentialVault? vault;
+  final bool autoUnlockVault;
   final BackupExporter? backupExporter;
   final BackupImporter? backupImporter;
   final PickItemPhotos pickPhotos;
@@ -103,9 +114,7 @@ class _HomePageState extends State<HomePage> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('保存时区失败，请重试')));
+        showRememberToast(context, '保存时区失败，请重试');
       }
     } finally {
       if (mounted) setState(() => _choosingTimeZone = false);
@@ -118,8 +127,10 @@ class _HomePageState extends State<HomePage> {
     try {
       final restored = await Navigator.of(context).push<bool>(
         MaterialPageRoute(
-          builder: (context) =>
-              BackupPage(exporter: exporter, importer: widget.backupImporter),
+          builder: (context) => BackupHomePage(
+            exporter: exporter,
+            importer: widget.backupImporter,
+          ),
         ),
       );
       if (mounted && restored == true) {
@@ -135,9 +146,7 @@ class _HomePageState extends State<HomePage> {
           message = '备份已恢复。提醒安排失败，请重新打开莫忘重试。';
         }
         if (mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(message)));
+          showRememberToast(context, message);
         }
       }
     } finally {
@@ -150,6 +159,14 @@ class _HomePageState extends State<HomePage> {
     listenable: _calendar,
     builder: (context, _) => _buildHome(),
   );
+
+  Future<void> _changePreferences(UiPreferences selected) async {
+    try {
+      await widget.onPreferencesChanged(selected);
+    } catch (_) {
+      if (mounted) showRememberToast(context, '保存应用偏好失败，请重试');
+    }
+  }
 
   Widget _buildHome() {
     final current = _calendar.current;
@@ -178,59 +195,106 @@ class _HomePageState extends State<HomePage> {
           reminders: widget.reminders,
           today: current.today,
           pickPhotos: widget.pickPhotos,
+          warningDays: widget.preferences.expiryWarningDays,
+          grid: widget.preferences.itemGrid,
+          onGridChanged: (grid) =>
+              _changePreferences(widget.preferences.copyWith(itemGrid: grid)),
         )
       else
         const SizedBox.shrink(),
-      if (_index == 2 && !_choosingTimeZone && !_openingBackup)
-        VaultPage(vault: widget.vault)
+      if (_index == 2)
+        VaultPage(vault: widget.vault, autoUnlock: widget.autoUnlockVault)
       else
         const SizedBox.shrink(),
+      SettingsPage(
+        preferences: widget.preferences,
+        onPreferencesChanged: _changePreferences,
+        timeZone: _calendar.timeZone,
+        onTimeZone: _calendar.timeZone == null || _choosingTimeZone
+            ? null
+            : _openSettings,
+        onBackup: switch (widget.backupExporter) {
+          final exporter? when !_openingBackup => () => _openBackup(exporter),
+          _ => null,
+        },
+      ),
     ];
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('莫忘'),
-        actions: [
-          if (widget.backupExporter case final exporter?)
-            IconButton(
-              tooltip: '备份与恢复',
-              onPressed: _openingBackup ? null : () => _openBackup(exporter),
-              icon: const Icon(Icons.settings_backup_restore_rounded),
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final duration = reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 270);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        resizeToAvoidBottomInset: true,
+        body: SafeArea(
+          bottom: false,
+          child: IndexedStack(
+            index: _index,
+            children: [
+              for (final (index, page) in pages.indexed)
+                TweenAnimationBuilder<double>(
+                  duration: duration,
+                  curve: rememberMotionCurve,
+                  tween: Tween(end: _index == index ? 1 : 0),
+                  child: page,
+                  builder: (context, value, child) => Opacity(
+                    opacity: reduceMotion ? 1 : .45 + value * .55,
+                    child: Transform.translate(
+                      offset: Offset(0, reduceMotion ? 0 : (1 - value) * 7),
+                      child: child,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: _routeNavigation(reduceMotion),
+      ),
+    );
+  }
+
+  Widget _routeNavigation(bool reduceMotion) {
+    final transition =
+        ModalRoute.of(context)?.secondaryAnimation ?? kAlwaysDismissedAnimation;
+    return AnimatedBuilder(
+      animation: transition,
+      child: RememberNavigation(
+        index: _index,
+        onSelected: (index) {
+          if (_index == index) return;
+          FocusManager.instance.primaryFocus?.unfocus();
+          setState(() => _index = index);
+        },
+      ),
+      builder: (context, child) {
+        final value = transition.value.clamp(0.0, 1.0);
+        final hidden =
+            value > 0 || transition.status != AnimationStatus.dismissed;
+        final position = rememberNavigationCurve.transform(value);
+        final fade = const Interval(
+          0,
+          2 / 3,
+          curve: Curves.easeOut,
+        ).transform(value);
+        // Keep the home viewport stable while an opaque page covers it.
+        return IgnorePointer(
+          ignoring: hidden,
+          child: ExcludeSemantics(
+            excluding: hidden,
+            child: Opacity(
+              key: const ValueKey('remember-navigation-visibility'),
+              opacity: reduceMotion ? (hidden ? 0 : 1) : 1 - fade,
+              child: Transform.translate(
+                offset: Offset(0, reduceMotion ? 0 : 95 * position),
+                child: child,
+              ),
             ),
-          IconButton(
-            tooltip: '设置',
-            onPressed: _calendar.timeZone == null || _choosingTimeZone
-                ? null
-                : _openSettings,
-            icon: const Icon(Icons.settings_outlined),
           ),
-        ],
-      ),
-      body: SafeArea(
-        top: false,
-        child: IndexedStack(index: _index, children: pages),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (index) => setState(() => _index = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.calendar_today_outlined),
-            selectedIcon: Icon(Icons.calendar_today),
-            label: '日期',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.inventory_2_outlined),
-            selectedIcon: Icon(Icons.inventory_2),
-            label: '物品',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.lock_outline_rounded),
-            selectedIcon: Icon(Icons.lock_rounded),
-            label: '凭据保险箱',
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

@@ -1,0 +1,14 @@
+Staged normal APK SHA-256 35FB73BF9A4A744E4E1DAF2C855D30A3912507C0449542615F49865F4E56651D; no production change in navigation validation.
+Performing Streamed Install
+Success
+/data/app/~~r9oZAq05eSURYQ7wy44i9A==/io.github.ppxh123.remember-tETNAZ5F9M6mBYuzfDpY6Q==/base.apk: 1 file pulled, 0 skipped. 49.4 MB/s (224999806 bytes in 4.347s)
+Installed SHA-256 35FB73BF9A4A744E4E1DAF2C855D30A3912507C0449542615F49865F4E56651D
+Starting: Intent { cmp=io.github.ppxh123.remember/.MainActivity }
+Status: ok
+LaunchState: WARM
+Activity: io.github.ppxh123.remember/.MainActivity
+TotalTime: 4141
+WaitTime: 4145
+Complete
+UI hierchary dumped to: /sdcard/remember-navigation-normal.xml
+Normal APK exposes all four tabs; restored navigation=2, scale=1.0

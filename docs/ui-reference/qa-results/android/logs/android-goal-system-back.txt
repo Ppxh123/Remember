@@ -1,0 +1,3 @@
+Date form opened from Android home.
+Short edge swipe retained the form.
+Completed edge swipe returned to the date home.

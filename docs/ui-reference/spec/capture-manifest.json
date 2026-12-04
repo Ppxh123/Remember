@@ -1,0 +1,363 @@
+{
+  "source": "reference/remember_apple_typography_refined.html",
+  "source_sha256": "b33fab723b9a063189a693b27425097d642bf32aea4f372b70792d0d8b28ff3c",
+  "viewport_css_px": [
+    414,
+    844
+  ],
+  "dpr": 2,
+  "engine": "Chromium/Linux",
+  "captures": [
+    {
+      "file": "reference/prototype-captures/01-date-home.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "331a4b3f706dbf1963bf514040618b294917608271d26ea5a72532ad4aeba06f",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/02-date-search.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "48c628af1161cf53ab22580887138b420a6f0d8377ee03766f32f6d185697750",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/03-date-sort-sheet.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "ec91454462ebfb50ef6672b18462a28f7b2d7a415c9124d820d524037068e40d",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/04-date-past-expanded.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "9619f6686f06ff88dc3499f7704cf402e6df174b9a5c40608d6b3acf912262a8",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/05-date-pin-reorder.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "dbfc04358d3d460142cb35531c696ccffcfbf48c9e92669f752f7a0bf4159015",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/06-date-detail-birthday.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "be88519792ccfa92307c5daa8e6a0a197d00bed1e31bd8d077449120ae898754",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/07-reminder-enabled.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "20d9ac6125d4393b89c33964ec2e3d2790d40a079557f985a9857db62bad6eed",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/08-share-card.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "308839232e9ad5aff86f9f2f7db52edc23f30846b67fafeb3ef86e1cb436d780",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/09-share-card-dark-background.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "3b13092ab8dbe37a2cd003586ff06836c86901205d340a62b210345021b480c3",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/10-date-create-once.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "cf37765d2426d7036acb9d31693595d053dd02ca78ef3571daf85edaa35c7fd1",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/11-gregorian-calendar.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "13070084e05a2f712efe0baf7ecc916dd0a95d8921fa7dcff8ac73e3d882b65d",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/12-gregorian-wheel.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "60708d6eaf35eada00d8c9c502d3d7160db51bb18aadcd222b459f18d19e45b3",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/13-date-create-birthday.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "f2a1531e201956d62a0fb2cc1c580f77aa9c0e6399567f911ea1c0761bbddd5c",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/14-calendar-type-sheet.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "95729a909e997e7d3c4b30fb44d0ed84daff766939f3b3db95d5093e97a4821f",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/15-date-create-lunar.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "b5fb4893289a580d986c5ba5d7e2dae5fc7b6c0b764849bc8489c8e485794975",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/16-lunar-wheel.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "06b7090499a50a9e30149c54093e807e29617fc6e9cf29298f7d97781ea4d22f",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/17-reminder-disabled.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "29d7bf1093f2b6a54212b90081944897286ab6841139c8a20be240ddac89546a",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/18-items-grid.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "7a9fab15707ef5a3e9fbbf1319661cb7e1745847b29726d0138d775580d1051e",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/19-items-list.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "30cd4e2dc1f4f5c24ea3f61e82ac6b3449e0c999458084bebdd6397320d540f7",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/20-item-detail-purchase.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "3a9a9bb2d3557a7f81ebf930da438397f8148a2fd24f8f5344d8ff9b6a5a640c",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/21-item-photo-second.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "eb494d0bc6b1eadcb3c4280596cc1de0ce3525204ae7e160a844e2b1a6f550fc",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/22-item-photo-fullscreen.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "3dc718d0447e7a0d77b1c546cca30cec4ec915f945957bbf0096599553ba5e51",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/23-item-detail-expiry.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "de0a60fe64c6b0db7a78ce117cda31b798f0f5640a0778e3eb01d42ad9fa3fdd",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/24-expiry-direct.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "af9635af084cf5e0f90c0fe59cdc20c4863a7b100dfb8b40f220d427256d754a",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/25-expiry-calculated.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "4e23d72920a116c7055502214d80fd7989b7e64771da2e58bb82ac6ba75d6ee5",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/26-item-create.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "2e7c0a9e99bb3a576e69911c49c252e38b3239a14aa414258a36bb7b4c2d054e",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/27-photo-source-sheet.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "f45225c4b291e91e11f6251e32162c109e785e34619b323e75b1440cc1d9bdf8",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/28-vault-auth-simulation.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "4eb8235dfa0d5b78e4bbaccf38d60b3bc53b7f11f9a865d10d77ee4ed99854e1",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/29-vault-locked.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "9f49c48f0098f4f123806ec4481dababfc7b36fcf76cc0ba6473b30abffc8e2d",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/30-vault-unlocked.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "280f2a19479ba4459315b72e1f946636bd4503d8e59b8e6942031942638fd772",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/31-credential-detail.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "4ffec1b11d6a09ea5da35d86f31b6477c30c4bc830f2b51c55507d7a6c0b79b6",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/32-credential-edit.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "cacb141e53cc638545291ac5a6ebc3e2913ae867462cce0e3806ab1953d96387",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/33-credential-create.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "fbf8587a613075f8ae60cae2ccf7922bd205a5cbca336f4c027fc6aaae22472e",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/34-settings.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "17020fd3f39208896af2a63466170300b7824727ec867c6c15752ef4f43577cf",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/35-appearance-sheet.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "9dc82195b7dd8d46071f5eeb5558f2143443dae4976500e52adda484da71bfb7",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/36-settings-dark.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "f97d38ba61cce4dafb3631442299aae663a32dc95ada9820b8391049f70a5630",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/37-dates-dark.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "e03ace4118209b03f2c8e5fdffe36da1b03e1872c4b443f156be4a68e00d711e",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/38-items-dark.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "fcf35fef9621b59279cdcee87b1fd367bb5d5f3deb603ada498df6523f6afe27",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/39-timezone-sheet.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "a8e70764df877fc3933361decbbd54b517c237fca4b0832a4e2e2ff1ecbc3586",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/40-warning-sheet.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "c4558b3aa4835a41b306d840f16dfd0e83e9a4da5f43603b952bbc82e546eb53",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/41-backup-home.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "92b5061389395400234db67977aa38d01fcc5e5271462302868c16ad13317daa",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/42-backup-export.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "f20a2236490060a169ea183ae1227aa3d1530003f90b2722a33b493d7bebc867",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/43-backup-restore.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "0dc8320b6bf433643f4893601660b99c68e51c24c5332b4f5bdffd72ebed57f3",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/44-backup-replace-confirm-simulation.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "f6bfb8d5ec1a60dd242160edc290956050d1608dad79d693b6bcb2a3c9b33d06",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/45-security.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "8660d9e7e49d6c1b73268ecc6c919db257fc212b2cab97817298547f97ecb73b",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/46-about.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "09565ed2ffd957cbc3400a73f4ac3a6a356fc007ad6d187ca241c2d4f49cf110",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/47-launch-preview.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "c9d8f074782e8a838878a342d5ea5f3db6fa641871c0df0eb00e25f757f4a8c4",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/48-date-empty.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "650c2848ae48d23d308e95dc1bfa656884f9c742225d03faf1879b9a4f75dc1e",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/49-items-empty.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "e18f671b6be1d3b4c7cd609453ddb405cbf8513303171578cc354a3b3851b37a",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    },
+    {
+      "file": "reference/prototype-captures/50-vault-empty.png",
+      "width": 828,
+      "height": 1688,
+      "sha256": "8d6d05c62925cd5ae990181808f2ce9ae391ec9f5f6d8ba1e10119c1a2617329",
+      "kind": "实际浏览器渲染；非Flutter截图"
+    }
+  ],
+  "limitations": "以原型测试数据渲染；部分原型页面包含模拟文案和瞬态提示，正式应用不应复制。无真实原生认证/相册/备份/通知证据。"
+}

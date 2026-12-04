@@ -1,0 +1,14 @@
+API 36, RememberVaultQA36 (emulator-5564). Each run used an independent SQLite database and three fictional pinned dates.
+Normal motion: flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/ui_motion_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_PINS_GAP_ONLY=true
+Flutter was slowed 8x for screenshot sampling. The times below are elapsed sampler times and include capture overhead. Neighbor offset was measured from actual Flutter layout.
+M13_GAP M13-pins-gap-before t=4ms y=0.0
+M13_GAP M13-pins-gap-middle t=1044ms y=14.471197098493576
+M13_GAP M13-pins-gap-open t=3575ms y=82.0
+The drag overlay elevation reached 3 dp. Pointer cancellation put the neighbor back at its starting position, retained the original SQLite order and did not open date details. All tests passed.
+Reduced motion: set Android global transition_animation_scale to 0 and verified MediaQuery.disableAnimations against the platform setting.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_PINS_GAP_ONLY=true --dart-define=REMEMBER_EXPECT_REDUCED_MOTION=true integration_test/ui_motion_test.dart
+M13_GAP M13-pins-gap-before t=8ms y=0.0
+M13_GAP M13-pins-gap-reduced t=196ms y=82.0
+The sampled post-move frame showed the full one-row gap, without overlay scale. The dragged row crossed one neighbor and a drop saved [2, 1, 3] as the manual order. All tests passed.
+Restored transition_animation_scale to 1.0 and reinstalled the existing normal-entry APK. Cold launch returned Status: ok.
+Earlier threshold, edge auto-scroll, persisted cold-read and haptic requests remain documented in android-goal-results.txt, android-goal-pins-motion-edge.txt and android-goal-pins-restart-confirmed.txt.

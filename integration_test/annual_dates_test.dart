@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:remember/app/remember_app.dart';
-import 'package:remember/dates/date_entries.dart';
 import 'package:remember/storage/remember_database.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -26,9 +25,12 @@ void main() {
       await _openApp(tester, store, DateTime.utc(2026, 2, 28));
       await _addEntry(tester, type: '生日', title: '母亲生日');
       await _addEntry(tester, type: '纪念日', title: '相识纪念日');
-      expect(find.text('生日 · 公历'), findsOneWidget);
-      expect(find.text('纪念日 · 公历'), findsOneWidget);
-      expect(find.text('今天'), findsNWidgets(2));
+      expect(find.textContaining('· 生日'), findsOneWidget);
+      expect(find.textContaining('· 纪念日'), findsOneWidget);
+      expect(
+        find.ancestor(of: find.text('今天'), matching: find.byType(ListTile)),
+        findsNWidgets(2),
+      );
     } else {
       expect(phase, 'verify');
       expect(
@@ -37,17 +39,27 @@ void main() {
         reason: 'Use the run ID from the save phase',
       );
       await _openApp(tester, store, DateTime.utc(2026, 3, 1));
-      expect(find.text('母亲生日'), findsOneWidget);
-      expect(find.text('相识纪念日'), findsOneWidget);
-      expect(find.text('生日 · 公历'), findsOneWidget);
-      expect(find.text('纪念日 · 公历'), findsOneWidget);
-      expect(find.text('原始日期 2026年2月28日星期六'), findsNWidgets(2));
-      expect(find.text('2027年2月28日星期日'), findsNWidgets(2));
-      expect(find.text('还有 364 天'), findsNWidgets(2));
+      for (final (title, type) in [('母亲生日', '生日'), ('相识纪念日', '纪念日')]) {
+        await tester.tap(find.widgetWithText(ListTile, title));
+        await tester.pumpAndSettle();
+        expect(find.text('$type · 公历'), findsNWidgets(2));
+        expect(find.text('2026年2月28日星期六'), findsOneWidget);
+        expect(find.text('2027年2月28日星期日'), findsOneWidget);
+        expect(find.text('364  天', findRichText: true), findsOneWidget);
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+      }
     }
     if (Platform.isAndroid) {
-      expect(find.text('升级前的一次性日期'), findsOneWidget);
-      expect(find.text('2026年2月27日星期五'), findsOneWidget);
+      final past = find.textContaining('已过去 ·');
+      await tester.ensureVisible(past);
+      await tester.tap(past);
+      await tester.pumpAndSettle();
+      final record = find.widgetWithText(ListTile, '升级前的一次性日期');
+      await tester.ensureVisible(record);
+      await tester.tap(record);
+      await tester.pumpAndSettle();
+      expect(find.text('2026年2月27日星期五'), findsNWidgets(2));
     }
     await tester.pumpWidget(const SizedBox.shrink());
     await store.close();
@@ -70,9 +82,7 @@ Future<void> _addEntry(
   required String type,
   required String title,
 }) async {
-  await tester.tap(find.text('添加日期'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
+  await tester.tap(find.byTooltip('添加日期'));
   await tester.pumpAndSettle();
   await tester.tap(find.text(type).last);
   await tester.pumpAndSettle();

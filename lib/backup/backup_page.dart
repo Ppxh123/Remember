@@ -1,16 +1,109 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../app/remember_ui.dart';
 import '../vault/credential_vault.dart';
 import 'backup_exporter.dart';
 import 'backup_importer.dart';
 import 'restore_page.dart';
 
-class BackupPage extends StatefulWidget {
-  const BackupPage({super.key, required this.exporter, this.importer});
+class BackupHomePage extends StatelessWidget {
+  const BackupHomePage({super.key, required this.exporter, this.importer});
 
   final BackupExporter exporter;
   final BackupImporter? importer;
+
+  Future<void> _openExport(BuildContext context) =>
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (_) => BackupPage(exporter: exporter)),
+      );
+
+  Future<void> _restore(BuildContext context, BackupImporter importer) async {
+    final restored = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) =>
+            RestorePage(importer: importer, openExport: _openExport),
+      ),
+    );
+    if (context.mounted && restored == true) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: const Text('备份与恢复')),
+      body: SafeArea(
+        top: false,
+        child: PageWidth(
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              SurfaceGroup(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(26),
+                    child: Column(
+                      children: [
+                        const Icon(Icons.save_alt, size: 38),
+                        const SizedBox(height: 14),
+                        Text(
+                          '你的记录，由你保管',
+                          style: theme.textTheme.titleLarge,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          '将日期、物品照片和账号凭据保存为加密文件。',
+                          style: theme.textTheme.bodySmall,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              SurfaceGroup(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.upload_outlined),
+                    title: const Text('导出加密备份'),
+                    subtitle: const Text('保存为 .remember 文件'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _openExport(context),
+                  ),
+                  if (importer case final available?) ...[
+                    const Divider(indent: 54, endIndent: 16),
+                    ListTile(
+                      leading: const Icon(Icons.folder_open_outlined),
+                      title: const Text('从备份恢复'),
+                      subtitle: const Text('选择文件并验证备份口令'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _restore(context, available),
+                    ),
+                  ],
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(
+                  '请妥善保管文件和口令。恢复备份会整体替换本机记录。',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class BackupPage extends StatefulWidget {
+  const BackupPage({super.key, required this.exporter});
+
+  final BackupExporter exporter;
 
   @override
   State<BackupPage> createState() => _BackupPageState();
@@ -73,70 +166,53 @@ class _BackupPageState extends State<BackupPage> {
   Widget build(BuildContext context) => PopScope(
     canPop: !_exporting,
     child: Scaffold(
-      appBar: AppBar(title: Text(widget.importer == null ? '导出当前数据' : '备份与恢复')),
+      appBar: AppBar(title: const Text('导出加密备份')),
       body: SafeArea(
         top: false,
-        child: Form(
-          key: _form,
-          child: ListView(
-            padding: const EdgeInsets.all(16),
-            children: [
-              const Text('备份包含日期、物品照片和账号凭据。恢复时需要这份文件和备份口令。'),
-              const SizedBox(height: 8),
-              _password(
-                label: '备份口令',
-                controller: _passphrase,
-                validate: (value) =>
-                    (value ?? '').trim().isEmpty ? '请输入备份口令' : null,
-              ),
-              _password(
-                label: '确认备份口令',
-                controller: _confirmation,
-                validate: (value) =>
-                    value == _passphrase.text ? null : '两次输入的口令不一致',
-              ),
-              const SizedBox(height: 16),
-              FilledButton(
-                onPressed: _exporting ? null : _export,
-                child: Text(_exporting ? '正在导出' : '导出备份'),
-              ),
-              if (_message case final message?)
-                Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Semantics(liveRegion: true, child: Text(message)),
+        child: PageWidth(
+          child: Form(
+            key: _form,
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Text('创建备份', style: Theme.of(context).textTheme.headlineLarge),
+                const SizedBox(height: 6),
+                Text(
+                  '备份包含日期、物品照片和账号凭据。恢复时需要这份文件和备份口令。',
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
-              if (widget.importer case final importer?) ...[
-                const Divider(height: 32),
-                OutlinedButton.icon(
-                  onPressed: _exporting
-                      ? null
-                      : () async {
-                          final restored = await Navigator.of(context)
-                              .push<bool>(
-                                MaterialPageRoute(
-                                  builder: (_) => RestorePage(
-                                    importer: importer,
-                                    openExport: (context) async {
-                                      await Navigator.of(context).push<void>(
-                                        MaterialPageRoute(
-                                          builder: (_) => BackupPage(
-                                            exporter: widget.exporter,
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              );
-                          if (context.mounted && restored == true) {
-                            Navigator.of(context).pop(true);
-                          }
-                        },
-                  icon: const Icon(Icons.restore_rounded),
-                  label: const Text('从备份恢复'),
+                const SizedBox(height: 16),
+                SurfaceGroup(
+                  children: [
+                    _password(
+                      label: '备份口令',
+                      controller: _passphrase,
+                      validate: (value) =>
+                          (value ?? '').trim().isEmpty ? '请输入备份口令' : null,
+                    ),
+                    const Divider(indent: 16, endIndent: 16),
+                    _password(
+                      label: '确认备份口令',
+                      controller: _confirmation,
+                      validate: (value) =>
+                          value == _passphrase.text ? null : '两次输入的口令不一致',
+                    ),
+                  ],
                 ),
+                const SizedBox(height: 16),
+                RememberPress.button(
+                  FilledButton(
+                    onPressed: _exporting ? null : _export,
+                    child: Text(_exporting ? '正在导出' : '导出备份'),
+                  ),
+                ),
+                if (_message case final message?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Semantics(liveRegion: true, child: Text(message)),
+                  ),
               ],
-            ],
+            ),
           ),
         ),
       ),
@@ -152,6 +228,7 @@ class _BackupPageState extends State<BackupPage> {
     enabled: !_exporting,
     decoration: InputDecoration(labelText: label),
     obscureText: true,
+    enableIMEPersonalizedLearning: false,
     autocorrect: false,
     enableSuggestions: false,
     validator: validate,

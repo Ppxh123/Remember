@@ -1,0 +1,10 @@
+Display is 1080x2400 @60.00fps (orientation=ROTATION_0), layerStack=0
+Configuring recorder for 720x1600 video/avc at 4.00Mbps
+Content area is 719x1600 at offset x=0 y=0
+Time limit reached
+Encoder stopping; recorded 94 frames in 20 seconds
+Stopping encoder and muxer
+Executing: /system/bin/am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/remember-item-mutation-realtime.mp4
+Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+Broadcast completed: result=0
+/sdcard/remember-item-mutation-realtime.mp4: 1 file pulled, 0 skipped. 27.7 MB/s (1251519 bytes in 0.043s)

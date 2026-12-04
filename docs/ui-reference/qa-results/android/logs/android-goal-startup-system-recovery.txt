@@ -1,0 +1,9 @@
+Android API 36, RememberVaultQA36, existing normal-entry APK 0.1.0+1. SHA-256 9fb27d0e78fd7878066fa0903a7ed82084b93eb18cfb6183fac01a2867228708.
+Staged cold launch by force-stopping the package, going Home and using adb shell am start -W. Captured the standard and reduced-motion system splash with adb exec-out screencap -p, first capture requested 0.500 s after starting each adb command. Both frames show the launcher orange resource.
+Standard cold launch: Status: ok, LaunchState: COLD, TotalTime 9011 ms, process 18554. Android accessibility hierarchy checked the date home and four tab labels.
+Reduced motion: Android transition_animation_scale=0. Cold launch Status: ok, LaunchState: COLD, TotalTime 8428 ms, process 18700. Android hierarchy checked the date home and four tab labels.
+Returned Home and brought the app task forward again. Android reported Status: ok, WaitTime 193 ms. Process 18700 was retained and date home was restored. These times describe the debug emulator runs.
+Restored Android transition_animation_scale to 1.0. Settings preview reuse and intermediate opacity were already captured by the M20 normal-motion unit test.
+flutter test --no-pub --name 'M20 减少动态' test/remember_motion_test.dart --reporter expanded
+The new widget test verified the existing release asset, 0 ms preview tween, unit opacity and scale on its first rendered frame, and Back navigation to Settings. All tests passed.
+Source inspection: LaunchTheme is handed to Flutter's main Activity. main.dart loads local preferences and then calls runApp, with no deliberate hold. The device performance test remains in R01-09.

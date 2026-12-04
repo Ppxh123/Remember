@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../vault/credential_vault.dart';
+import '../app/remember_ui.dart';
 import 'backup_format.dart';
 import 'backup_importer.dart';
 
@@ -119,24 +120,28 @@ class _RestorePageState extends State<RestorePage> {
   Future<bool> _confirmReplacement() async {
     while (true) {
       if (!mounted) return false;
-      final choice = await showDialog<_Replacement>(
-        context: context,
-        builder: (context) => AlertDialog(
-          scrollable: true,
-          title: const Text('替换此设备的数据？'),
-          content: const Text('备份校验通过。恢复将整体替换本机的日期、物品、凭据及设置。你可以先导出当前数据。'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('取消'),
+      final choice = await showRememberSheet<_Replacement>(
+        context,
+        builder: (context) => Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SheetHeader(title: '替换此设备的数据？'),
+            const SizedBox(height: 8),
+            const Text('备份校验通过。恢复将整体替换本机的日期、物品、凭据和应用时区。你可以先导出当前数据。'),
+            const SizedBox(height: 16),
+            RememberPress.button(
+              OutlinedButton(
+                onPressed: () => Navigator.pop(context, _Replacement.export),
+                child: const Text('先导出当前数据'),
+              ),
             ),
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(_Replacement.export),
-              child: const Text('先导出当前数据'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.of(context).pop(_Replacement.confirm),
-              child: const Text('整体替换'),
+            const SizedBox(height: 8),
+            RememberPress.button(
+              FilledButton(
+                onPressed: () => Navigator.pop(context, _Replacement.confirm),
+                child: const Text('整体替换'),
+              ),
             ),
           ],
         ),
@@ -148,45 +153,75 @@ class _RestorePageState extends State<RestorePage> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !_working,
-    child: Scaffold(
-      appBar: AppBar(title: const Text('从备份恢复')),
-      body: SafeArea(
-        top: false,
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            const Text('选择 .remember 文件，并输入导出时设置的备份口令。'),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              onPressed: _working ? null : _select,
-              icon: const Icon(Icons.folder_open_outlined),
-              label: const Text('选择备份文件'),
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return PopScope(
+      canPop: !_working,
+      child: Scaffold(
+        appBar: AppBar(title: const Text('从备份恢复')),
+        body: SafeArea(
+          top: false,
+          child: PageWidth(
+            child: ListView(
+              padding: const EdgeInsets.all(20),
+              children: [
+                Text('恢复记录', style: theme.textTheme.headlineLarge),
+                const SizedBox(height: 6),
+                Text(
+                  '选择 .remember 文件，并输入导出时设置的备份口令。',
+                  style: theme.textTheme.bodySmall,
+                ),
+                const SizedBox(height: 16),
+                SurfaceGroup(
+                  children: [
+                    ListTile(
+                      title: const Text('选择备份文件'),
+                      subtitle: Text(_document?.name ?? '未选择'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: _working ? null : _select,
+                    ),
+                    const Divider(indent: 16, endIndent: 16),
+                    TextField(
+                      controller: _passphrase,
+                      onChanged: (_) => setState(() {}),
+                      enabled: !_working && _document != null,
+                      decoration: const InputDecoration(labelText: '备份口令'),
+                      obscureText: true,
+                      enableIMEPersonalizedLearning: false,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                RememberPress.button(
+                  FilledButton(
+                    onPressed:
+                        _working ||
+                            _document == null ||
+                            _passphrase.text.trim().isEmpty
+                        ? null
+                        : _restore,
+                    child: Text(_working ? '处理中…' : '校验备份'),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(
+                    '校验失败不会修改本机记录。',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+                if (_message case final message?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Semantics(liveRegion: true, child: Text(message)),
+                  ),
+              ],
             ),
-            if (_document case final document?)
-              Text(document.name, maxLines: 2, overflow: TextOverflow.ellipsis),
-            TextField(
-              controller: _passphrase,
-              enabled: !_working && _document != null,
-              decoration: const InputDecoration(labelText: '备份口令'),
-              obscureText: true,
-              autocorrect: false,
-              enableSuggestions: false,
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: _working || _document == null ? null : _restore,
-              child: Text(_working ? '处理中…' : '校验备份'),
-            ),
-            if (_message case final message?)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Semantics(liveRegion: true, child: Text(message)),
-              ),
-          ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

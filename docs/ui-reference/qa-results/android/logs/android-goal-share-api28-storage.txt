@@ -1,0 +1,5 @@
+Isolated API 28 emulator booted.
+Installed normal-entry APK SHA-256 9fb27d0e78fd7878066fa0903a7ed82084b93eb18cfb6183fac01a2867228708
+Native API 28 storage permission dialog offered a deny action.
+Denied permission: no MediaStore image was inserted; app kept the share editor.
+Permission retry granted; exactly one 1080 x 1080 PNG read back from API 28 MediaStore.

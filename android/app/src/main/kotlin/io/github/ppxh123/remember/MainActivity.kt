@@ -15,8 +15,10 @@ import android.icu.util.TimeZone
 class MainActivity : FlutterActivity() {
     private var vault: DeviceVault? = null
     private var backupDestination: BackupDestination? = null
+    private var dateImageActions: DateImageActions? = null
     private var clockReceiver: BroadcastReceiver? = null
     private val calendarChannel = "io.github.ppxh123.remember/device_calendar"
+    private val appInfoChannel = "io.github.ppxh123.remember/app_info"
     private val eventsChannel = "io.github.ppxh123.remember/clock_changes"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -24,6 +26,16 @@ class MainActivity : FlutterActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         vault = DeviceVault(this, messenger)
         backupDestination = BackupDestination(this, messenger)
+        dateImageActions = DateImageActions(this, messenger)
+
+        MethodChannel(messenger, appInfoChannel).setMethodCallHandler { call, result ->
+            if (call.method == "versionName") {
+                @Suppress("DEPRECATION")
+                result.success(packageManager.getPackageInfo(packageName, 0).versionName)
+            } else {
+                result.notImplemented()
+            }
+        }
 
         MethodChannel(messenger, calendarChannel).setMethodCallHandler { call, result ->
             val zone = TimeZone.getTimeZone(java.util.TimeZone.getDefault().id)
@@ -92,6 +104,11 @@ class MainActivity : FlutterActivity() {
         backupDestination?.onActivityResult(requestCode, resultCode, data)
     }
 
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        dateImageActions?.onRequestPermissionsResult(requestCode, grantResults)
+    }
+
     override fun onPause() {
         vault?.lock()
         super.onPause()
@@ -108,6 +125,8 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        dateImageActions?.dispose()
+        dateImageActions = null
         backupDestination?.dispose()
         backupDestination = null
         vault?.dispose()
@@ -116,6 +135,7 @@ class MainActivity : FlutterActivity() {
         val messenger = flutterEngine.dartExecutor.binaryMessenger
         EventChannel(messenger, eventsChannel).setStreamHandler(null)
         MethodChannel(messenger, calendarChannel).setMethodCallHandler(null)
+        MethodChannel(messenger, appInfoChannel).setMethodCallHandler(null)
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

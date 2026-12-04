@@ -1,0 +1,127 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Running Gradle task 'assembleDebug'...                          
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             33.3s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,470ms
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:62397/3-LY51CQY5g=/
+VMServiceFlutterDriver: Isolate found with number: 2045149027747443
+VMServiceFlutterDriver: Isolate 2045149027747443 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 4053): 00:00 +0: Android 日期三种排序及过滤时的置顶保护
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 4053): hide(ime(), fromIme=false)
+I/ImeTracker( 4053): io.github.ppxh123.remember:195aa62a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/ProfileInstaller( 4053): Installing profile for io.github.ppxh123.remember
+I/pxh123.remember( 4053): AssetManager2(0x7ee404c6a818) locale list changing from [] to [en-US]
+W/WindowOnBackDispatcher( 4053): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@33219ca
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+W/WindowOnBackDispatcher( 4053): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@33219ca
+W/WindowOnBackDispatcher( 4053): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@33219ca
+I/pxh123.remember( 4053): AssetManager2(0x7ee404c80f78) locale list changing from [] to [en-US]
+I/ImeTracker( 4053): io.github.ppxh123.remember:cbe1272b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4053): show(ime(), fromIme=false)
+D/InsetsController( 4053): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 4053): io.github.ppxh123.remember:e488ffc5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4053): show(ime(), fromIme=false)
+I/ImeTracker( 4053): io.github.ppxh123.remember:e488ffc5: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 4053): The input method toggled cursor monitoring on
+I/AssistStructure( 4053): Flattened final assist data: 488 bytes, containing 1 windows, 3 views
+I/ImeTracker( 4053): io.github.ppxh123.remember:3b4792ad: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4053): show(ime(), fromIme=false)
+I/ImeTracker( 4053): io.github.ppxh123.remember:3b4792ad: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+W/InteractionJankMonitor( 4053): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.ppxh123.remember
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+I/ImeTracker( 4053): io.github.ppxh123.remember:cbe1272b: onShown
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 51857, 21486311, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 51886, 13114930, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 51908, 17215524, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 51937, 15682454, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed App frame:UNKNOWN: 3, 51959, 169459114, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:UNKNOWN: 3, 51959, 169459114, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52092, 9874870, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52114, 16495409, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52136, 23571925, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52165, 14640914, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52187, 33112518, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 4053): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-80
+I/ImeTracker( 4053): io.github.ppxh123.remember:f0ac29a7: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 4053): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 4053): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@1f9748b
+D/InsetsController( 4053): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 4053): Compat change id reported: 395521150; UID 10226; state: ENABLED
+I/flutter ( 4053): 00:11 +1: Android 日期读取失败重试与全部过去顺序
+I/flutter ( 4053): 00:11 +1 ~1: (tearDownAll)
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+I/flutter ( 4053): 00:11 +2 ~1: All tests passed!
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+All tests passed.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+Leaving the application running.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+D/FlutterJNI( 4053): Sending viewport metrics to the engine.
+I/ImeTracker( 4053): system_server:bfb8c4f3: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52542, 26907328, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52565, 10077922, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52587, 15624690, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52609, 12388058, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52631, 11065960, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52653, 15603806, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52668, 9335011, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52690, 7610980, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52712, 8060291, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52734, 8741122, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52756, 6959172, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52778, 8256974, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52800, 10727777, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52829, 10382599, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52858, 9858314, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52887, 8365023, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52916, 9000017, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52945, 8221716, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 4053): Missed SF frame:JANK_COMPOSER, 52974, 19501984, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 4053): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-81

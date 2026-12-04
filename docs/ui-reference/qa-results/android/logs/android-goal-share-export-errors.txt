@@ -1,0 +1,41 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             20.5s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,010ms
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:59005/Wyct-OGL_hg=/
+VMServiceFlutterDriver: Isolate found with number: 2386915326364967
+VMServiceFlutterDriver: Isolate 2386915326364967 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 8404): 00:00 +0: Android 分享取消、保存拒绝和失败提示均可恢复
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 8404): Skipped 37 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 8404): Davey! duration=816ms; Flags=1, FrameTimelineVsyncId=201570, IntendedVsync=8768352827981, Vsync=8768969494623, InputEventId=0, HandleInputStart=8768972639090, AnimationStart=8768972641143, PerformTraversalsStart=8768972641697, DrawStart=8768977890289, FrameDeadline=8768369494647, FrameStartTime=8768971854298, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=8768983059505, SyncStart=8768983257580, IssueDrawCommandsStart=8768983519899, SwapBuffers=8768999638479, FrameCompleted=8769169943656, DequeueBufferDuration=765164, QueueBufferDuration=666750, GpuCompleted=8769169943656, SwapBuffersCompleted=8769155179231, DisplayPresentTime=0, CommandSubmissionCompleted=8768999638479, 
+D/InsetsController( 8404): hide(ime(), fromIme=false)
+I/ImeTracker( 8404): io.github.ppxh123.remember:c756fce1: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+W/WindowOnBackDispatcher( 8404): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@117ce0b
+W/WindowOnBackDispatcher( 8404): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@117ce0b
+D/ProfileInstaller( 8404): Installing profile for io.github.ppxh123.remember
+I/flutter ( 8404): QA_SHARE_ERRORS: cancellation silent, denied and failure truthful, actions recover
+W/WindowOnBackDispatcher( 8404): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@117ce0b
+I/flutter ( 8404): 00:03 +1: (tearDownAll)
+I/flutter ( 8404): 00:03 +2: All tests passed!
+All tests passed.
+Leaving the application running.

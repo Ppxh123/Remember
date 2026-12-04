@@ -1,13 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../app/remember_ui.dart';
+import '../reminders/reminder_dialog.dart';
+import '../reminders/reminders.dart';
 import 'date_entries.dart';
+import 'date_picker_sheet.dart';
 import 'lunar_date.dart';
 import 'lunar_date_dialog.dart';
 
 class DateForm extends StatefulWidget {
-  const DateForm({required this.today, required this.save, super.key});
+  const DateForm({
+    required this.today,
+    required this.save,
+    this.initial,
+    this.initialReminder,
+    this.onReminderSaved,
+    super.key,
+  });
 
   final DateTime today;
+  final DateEntry? initial;
+  final ReminderOptions? initialReminder;
+  final Future<String?> Function(ReminderEdit)? onReminderSaved;
   final Future<void> Function(DateEntry entry) save;
 
   @override
@@ -16,13 +31,18 @@ class DateForm extends StatefulWidget {
 
 class _DateFormState extends State<DateForm> {
   final _form = GlobalKey<FormState>();
-  final _title = TextEditingController();
-  late DateTime _targetDate = widget.today;
-  DateEntryType _type = DateEntryType.oneTime;
-  DateEntryCalendar _calendar = DateEntryCalendar.gregorian;
-  LunarDate? _lunarDate;
+  late final _title = TextEditingController(text: widget.initial?.title);
+  late DateTime _targetDate = widget.initial?.targetDate ?? widget.today;
+  late DateEntryType _type = widget.initial?.type ?? DateEntryType.oneTime;
+  late DateEntryCalendar _calendar =
+      widget.initial?.calendar ?? DateEntryCalendar.gregorian;
+  late LunarDate? _lunarDate = widget.initial?.lunarDate;
   bool _saving = false;
   bool _saveFailed = false;
+  ReminderEdit? _reminder;
+
+  ReminderOptions? get _currentReminder =>
+      _reminder == null ? widget.initialReminder : _reminder!.options;
 
   bool get _needsLunarDate =>
       _calendar == DateEntryCalendar.lunar && _lunarDate == null;
@@ -47,23 +67,24 @@ class _DateFormState extends State<DateForm> {
   Future<void> _pickDate() async {
     FocusScope.of(context).unfocus();
     if (_calendar == DateEntryCalendar.lunar) {
-      final picked = await showDialog<LunarDate>(
-        context: context,
-        builder: (_) => LunarDateDialog(initialDate: _lunarDate),
-      );
+      final picked = await pickLunarDate(context, _lunarDate);
       if (picked != null && mounted) setState(() => _lunarDate = picked);
       return;
     }
 
-    final picked = await showDatePicker(
-      context: context,
+    final picked = await pickGregorianDate(
+      context,
       initialDate: _targetDate,
-      firstDate: DateTime(1),
-      lastDate: DateTime(9999, 12, 31),
-      currentDate: widget.today,
+      today: widget.today,
     );
 
     if (picked != null && mounted) setState(() => _targetDate = picked);
+  }
+
+  Future<void> _chooseReminder() async {
+    FocusScope.of(context).unfocus();
+    final result = await chooseReminder(context, _currentReminder);
+    if (mounted && result != null) setState(() => _reminder = result);
   }
 
   Future<void> _save() async {
@@ -74,9 +95,10 @@ class _DateFormState extends State<DateForm> {
       _saveFailed = false;
     });
 
+    late final DateEntry entry;
     try {
       final title = _title.text.trim();
-      final entry = _calendar == DateEntryCalendar.lunar
+      entry = _calendar == DateEntryCalendar.lunar
           ? DateEntry.lunar(
               title: title,
               type: _type,
@@ -94,126 +116,174 @@ class _DateFormState extends State<DateForm> {
       return;
     }
 
-    if (mounted) Navigator.of(context).pop(true);
+    String? reminderError;
+    if (_reminder case final edit?) {
+      try {
+        reminderError = await widget.onReminderSaved?.call(edit);
+      } catch (_) {
+        reminderError = '日期已保存，无法安排提醒，请重试';
+      }
+    }
+    if (mounted) {
+      if (reminderError != null) {
+        showRememberToast(context, reminderError);
+      }
+      HapticFeedback.lightImpact();
+      Navigator.of(context).pop(entry);
+    }
   }
+
+  Future<void> _chooseCalendar() async {
+    final calendar = await showChoices(
+      context,
+      title: '历法',
+      options: {
+        for (final option in DateEntryCalendar.values) option: option.label,
+      },
+      selected: _calendar,
+    );
+    if (calendar != null && mounted) setState(() => _changeCalendar(calendar));
+  }
+
+  void _chooseType(DateEntryType type) => setState(() {
+    _type = type;
+    if (!type.repeats) _changeCalendar(DateEntryCalendar.gregorian);
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
     return PopScope(
       canPop: !_saving,
       child: Scaffold(
-        appBar: AppBar(title: const Text('添加日期')),
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          leadingWidth: 70,
+          leading: RememberPress.button(
+            TextButton(
+              onPressed: _saving ? null : () => Navigator.maybePop(context),
+              child: const Text('取消'),
+            ),
+          ),
+          title: Text(widget.initial == null ? '新建日期' : '编辑日期'),
+          actions: [
+            RememberPress.button(
+              TextButton(
+                onPressed: _saving || _needsLunarDate ? null : _save,
+                child: Text(_saving ? '正在保存' : '保存'),
+              ),
+            ),
+          ],
+        ),
         body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 620),
-              child: Form(
-                key: _form,
-                child: ListView(
-                  padding: const EdgeInsets.all(20),
-                  children: [
-                    TextFormField(
-                      controller: _title,
-                      enabled: !_saving,
-                      textInputAction: TextInputAction.done,
-                      decoration: const InputDecoration(
-                        labelText: '日期名称',
-                        border: OutlineInputBorder(),
+          top: false,
+          child: PageWidth(
+            child: Form(
+              key: _form,
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  SurfaceGroup(
+                    children: [
+                      RememberNameField(
+                        controller: _title,
+                        enabled: !_saving,
+                        hint: '输入日期名称',
+                        validator: (value) =>
+                            (value?.trim().isEmpty ?? true) ? '请输入日期名称' : null,
                       ),
-                      validator: (value) =>
-                          (value?.trim().isEmpty ?? true) ? '请输入日期名称' : null,
-                    ),
-                    const SizedBox(height: 16),
-                    DropdownButtonFormField<DateEntryType>(
-                      initialValue: _type,
-                      decoration: const InputDecoration(
-                        labelText: '条目类型',
-                        border: OutlineInputBorder(),
-                      ),
-                      items: [
-                        for (final type in DateEntryType.values)
-                          DropdownMenuItem(
-                            value: type,
-                            child: Text(type.label),
-                          ),
-                      ],
-                      onChanged: _saving
-                          ? null
-                          : (type) {
-                              if (type == null) return;
-                              setState(() {
-                                _type = type;
-                                if (!type.repeats) {
-                                  _changeCalendar(DateEntryCalendar.gregorian);
-                                }
-                              });
-                            },
-                    ),
-                    const SizedBox(height: 16),
-                    if (_type.repeats) ...[
-                      DropdownButtonFormField<DateEntryCalendar>(
-                        initialValue: _calendar,
-                        decoration: const InputDecoration(
-                          labelText: '历法',
-                          border: OutlineInputBorder(),
-                        ),
-                        items: [
-                          for (final calendar in DateEntryCalendar.values)
-                            DropdownMenuItem(
-                              value: calendar,
-                              child: Text(calendar.label),
-                            ),
-                        ],
-                        onChanged: _saving
-                            ? null
-                            : (calendar) {
-                                if (calendar == null) return;
-                                setState(() => _changeCalendar(calendar));
-                              },
-                      ),
-                      const SizedBox(height: 16),
                     ],
-                    ListTile(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        side: BorderSide(color: theme.colorScheme.outline),
-                      ),
-                      leading: const Icon(Icons.event_outlined),
-                      title: Text(
-                        _calendar == DateEntryCalendar.lunar ? '农历日期' : '目标日期',
-                      ),
-                      subtitle: Text(
-                        _calendar == DateEntryCalendar.lunar
-                            ? _lunarDate?.label ?? '请选择 1901–2100 年的农历日期'
-                            : MaterialLocalizations.of(
-                                context,
-                              ).formatFullDate(_targetDate),
-                      ),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: _saving ? null : _pickDate,
+                  ),
+                  const SizedBox(height: 14),
+                  RememberSegments<DateEntryType>(
+                    values: const {
+                      DateEntryType.oneTime: '一次性',
+                      DateEntryType.birthday: '生日',
+                      DateEntryType.anniversary: '纪念日',
+                    },
+                    selected: _type,
+                    onSelect: _saving ? null : _chooseType,
+                  ),
+                  const SizedBox(height: 18),
+                  Text('日期', style: theme.textTheme.bodySmall),
+                  const SizedBox(height: 8),
+                  RememberAnimatedSize(
+                    alignment: Alignment.topCenter,
+                    child: SurfaceGroup(
+                      children: [
+                        if (_type.repeats) ...[
+                          ListTile(
+                            title: const Text('历法'),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  _calendar.label,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                                const Icon(Icons.chevron_right, size: 18),
+                              ],
+                            ),
+                            onTap: _saving ? null : _chooseCalendar,
+                          ),
+                          const Divider(indent: 16, endIndent: 16),
+                        ],
+                        ListTile(
+                          title: Text(
+                            _calendar == DateEntryCalendar.lunar
+                                ? '农历日期'
+                                : '目标日期',
+                          ),
+                          subtitle: Text(
+                            _calendar == DateEntryCalendar.lunar
+                                ? _lunarDate?.label ?? '请选择 1901–2100 年的农历日期'
+                                : MaterialLocalizations.of(
+                                    context,
+                                  ).formatFullDate(_targetDate),
+                          ),
+                          trailing: const Icon(Icons.chevron_right, size: 18),
+                          onTap: _saving ? null : _pickDate,
+                        ),
+                      ],
                     ),
-                    if (_saveFailed) ...[
-                      const SizedBox(height: 12),
-                      Semantics(
+                  ),
+                  if (widget.onReminderSaved != null) ...[
+                    const SizedBox(height: 16),
+                    Text('提醒', style: theme.textTheme.bodySmall),
+                    const SizedBox(height: 8),
+                    SurfaceGroup(
+                      children: [
+                        ListTile(
+                          title: const Text('提醒'),
+                          subtitle: Text(
+                            reminderSummary(context, _currentReminder),
+                          ),
+                          trailing: const Icon(Icons.chevron_right, size: 18),
+                          onTap: _saving ? null : _chooseReminder,
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (_type.repeats)
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Text(
+                        '生日和纪念日按录入时选择的历法逐年重复。',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                  if (_saveFailed)
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Semantics(
                         liveRegion: true,
                         child: Text(
                           '保存失败，请重试',
                           style: TextStyle(color: theme.colorScheme.error),
                         ),
                       ),
-                    ],
-                    const SizedBox(height: 20),
-                    FilledButton(
-                      onPressed: _saving || _needsLunarDate ? null : _save,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(48),
-                      ),
-                      child: Text(_saving ? '正在保存' : '保存'),
                     ),
-                  ],
-                ),
+                ],
               ),
             ),
           ),

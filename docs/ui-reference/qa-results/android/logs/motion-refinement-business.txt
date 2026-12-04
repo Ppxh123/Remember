@@ -1,0 +1,80 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/integration_test/android_ui_acceptance.dart
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             53.2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           6.1s
+00:00 +0: 保存一次性日期后重新打开应用，记录仍可查看
+00:25 +1: 公历生日和纪念日跨进程保留类别、原始日期和倒计时
+00:39 +2: 农历生日和纪念日跨进程保留原日期并按年换算
+01:00 +3: 物品与两条入口的照片内容跨进程保存
+01:19 +4: 直接和推算到期日可保存，时区变化只重算状态
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "今天到期": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/item_expiry_test.dart:43:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/item_expiry_test.dart line 43
+The test description was:
+  直接和推算到期日可保存，时区变化只重算状态
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:37 +4 -1: 直接和推算到期日可保存，时区变化只重算状态 [E]
+  Test failed. See exception logs above.
+  The test description was: 直接和推算到期日可保存，时区变化只重算状态
+  
+01:37 +4 -1: 备份含原始农历与照片字节，拒绝错误口令、篡改和截断
+01:37 +4 -1: 直接和推算到期日可保存，时区变化只重算状态
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown running a test (but after the test had completed):
+A FocusManager was used after being disposed.
+Once you have called dispose() on a FocusManager, it can no longer be used.
+
+When the exception was thrown, this was the stack:
+#0      ChangeNotifier.debugAssertNotDisposed.<anonymous closure> (package:flutter/src/foundation/change_notifier.dart:184:9)
+#1      ChangeNotifier.debugAssertNotDisposed (package:flutter/src/foundation/change_notifier.dart:191:6)
+#2      ChangeNotifier.notifyListeners (package:flutter/src/foundation/change_notifier.dart:414:27)
+#3      FocusManager.applyFocusChangesIfNeeded (package:flutter/src/widgets/focus_manager.dart:2000:7)
+(elided 14 frames from dart:async and package:stack_trace)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+01:37 +4 -1: 直接和推算到期日可保存，时区变化只重算状态 [E]
+  Test failed. See exception logs above.
+  The test description was: 直接和推算到期日可保存，时区变化只重算状态
+  
+01:42 +5 -1: 空设备恢复实际备份并在重新打开数据库后读回记录
+01:48 +6 -1: 恢复中途写入失败后保留旧记录，随后可确认整体替换
+01:53 +7 -1: 系统排定年度提醒，切换时区和时间后替换计划
+01:54 +8 -1: 直填与推算到期提醒可改期、切时区并关闭
+02:24 +9 -1: 系统接收、替换和显示本地提醒
+02:30 +10 -1: (tearDownAll)
+02:31 +10 -1: Some tests failed.
+
+Failing tests:
+  D:/Codex/Item/Remember/integration_test/android_ui_acceptance.dart: 直接和推算到期日可保存，时区变化只重算状态

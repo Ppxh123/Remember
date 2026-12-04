@@ -1,0 +1,10 @@
+Android API 36, RememberVaultQA36 (emulator-5564). Actual DateForm and isolated SQLite with fictional input.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/android_supplemental_states_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_FORM_PRESS_ONLY=true
+Normal motion screenshot sampling uses a 5x slow clock; reported real elapsed time includes bridge delays.
+FORM_PRESS middle=0.9857142142857143 t=507ms
+FORM_PRESS held=0.97 bounds=Rect.fromLTRB(347.4, 28.0, 411.4, 76.0) t=2179ms
+Moved outside and released, then canceled another press. Both restored scale 1 without saving. A disabled Save remained at scale 1. A point 1 dp inside the original hit boundary activated Save once. All tests passed.
+Reduced motion: Android transition_animation_scale was changed to 0 and Flutter reported disableAnimations.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_FORM_PRESS_ONLY=true --dart-define=REMEMBER_EXPECT_REDUCED_MOTION=true integration_test/android_supplemental_states_test.dart
+On the first pump, scale was .97. Moving outside and canceling restored scale 1. The 64 × 48 dp hit area and edge activation remained available. All tests passed.
+Original Android transition scale restored to 1.0.

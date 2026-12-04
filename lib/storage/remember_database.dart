@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:sqflite/sqflite.dart';
@@ -13,12 +14,12 @@ import 'open_remember_database.dart';
 
 final class RememberDatabase
     implements
-        DateEntries,
-        ItemEntries,
+        ManagedDateEntries,
+        ManagedItemEntries,
         AppTimeZoneStore,
         ReminderStore,
         ReminderHistory,
-        CredentialCiphertextStore {
+        ManagedCredentialCiphertexts {
   const RememberDatabase({this.databaseName = 'remember.db'});
 
   final String databaseName;
@@ -63,17 +64,100 @@ final class RememberDatabase
     );
   }
 
+  Map<String, Object?> _dateValues(DateEntry entry) => {
+    'title': entry.title,
+    'type': entry.type.name,
+    'target_date': entry.targetDate.millisecondsSinceEpoch,
+    'lunar_year': entry.lunarDate?.year,
+    'lunar_month': entry.lunarDate?.signedMonth,
+    'lunar_day': entry.lunarDate?.day,
+  };
+
   @override
   Future<void> add(DateEntry entry) async {
-    final database = await _open();
-    await database.insert('date_entries', {
-      'title': entry.title,
-      'type': entry.type.name,
-      'target_date': entry.targetDate.millisecondsSinceEpoch,
-      'lunar_year': entry.lunarDate?.year,
-      'lunar_month': entry.lunarDate?.signedMonth,
-      'lunar_day': entry.lunarDate?.day,
+    await createDate(entry);
+  }
+
+  @override
+  Future<int> createDate(DateEntry entry) async =>
+      (await _open()).insert('date_entries', _dateValues(entry));
+
+  @override
+  Future<void> updateDate(int id, DateEntry entry) async {
+    final count = await (await _open()).update(
+      'date_entries',
+      _dateValues(entry),
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (count == 0) throw StateError('Date entry no longer exists');
+  }
+
+  @override
+  Future<void> deleteDate(int id) async {
+    await (await _open()).transaction((transaction) async {
+      await transaction.delete(
+        'reminders',
+        where: 'scope = ? AND entry_id = ?',
+        whereArgs: [ReminderScope.date.name, id],
+      );
+      final pins = await _readPins(transaction);
+      if (pins.ids.contains(id)) {
+        await _writePins(transaction, (
+          ids: pins.ids.where((pinned) => pinned != id).toList(),
+          manual: pins.manual,
+        ));
+      }
+      await transaction.delete(
+        'date_entries',
+        where: 'id = ?',
+        whereArgs: [id],
+      );
     });
+  }
+
+  @override
+  Future<DatePins> readDatePins() async => _readPins(await _open());
+
+  Future<DatePins> _readPins(DatabaseExecutor database) async {
+    const empty = (ids: <int>[], manual: false);
+    final rows = await database.query(
+      'app_settings',
+      columns: ['value'],
+      where: 'key = ?',
+      whereArgs: [datePinsKey],
+    );
+    final value = rows.firstOrNull?['value'];
+    if (value is! String) return empty;
+    try {
+      final data = jsonDecode(value);
+      if (data is! Map || data['ids'] is! List) return empty;
+      return (
+        ids: (data['ids'] as List).whereType<int>().toSet().toList(),
+        manual: data['manual'] == true,
+      );
+    } on FormatException {
+      return empty;
+    }
+  }
+
+  @override
+  Future<void> writeDatePins(DatePins pins) async =>
+      _writePins(await _open(), pins);
+
+  Future<void> _writePins(DatabaseExecutor database, DatePins pins) async {
+    if (pins.ids.isEmpty) {
+      await database.delete(
+        'app_settings',
+        where: 'key = ?',
+        whereArgs: [datePinsKey],
+      );
+      return;
+    }
+    await database.insert('app_settings', {
+      'key': datePinsKey,
+      'value': jsonEncode({'ids': pins.ids, 'manual': pins.manual}),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   @override
@@ -97,53 +181,115 @@ final class RememberDatabase
     ];
   }
 
+  Map<String, Object?> _itemValues(ItemDraft item) => {
+    'name': item.name,
+    'purchased_on': item.purchasedOn?.millisecondsSinceEpoch,
+    ..._expiryValues(item.expiry),
+  };
+
   @override
   Future<void> addItem(ItemDraft item) async {
-    final database = await _open();
-    await database.transaction((transaction) async {
-      final itemId = await transaction.insert('items', {
-        'name': item.name,
-        'purchased_on': item.purchasedOn?.millisecondsSinceEpoch,
-        ..._expiryValues(item.expiry),
-      });
-      final batch = transaction.batch();
-      // Each row fits comfortably inside Android's CursorWindow.
-      const chunkSize = 256 * 1024;
-      for (var index = 0; index < item.photos.length; index++) {
-        final photo = item.photos[index];
-        if (photo.isEmpty) throw ArgumentError('Empty item photo');
-        for (var offset = 0; offset < photo.length; offset += chunkSize) {
-          final end = (offset + chunkSize).clamp(0, photo.length);
-          batch.insert('item_photo_chunks', {
-            'item_id': itemId,
-            'photo_index': index,
-            'chunk_index': offset ~/ chunkSize,
-            'bytes': Uint8List.sublistView(photo, offset, end),
-          });
-        }
+    await (await _open()).transaction((transaction) async {
+      final id = await transaction.insert('items', _itemValues(item));
+      await _writePhotos(transaction, id, item.photos);
+    });
+  }
+
+  Future<void> _writePhotos(
+    DatabaseExecutor database,
+    int id,
+    List<Uint8List> photos,
+  ) async {
+    final batch = database.batch();
+    // Each row fits comfortably inside Android's CursorWindow.
+    const chunkSize = 256 * 1024;
+    for (final (index, photo) in photos.indexed) {
+      if (photo.isEmpty) throw ArgumentError('Empty item photo');
+      for (var offset = 0; offset < photo.length; offset += chunkSize) {
+        final end = (offset + chunkSize).clamp(0, photo.length);
+        batch.insert('item_photo_chunks', {
+          'item_id': id,
+          'photo_index': index,
+          'chunk_index': offset ~/ chunkSize,
+          'bytes': Uint8List.sublistView(photo, offset, end),
+        });
       }
-      await batch.commit(noResult: true);
+    }
+    await batch.commit(noResult: true);
+  }
+
+  @override
+  Future<void> updateItem(int id, ItemDraft item) async {
+    await (await _open()).transaction((transaction) async {
+      final count = await transaction.update(
+        'items',
+        _itemValues(item),
+        where: 'id = ?',
+        whereArgs: [id],
+      );
+      if (count == 0) throw StateError('Item no longer exists');
+      await transaction.delete(
+        'item_photo_chunks',
+        where: 'item_id = ?',
+        whereArgs: [id],
+      );
+      await _writePhotos(transaction, id, item.photos);
+      if (item.expiry == null) await _clearItemReminder(transaction, id);
     });
   }
 
   @override
+  Future<void> deleteItem(int id) async {
+    await (await _open()).transaction((transaction) async {
+      await _clearItemReminder(transaction, id);
+      await transaction.delete(
+        'item_photo_chunks',
+        where: 'item_id = ?',
+        whereArgs: [id],
+      );
+      await transaction.delete('items', where: 'id = ?', whereArgs: [id]);
+    });
+  }
+
+  Future<void> _clearItemReminder(DatabaseExecutor database, int id) async {
+    await database.delete(
+      'reminders',
+      where: 'scope = ? AND entry_id = ?',
+      whereArgs: [ReminderScope.item.name, id],
+    );
+  }
+
+  @override
   Future<void> updateItemExpiry(int itemId, ItemExpiry? expiry) async {
-    final database = await _open();
-    await database.transaction((transaction) async {
+    await (await _open()).transaction((transaction) async {
       await transaction.update(
         'items',
         _expiryValues(expiry),
         where: 'id = ?',
         whereArgs: [itemId],
       );
-      if (expiry == null) {
-        await transaction.delete(
-          'reminders',
-          where: 'scope = ? AND entry_id = ?',
-          whereArgs: [ReminderScope.item.name, itemId],
-        );
-      }
+      if (expiry == null) await _clearItemReminder(transaction, itemId);
     });
+  }
+
+  @override
+  Future<Uint8List?> readItemCover(int id) async {
+    final rows = await (await _open()).rawQuery(
+      '''
+      SELECT bytes FROM item_photo_chunks
+      WHERE item_id = ? AND photo_index = (
+        SELECT MIN(photo_index) FROM item_photo_chunks WHERE item_id = ?
+      )
+      ORDER BY chunk_index
+    ''',
+      [id, id],
+    );
+    if (rows.isEmpty) return null;
+    final photo = BytesBuilder(copy: false);
+    for (final row in rows) {
+      photo.add(row['bytes'] as Uint8List);
+    }
+    return photo.takeBytes();
   }
 
   Map<String, Object?> _expiryValues(ItemExpiry? expiry) => {
@@ -195,6 +341,30 @@ final class RememberDatabase
     return [for (final photo in photos.values) photo.takeBytes()];
   }
 
+  Future<Map<String, String>> readUiPreferences() async {
+    final database = await _open();
+    final rows = await database.query(
+      'app_settings',
+      where: 'key IN (?, ?, ?)',
+      whereArgs: ['ui_appearance', 'ui_expiry_warning', 'ui_item_grid'],
+    );
+    return {
+      for (final row in rows) row['key'] as String: row['value'] as String,
+    };
+  }
+
+  Future<void> writeUiPreferences(Map<String, String> values) async {
+    final database = await _open();
+    await database.transaction((transaction) async {
+      for (final entry in values.entries) {
+        await transaction.insert('app_settings', {
+          'key': entry.key,
+          'value': entry.value,
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
+      }
+    });
+  }
+
   @override
   Future<AppTimeZone> readTimeZone() async {
     final database = await _open();
@@ -219,21 +389,50 @@ final class RememberDatabase
   }
 
   @override
-  Future<List<Uint8List>> readCredentialCiphertexts() async {
-    final database = await _open();
-    final rows = await database.query(
+  Future<List<Uint8List>> readCredentialCiphertexts() async => [
+    for (final record in await readVaultRecords()) record.ciphertext,
+  ];
+
+  @override
+  Future<List<CredentialCiphertext>> readVaultRecords() async {
+    final rows = await (await _open()).query(
       'credential_vault',
-      columns: ['ciphertext'],
       orderBy: 'id DESC',
     );
-    return [for (final row in rows) row['ciphertext'] as Uint8List];
+    return [
+      for (final row in rows)
+        (id: row['id'] as int, ciphertext: row['ciphertext'] as Uint8List),
+    ];
+  }
+
+  @override
+  Future<void> updateVaultRecord(int id, Uint8List ciphertext) async {
+    final count = await (await _open()).update(
+      'credential_vault',
+      {'ciphertext': ciphertext},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+    if (count == 0) throw StateError('Credential no longer exists');
+  }
+
+  @override
+  Future<void> deleteVaultRecord(int id) async {
+    await (await _open()).delete(
+      'credential_vault',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   @override
   Future<void> addCredentialCiphertext(Uint8List ciphertext) async {
-    final database = await _open();
-    await database.insert('credential_vault', {'ciphertext': ciphertext});
+    await insertVaultRecord(ciphertext);
   }
+
+  @override
+  Future<int> insertVaultRecord(Uint8List ciphertext) async =>
+      (await _open()).insert('credential_vault', {'ciphertext': ciphertext});
 
   Future<void> close() async {
     final database = await _open();

@@ -1,0 +1,9 @@
+Android API 36, RememberVaultQA36 (emulator-5564), independent SQLite fixture with two generated photos.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/android_supplemental_states_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_PHOTO_HIDDEN_SOURCE_ONLY=true
+Photo 2 opened with the shared-element transition enabled. While the full-screen route covered the detail, the test changed the detail scroll offset. Its thumbnail remained mounted in Flutter's cache, entirely above the visible viewport.
+M16_HIDDEN source-bottom=68.0 clip-top=80.0
+M16_HIDDEN fade opacity=0.7995771884918212 offset=0 t=1515ms
+The measured frame had HeroMode disabled, the photo still in its full-screen viewer, zero translation, and decreasing route opacity. The timestamp includes the 5x slow clock and screenshot overhead.
+After the pop, the detail retained page 2 and the scrolled position. Returning the source to view restored the shared-element route. No Flutter exception.
+Existing 320 ms shared-element entrance and normal exit, 3.5x zoom, and panning evidence is in android-goal-photo-viewport.txt.
+Integration test passed. Default route shared by other features was checked with flutter test --no-pub --name 'M03' test/remember_motion_test.dart --reporter expanded; passed.

@@ -1,0 +1,55 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             32.3s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           5.5s
+W/HWUI    ( 7208): Unknown dataspace 0
+I/WindowExtensionsImpl( 7208): Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+D/FlutterRenderer( 7208): Width is zero. 0,0
+D/FlutterJNI( 7208): Sending viewport metrics to the engine.
+I/pxh123.remember( 7208): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:56737/[redacted]
+VMServiceFlutterDriver: Isolate found with number: 5526477762067483
+I/Choreographer( 7208): Skipped 246 frames!  The application may be doing too much work on its main thread.
+VMServiceFlutterDriver: Isolate 5526477762067483 is runnable.
+D/WindowLayoutComponentImpl( 7208): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@b40e354, of which baseContext=android.app.ContextImpl@9adc53e
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+D/ProfileInstaller( 7208): Installing profile for io.github.ppxh123.remember
+D/FlutterJNI( 7208): Sending viewport metrics to the engine.
+I/flutter ( 7208): 00:00 +0: 公历生日和纪念日跨进程保留类别、原始日期和倒计时
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 7208): Skipped 34 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 7208): Davey! duration=710ms; Flags=1, FrameTimelineVsyncId=455979, IntendedVsync=5224444527843, Vsync=5225011194487, InputEventId=0, HandleInputStart=5225022746667, AnimationStart=5225022748096, PerformTraversalsStart=5225022748629, DrawStart=5225035118226, FrameDeadline=5224461194509, FrameStartTime=5225015946242, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=5225037831921, SyncStart=5225039750445, IssueDrawCommandsStart=5225042690519, SwapBuffers=5225101688995, FrameCompleted=5225157411417, DequeueBufferDuration=41950553, QueueBufferDuration=3864660, GpuCompleted=5225131769517, SwapBuffersCompleted=5225157411417, DisplayPresentTime=132675541148244, CommandSubmissionCompleted=5225101688995, 
+D/InsetsController( 7208): hide(ime(), fromIme=false)
+I/ImeTracker( 7208): io.github.ppxh123.remember:f36abf8f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/pxh123.remember( 7208): AssetManager2(0x78ae06373fb8) locale list changing from [] to [en-US]
+W/WindowOnBackDispatcher( 7208): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@ae7074e
+W/WindowOnBackDispatcher( 7208): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@ae7074e
+I/pxh123.remember( 7208): Background concurrent mark compact GC freed 2428KB AllocSpace bytes, 6(116KB) LOS objects, 49% free, 2543KB/5086KB, paused 1.602ms,9.821ms total 85.487ms
+I/flutter ( 7208): 00:11 +1: 农历生日和纪念日跨进程保留原日期并按年换算
+I/pxh123.remember( 7208): AssetManager2(0x78ae0639d318) locale list changing from [] to [en-US]
+I/flutter ( 7208): 00:16 +2: 物品与两条入口的照片内容跨进程保存
+I/flutter ( 7208): 00:21 +3: 直接和推算到期日可保存，时区变化只重算状态
+I/pxh123.remember( 7208): AssetManager2(0x78ae063a2458) locale list changing from [] to [en-US]
+I/flutter ( 7208): 00:27 +4: (tearDownAll)
+All tests passed.
+I/flutter ( 7208): 00:27 +5: All tests passed!
+Leaving the application running.

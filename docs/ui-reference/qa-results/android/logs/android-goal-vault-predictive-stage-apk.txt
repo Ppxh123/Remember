@@ -1,0 +1,9 @@
+Normal entry built with flutter build apk --debug --no-pub.
+Android 36, RememberVaultQA36 (emulator-5564). adb install -r succeeded.
+Version name 0.1.0, version code 1, minSdk 24, targetSdk 36.
+SHA-256 c2aff0a087b20feb47925c1e3af3d715d93afc6aebd1bca38132efaca0cb9aa2.
+The workspace APK and the installed base APK pulled from pm path matched.
+Cold launch via io.github.ppxh123.remember/.MainActivity succeeded.
+Android accessibility dump confirmed date home, then the new-date form after pressing Add.
+Android edge swipe from x=3 to x=750 at y=900 over 400 ms closed the form and restored the date home and all four navigation tabs.
+The current normal APK was retained at build/app/outputs/flutter-apk/app-debug.apk.

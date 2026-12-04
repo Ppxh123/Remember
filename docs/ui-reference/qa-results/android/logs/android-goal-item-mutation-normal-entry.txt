@@ -1,0 +1,43 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             19.3s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Build SHA-256 B0642F4487D1215983FCA399FF6C4D22936289B9E467CF3FD146DDE241E0EA56
+Performing Streamed Install
+Success
+/data/app/~~H0WOduOqwueKsFaohu2Rng==/io.github.ppxh123.remember-5m_sCE5xn041Yh18TlMg7Q==/base.apk: 1 file pulled, 0 skipped. 40.5 MB/s (224999806 bytes in 5.299s)
+Installed SHA-256 B0642F4487D1215983FCA399FF6C4D22936289B9E467CF3FD146DDE241E0EA56
+Starting: Intent { cmp=io.github.ppxh123.remember/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.ppxh123.remember/.MainActivity
+TotalTime: 6693
+WaitTime: 6704
+Complete
+
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=0.1.0
+
+
+* daemon still not running
+adb.exe: cannot connect to daemon at tcp:5037: cannot connect to 127.0.0.1:5037: 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。 (10060)
+ADB server restarted after transient 5037 timeout. Same installed package remained in foreground.
+UI hierchary dumped to: /sdcard/remember-stage-mutation.xml
+UI hierchary dumped to: /sdcard/remember-stage-mutation.xml
+Verified normal launch, date and item home entry

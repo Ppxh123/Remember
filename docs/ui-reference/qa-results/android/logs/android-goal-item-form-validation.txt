@@ -1,0 +1,168 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Running Gradle task 'assembleDebug'...                             21.7s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,315ms
+D/FlutterJNI( 4383): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:57938/UPDiUGUbfzU=/
+VMServiceFlutterDriver: Isolate found with number: 306408401079903
+VMServiceFlutterDriver: Isolate 306408401079903 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 4383): 00:00 +0: Android 到期预计实时更新，非法值和取消无提交
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 4383): hide(ime(), fromIme=false)
+I/ImeTracker( 4383): io.github.ppxh123.remember:ad358ed5: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/ProfileInstaller( 4383): Installing profile for io.github.ppxh123.remember
+I/pxh123.remember( 4383): AssetManager2(0x78a5e2fada78) locale list changing from [] to [en-US]
+I/ImeTracker( 4383): io.github.ppxh123.remember:e7f7a9c3: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4383): show(ime(), fromIme=false)
+D/InsetsController( 4383): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 4383): io.github.ppxh123.remember:9428bf65: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4383): show(ime(), fromIme=false)
+I/ImeTracker( 4383): io.github.ppxh123.remember:9428bf65: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 4383): The input method toggled cursor monitoring on
+I/ImeTracker( 4383): io.github.ppxh123.remember:8eab0dac: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 4383): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 4383): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@7bf5c4
+D/InsetsController( 4383): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 4383): Compat change id reported: 395521150; UID 10216; state: ENABLED
+I/ImeTracker( 4383): system_server:aac9984e: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/flutter ( 4383): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4383): The following TestFailure was thrown running a test:
+I/flutter ( 4383): Expected: '1'
+I/flutter ( 4383):   Actual: '2'
+I/flutter ( 4383):    Which: is different.
+I/flutter ( 4383):           Expected: 1
+I/flutter ( 4383):             Actual: 2
+I/flutter ( 4383):                     ^
+I/flutter ( 4383):            Differ at offset 0
+I/flutter ( 4383): 
+I/flutter ( 4383): When the exception was thrown, this was the stack:
+I/flutter ( 4383): #4      main.<anonymous closure>.change (file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart:53:7)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): #5      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart:67:5)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): #7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): #8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): 
+I/flutter ( 4383): This was caught by the test expectation on the following line:
+I/flutter ( 4383):   file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart line 53
+I/flutter ( 4383): The test description was:
+I/flutter ( 4383):   Android 到期预计实时更新，非法值和取消无提交
+I/flutter ( 4383): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4383): 00:06 +0: Android 到期预计实时更新，非法值和取消无提交 [E]
+I/flutter ( 4383):   Test failed. See exception logs above.
+I/flutter ( 4383):   The test description was: Android 到期预计实时更新，非法值和取消无提交
+I/flutter ( 4383):   
+I/flutter ( 4383): 00:06 +0 -1: 物品编辑照片横向滚动、购入日期以及失败恢复
+I/pxh123.remember( 4383): AssetManager2(0x78a5e2fc9f98) locale list changing from [] to [en-US]
+I/flutter ( 4383): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4383): The following TestFailure was thrown running a test:
+I/flutter ( 4383): Expected: a value greater than or equal to <48>
+I/flutter ( 4383):   Actual: <40.0>
+I/flutter ( 4383):    Which: is not a value greater than or equal to <48>
+I/flutter ( 4383): 
+I/flutter ( 4383): When the exception was thrown, this was the stack:
+I/flutter ( 4383): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart:187:5)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 4383): <asynchronous suspension>
+I/flutter ( 4383): 
+I/flutter ( 4383): This was caught by the test expectation on the following line:
+I/flutter ( 4383):   file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart line 187
+I/flutter ( 4383): The test description was:
+I/flutter ( 4383):   物品编辑照片横向滚动、购入日期以及失败恢复
+I/flutter ( 4383): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4383): 00:16 +0 -1: 物品编辑照片横向滚动、购入日期以及失败恢复 [E]
+I/flutter ( 4383):   Test failed. See exception logs above.
+I/flutter ( 4383):   The test description was: 物品编辑照片横向滚动、购入日期以及失败恢复
+I/flutter ( 4383):   
+I/flutter ( 4383): 00:16 +0 -2: (tearDownAll)
+I/flutter ( 4383): 00:16 +1 -2: Some tests failed.
+Failure Details:
+Failure in method: Android 到期预计实时更新，非法值和取消无提交
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: '1'
+  Actual: '2'
+   Which: is different.
+          Expected: 1
+            Actual: 2
+                    ^
+           Differ at offset 0
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.change (file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart:53:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart:67:5)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart line 53
+The test description was:
+  Android 到期预计实时更新，非法值和取消无提交
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+Failure in method: 物品编辑照片横向滚动、购入日期以及失败恢复
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than or equal to <48>
+  Actual: <40.0>
+   Which: is not a value greater than or equal to <48>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart:187:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart line 187
+The test description was:
+  物品编辑照片横向滚动、购入日期以及失败恢复
+═════════════════════════════════════════════════════════════════
+
+end of failure 2
+
+
+
+Leaving the application running.

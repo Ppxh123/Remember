@@ -1,0 +1,164 @@
+
+┌─────────────────────────────────────────────────────────┐
+│ A new version of Flutter is available!                  │
+│                                                         │
+│ To update to the latest version, run "flutter upgrade". │
+└─────────────────────────────────────────────────────────┘
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             55.6s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           3.2s
+I/pxh123.remember(12887): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+I/Choreographer(12887): Skipped 89 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl(12887): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@d1226d4, of which baseContext=android.app.ContextImpl@d3d7779
+D/FlutterJNI(12887): Sending viewport metrics to the engine.
+D/ProfileInstaller(12887): Installing profile for io.github.ppxh123.remember
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:51075/cJH2TcrAWAo=/
+VMServiceFlutterDriver: Isolate found with number: 7728348992849243
+VMServiceFlutterDriver: Isolate 7728348992849243 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (12887): 00:00 +0: 物品布局、照片重试、到期筛选与通知隔离
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController(12887): hide(ime(), fromIme=false)
+I/ImeTracker(12887): io.github.ppxh123.remember:96a3db9a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember(12887): AssetManager2(0x7a73164850f8) locale list changing from [] to [en-US]
+D/HWUI    (12887): --- Failed to create image decoder with message 'unimplemented'
+E/FlutterImageDecoderImplDefault(12887): Failed to decode image
+E/FlutterImageDecoderImplDefault(12887): android.graphics.ImageDecoder$DecodeException: Failed to create image decoder with message 'unimplemented'Input contained an error.
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder.nCreate(Native Method)
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder.-$$Nest$smnCreate(Unknown Source:0)
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder$ByteBufferSource.createImageDecoder(ImageDecoder.java:256)
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder.decodeBitmapImpl(ImageDecoder.java:1858)
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder.decodeBitmap(ImageDecoder.java:1850)
+E/FlutterImageDecoderImplDefault(12887): 	at io.flutter.embedding.engine.image.ImageDecoderDefaultImpl.decodeImage(ImageDecoderDefaultImpl.java:44)
+E/FlutterImageDecoderImplDefault(12887): 	at io.flutter.embedding.engine.image.FlutterImageDecoder.decodeImage(FlutterImageDecoder.java:60)
+E/FlutterImageDecoderImplDefault(12887): 	at io.flutter.embedding.engine.FlutterJNI.decodeImage(FlutterJNI.java:577)
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/pxh123.remember(12887): NativeAlloc concurrent mark compact GC freed 2580KB AllocSpace bytes, 8(156KB) LOS objects, 49% free, 2580KB/5160KB, paused 2.233ms,1.862ms total 128.447ms
+D/HWUI    (12887): --- Failed to create image decoder with message 'unimplemented'
+E/FlutterImageDecoderImplDefault(12887): Failed to decode image
+E/FlutterImageDecoderImplDefault(12887): android.graphics.ImageDecoder$DecodeException: Failed to create image decoder with message 'unimplemented'Input contained an error.
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder.nCreate(Native Method)
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder.-$$Nest$smnCreate(Unknown Source:0)
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder$ByteBufferSource.createImageDecoder(ImageDecoder.java:256)
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder.decodeBitmapImpl(ImageDecoder.java:1858)
+E/FlutterImageDecoderImplDefault(12887): 	at android.graphics.ImageDecoder.decodeBitmap(ImageDecoder.java:1850)
+E/FlutterImageDecoderImplDefault(12887): 	at io.flutter.embedding.engine.image.ImageDecoderDefaultImpl.decodeImage(ImageDecoderDefaultImpl.java:44)
+E/FlutterImageDecoderImplDefault(12887): 	at io.flutter.embedding.engine.image.FlutterImageDecoder.decodeImage(FlutterImageDecoder.java:60)
+E/FlutterImageDecoderImplDefault(12887): 	at io.flutter.embedding.engine.FlutterJNI.decodeImage(FlutterJNI.java:577)
+I/flutter (12887): ══╡ EXCEPTION CAUGHT BY GESTURE ╞═══════════════════════════════════════════════════════════════════
+I/flutter (12887): The following assertion was thrown while handling a gesture:
+I/flutter (12887): setState() callback argument returned a Future.
+I/flutter (12887): The setState() method on _ItemsPageState#4a550 was called with a closure or method that returned a
+I/flutter (12887): Future. Maybe it is marked as "async".
+I/flutter (12887): Instead of performing asynchronous work inside a call to setState(), first execute the work (without
+I/flutter (12887): updating the widget state), and then synchronously update the state inside a call to setState().
+I/flutter (12887): 
+I/flutter (12887): When the exception was thrown, this was the stack:
+I/flutter (12887): #0      State.setState.<anonymous closure> (package:flutter/src/widgets/framework.dart:1202:9)
+I/flutter (12887): #1      State.setState (package:flutter/src/widgets/framework.dart:1218:6)
+I/flutter (12887): #2      _ItemsPageState._itemTile.retryCover (package:remember/items/items_page.dart:332:26)
+I/flutter (12887): #3      _InkResponseState.handleTap (package:flutter/src/material/ink_well.dart:1224:21)
+I/flutter (12887): #4      GestureRecognizer.invokeCallback (package:flutter/src/gestures/recognizer.dart:345:24)
+I/flutter (12887): #5      TapGestureRecognizer.handleTapUp (package:flutter/src/gestures/tap.dart:758:11)
+I/flutter (12887): #6      BaseTapGestureRecognizer._checkUp (package:flutter/src/gestures/tap.dart:383:5)
+I/flutter (12887): #7      BaseTapGestureRecognizer.acceptGesture (package:flutter/src/gestures/tap.dart:353:7)
+I/flutter (12887): #8      GestureArenaManager.sweep (package:flutter/src/gestures/arena.dart:173:27)
+I/flutter (12887): #9      GestureBinding.handleEvent (package:flutter/src/gestures/binding.dart:532:20)
+I/flutter (12887): #10     GestureBinding.dispatchEvent (package:flutter/src/gestures/binding.dart:498:22)
+I/flutter (12887): #11     RendererBinding.dispatchEvent (package:flutter/src/rendering/binding.dart:473:11)
+I/flutter (12887): #12     LiveTestWidgetsFlutterBinding.dispatchEvent (package:flutter_test/src/binding.dart:2979:15)
+I/flutter (12887): #13     GestureBinding._handlePointerEventImmediately (package:flutter/src/gestures/binding.dart:437:7)
+I/flutter (12887): #14     GestureBinding.handlePointerEvent (package:flutter/src/gestures/binding.dart:394:5)
+I/flutter (12887): #15     LiveTestWidgetsFlutterBinding.handlePointerEvent (package:flutter_test/src/binding.dart:2951:15)
+I/flutter (12887): #16     TestWidgetsFlutterBinding.handlePointerEventForSource.<anonymous closure> (package:flutter_test/src/binding.dart:1570:42)
+I/flutter (12887): #17     TestWidgetsFlutterBinding.withPointerEventSource (package:flutter_test/src/binding.dart:1580:11)
+I/flutter (12887): #18     TestWidgetsFlutterBinding.handlePointerEventForSource (package:flutter_test/src/binding.dart:1570:5)
+I/flutter (12887): #19     WidgetTester.sendEventToBinding.<anonymous closure> (package:flutter_test/src/widget_tester.dart:869:15)
+I/flutter (12887): #22     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+I/flutter (12887): #23     WidgetTester.sendEventToBinding (package:flutter_test/src/widget_tester.dart:868:27)
+I/flutter (12887): #24     TestGesture.up.<anonymous closure> (package:flutter_test/src/test_pointer.dart:587:26)
+I/flutter (12887): #27     TestAsyncUtils.guard (package:flutter_test/src/test_async_utils.dart:74:41)
+I/flutter (12887): #28     TestGesture.up (package:flutter_test/src/test_pointer.dart:580:27)
+I/flutter (12887): #29     WidgetController.tapAt.<anonymous closure> (package:flutter_test/src/controller.dart:1155:21)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #30     TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #31     main.<anonymous closure>.tap (file:///D:/Codex/Item/Remember/integration_test/android_item_list_boundaries_test.dart:29:7)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #32     main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_list_boundaries_test.dart:158:5)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #33     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #34     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #35     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): (elided 4 frames from dart:async)
+I/flutter (12887): 
+I/flutter (12887): Handler: "onTap"
+I/flutter (12887): Recognizer:
+I/flutter (12887):   TapGestureRecognizer#99d13
+I/flutter (12887): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter (12887): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter (12887): The following TestFailure was thrown running a test:
+I/flutter (12887): 物品缩略图没有解码
+I/flutter (12887): 
+I/flutter (12887): When the exception was thrown, this was the stack:
+I/flutter (12887): #0      fail (package:matcher/src/expect/expect.dart:187:31)
+I/flutter (12887): #1      _waitForPhoto (file:///D:/Codex/Item/Remember/integration_test/android_item_list_boundaries_test.dart:238:3)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #2      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_list_boundaries_test.dart:159:5)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): #5      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter (12887): <asynchronous suspension>
+I/flutter (12887): 
+I/flutter (12887): The test description was:
+I/flutter (12887):   物品布局、照片重试、到期筛选与通知隔离
+I/flutter (12887): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter (12887): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter (12887): The following message was thrown:
+I/flutter (12887): Multiple exceptions (2) were detected during the running of the current test, and at least one was
+I/flutter (12887): unexpected.
+I/flutter (12887): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter (12887): 00:12 +0: 物品布局、照片重试、到期筛选与通知隔离 [E]
+I/flutter (12887):   Test failed. See exception logs above.
+I/flutter (12887):   The test description was: 物品布局、照片重试、到期筛选与通知隔离
+I/flutter (12887):   
+I/flutter (12887): 00:12 +0 -1: (tearDownAll)
+I/flutter (12887): 00:12 +1 -1: Some tests failed.
+Failure Details:
+Failure in method: 物品布局、照片重试、到期筛选与通知隔离
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following message was thrown:
+Multiple exceptions (2) were detected during the running of the
+current test, and at least one was unexpected.
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+Leaving the application running.

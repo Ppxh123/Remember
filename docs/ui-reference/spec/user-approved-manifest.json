@@ -1,0 +1,100 @@
+[
+  {
+    "file": "reference/user-approved/01-date-home.png",
+    "original": "QQ20261201-000824.png",
+    "width": 604,
+    "height": 1289,
+    "sha256": "985f973c3eeaae970e73639b3f314ada455db1a8835a59fb9e583164f40465d6"
+  },
+  {
+    "file": "reference/user-approved/02-date-create-once.png",
+    "original": "QQ20261201-000915.png",
+    "width": 653,
+    "height": 1281,
+    "sha256": "9bffe7e0dd76e0b6f4a75fbda734f2d25193315595c6998fd6022bc9c8a5ea4d"
+  },
+  {
+    "file": "reference/user-approved/03-items-grid.png",
+    "original": "QQ20261201-001031.png",
+    "width": 653,
+    "height": 1275,
+    "sha256": "535e7aee13e3d3537138a7106fdd18fc7604991496dfa2285f201b045eae55ee"
+  },
+  {
+    "file": "reference/user-approved/04-item-create.png",
+    "original": "QQ20261201-001045.png",
+    "width": 636,
+    "height": 1275,
+    "sha256": "35dec188853ec11ac46882efabda1ed5d0d43e228ad2d4baca37d7a767ff1527"
+  },
+  {
+    "file": "reference/user-approved/05-date-create-birthday.png",
+    "original": "QQ20261201-001103.png",
+    "width": 648,
+    "height": 1281,
+    "sha256": "7c2fda8a10f49c829c7451b048cc96fa4cdda552e594c783d8ed5a988275cef2"
+  },
+  {
+    "file": "reference/user-approved/06-vault-locked.png",
+    "original": "QQ20261201-001142.png",
+    "width": 687,
+    "height": 1289,
+    "sha256": "19a7033f57c903a9566391125e79e143ecf2d556a85a33db24cfaf34898ed50a"
+  },
+  {
+    "file": "reference/user-approved/07-vault-unlocked.png",
+    "original": "QQ20261201-001218.png",
+    "width": 634,
+    "height": 1276,
+    "sha256": "6b4978fe82c7f30b10a7c620e7cdb2ba5c62ca65a5d301d503627d4ad93b5264"
+  },
+  {
+    "file": "reference/user-approved/08-credential-detail.png",
+    "original": "QQ20261201-001259.png",
+    "width": 630,
+    "height": 1281,
+    "sha256": "7878c0b6e5d24abdd15ea8b1060fd9c8d71d7374bb416c52bfe616fb8ca3a0cd"
+  },
+  {
+    "file": "reference/user-approved/09-credential-edit.png",
+    "original": "QQ20261201-001316.png",
+    "width": 643,
+    "height": 1288,
+    "sha256": "e4cf320ed4a6deca7c3fc32f4863336f3674f59b25307cdd7175486c3e860b5d"
+  },
+  {
+    "file": "reference/user-approved/10-settings.png",
+    "original": "QQ20261201-001347.png",
+    "width": 654,
+    "height": 1282,
+    "sha256": "fdb1e37ee3cf3b6abc412679cd53270aef41d089c501dc8f50e9ec22508fca5b"
+  },
+  {
+    "file": "reference/user-approved/11-appearance-sheet.png",
+    "original": "QQ20261201-001403.png",
+    "width": 683,
+    "height": 1305,
+    "sha256": "3c5c7dfc706427240b8d10b7575ed31424f2b2e934f09eaf07f6d98d0a1781ee"
+  },
+  {
+    "file": "reference/user-approved/12-backup-home.png",
+    "original": "QQ20261201-001417.png",
+    "width": 634,
+    "height": 1284,
+    "sha256": "b81488e788e7e3fc53e5e6b2eae9203466dca48aa7fd7ec6a586fc6d80995ded"
+  },
+  {
+    "file": "reference/user-approved/13-backup-export.png",
+    "original": "QQ20261201-001427.png",
+    "width": 613,
+    "height": 1280,
+    "sha256": "e63169ebba4a684c430b9ce7b4f0e1374f23862b74925389a05262f8836ad25a"
+  },
+  {
+    "file": "reference/user-approved/14-backup-restore.png",
+    "original": "QQ20261201-001435.png",
+    "width": 667,
+    "height": 1311,
+    "sha256": "fa6db36ef318701ee1038f24a1759b39575922f25f8a75cd5dcb6f249f6741ea"
+  }
+]

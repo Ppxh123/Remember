@@ -1,0 +1,5 @@
+Initial Night mode: no
+Light: mLastAppearance=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS FORCE_LIGHT_NAVIGATION_BARS
+Dark: mLastAppearance=LIGHT_NAVIGATION_BARS FORCE_LIGHT_NAVIGATION_BARS
+/sdcard/remember-dark-bars.png: 1 file pulled, 0 skipped. 36.4 MB/s (160525 bytes in 0.004s)
+Restored Night mode: no

@@ -1,0 +1,47 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             14.6s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,851ms
+D/WindowLayoutComponentImpl( 8226): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@d1226d4, of which baseContext=android.app.ContextImpl@d3d7779
+D/FlutterJNI( 8226): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:64780/iWgo07Oihmg=/
+VMServiceFlutterDriver: Isolate found with number: 8471679743393831
+VMServiceFlutterDriver: Isolate 8471679743393831 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 8226): 00:00 +0: Android 照片背景和长标题使用与预览一致的导出构图
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 8226): Skipped 47 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 8226): Davey! duration=1000ms; Flags=1, FrameTimelineVsyncId=168827, IntendedVsync=8685986164609, Vsync=8686769497911, InputEventId=0, HandleInputStart=8686778671412, AnimationStart=8686778673075, PerformTraversalsStart=8686778673715, DrawStart=8686782833535, FrameDeadline=8686002831275, FrameStartTime=8686776579162, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=8686784192427, SyncStart=8686784440109, IssueDrawCommandsStart=8686784573790, SwapBuffers=8686798322266, FrameCompleted=8686986620022, DequeueBufferDuration=2435577, QueueBufferDuration=439255, GpuCompleted=8686986620022, SwapBuffersCompleted=8686976242337, DisplayPresentTime=134626267898452, CommandSubmissionCompleted=8686798322266, 
+D/InsetsController( 8226): hide(ime(), fromIme=false)
+I/ImeTracker( 8226): io.github.ppxh123.remember:ad481a9a: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/ProfileInstaller( 8226): Installing profile for io.github.ppxh123.remember
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+W/WindowOnBackDispatcher( 8226): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@e919d8a
+I/flutter ( 8226): QA_SHARE_PHOTO_WAITING_FOR_PICKER
+D/InsetsController( 8226): hide(ime(), fromIme=false)
+I/ImeTracker( 8226): io.github.ppxh123.remember:f24cdbfb: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+W/HWUI    ( 8226): Image decoding logging dropped!
+W/WindowOnBackDispatcher( 8226): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@e919d8a
+I/flutter ( 8226): QA_SHARE_PICKER_TRANSITIONS: photo opacity=0.09999999999999999 ratio height=540.6189643962989
+I/flutter ( 8226): 00:19 +1: (tearDownAll)
+I/flutter ( 8226): 00:19 +2: All tests passed!
+All tests passed.
+Leaving the application running.

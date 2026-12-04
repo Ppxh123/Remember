@@ -1,0 +1,6 @@
+flutter test --no-pub --name '共享浅深色令牌' test/remember_ui_accessibility_test.dart --reporter expanded
+Light/dark background, card, text, muted text, separators, fill, button foreground/background, and error colors match the documented values.
+Shared heading is 30 dp/500, section heading uses weight 500, and subpage title is 16 dp/600.
+Contrast pairs in order: text/background, muted/background, muted/card, primary button text/background. Light ratios: 15.46, 5.23, 5.70, 17.93. Dark ratios: 19.29, 8.77, 7.11, 16.47.
+00:00 +1: All tests passed!
+The linear navigation icon stroke and selected color check is in android-goal-nav-stroke.txt. Android render evidence remains in the current 14-reference visual comparison and the pertinent setting/accessibility captures.

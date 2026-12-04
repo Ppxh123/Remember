@@ -1,0 +1,122 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             21.7s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           5.1s
+D/FlutterRenderer( 9284): Width is zero. 0,0
+D/FlutterJNI( 9284): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:49184/[redacted]
+VMServiceFlutterDriver: Isolate found with number: 4795332065054239
+I/pxh123.remember( 9284): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+VMServiceFlutterDriver: Isolate 4795332065054239 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/Choreographer( 9284): Skipped 346 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl( 9284): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@d61dbf2, of which baseContext=android.app.ContextImpl@d0a0f9f
+D/FlutterJNI( 9284): Sending viewport metrics to the engine.
+I/flutter ( 9284): 00:00 +0: Android 四入口、日期筛选、物品到期筛选和应用偏好
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 9284): Skipped 56 frames!  The application may be doing too much work on its main thread.
+I/Choreographer( 9284): Skipped 77 frames!  The application may be doing too much work on its main thread.
+D/InsetsController( 9284): hide(ime(), fromIme=false)
+I/ImeTracker( 9284): io.github.ppxh123.remember:da0d8e60: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 9284): Background concurrent mark compact GC freed 2319KB AllocSpace bytes, 6(116KB) LOS objects, 49% free, 2587KB/5174KB, paused 55us,5.288ms total 139.990ms
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/pxh123.remember( 9284): AssetManager2(0x78ae0637df18) locale list changing from [] to [en-US]
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 486KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2576KB/5152KB, paused 3.016ms,31.003ms total 163.776ms
+I/flutter ( 9284): UI_QA captured 01-date-home
+I/pxh123.remember( 9284): AssetManager2(0x78ae063567d8) locale list changing from [] to [en-US]
+I/flutter ( 9284): UI_QA captured 02-date-create-once
+I/flutter ( 9284): UI_QA captured 05-date-create-birthday
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@a7f35f
+I/pxh123.remember( 9284): AssetManager2(0x78ae06368a78) locale list changing from [] to [en-US]
+I/ImeTracker( 9284): io.github.ppxh123.remember:888ecee5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 9284): show(ime(), fromIme=false)
+D/InsetsController( 9284): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 9284): io.github.ppxh123.remember:487a67ce: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 9284): show(ime(), fromIme=false)
+I/ImeTracker( 9284): io.github.ppxh123.remember:487a67ce: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/Choreographer( 9284): Skipped 52 frames!  The application may be doing too much work on its main thread.
+D/InputConnectionAdaptor( 9284): The input method toggled cursor monitoring on
+I/ImeTracker( 9284): io.github.ppxh123.remember:cd24dc3e: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 9284): hide(ime(), fromIme=false)
+D/InsetsController( 9284): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 9284): Compat change id reported: 395521150; UID 10226; state: ENABLED
+W/RemoteInputConnectionImpl( 9284): getSurroundingText on inactive InputConnection
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@d94bed5
+I/ImeTracker( 9284): system_server:e340b341: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/flutter ( 9284): UI_QA captured date-share
+I/pxh123.remember( 9284): Background concurrent mark compact GC freed 1279KB AllocSpace bytes, 15(1172KB) LOS objects, 49% free, 2732KB/5465KB, paused 39us,22.130ms total 168.724ms
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@a7f35f
+I/flutter ( 9284): UI_QA captured 03-items-grid
+I/pxh123.remember( 9284): AssetManager2(0x78ae0637fe58) locale list changing from [] to [en-US]
+I/ImeTracker( 9284): io.github.ppxh123.remember:77131604: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 9284): show(ime(), fromIme=false)
+D/InsetsController( 9284): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 9284): io.github.ppxh123.remember:1b3ea3: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 9284): show(ime(), fromIme=false)
+I/ImeTracker( 9284): io.github.ppxh123.remember:1b3ea3: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 9284): The input method toggled cursor monitoring on
+I/ImeTracker( 9284): io.github.ppxh123.remember:4f528f08: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 9284): hide(ime(), fromIme=false)
+D/InsetsController( 9284): Setting requestedVisibleTypes to -9 (was -1)
+W/RemoteInputConnectionImpl( 9284): getSurroundingText on inactive InputConnection
+W/RemoteInputConnectionImpl( 9284): getTextBeforeCursor on inactive InputConnection
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@d94bed5
+I/ImeTracker( 9284): system_server:3868b3f1: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@a7f35f
+I/Choreographer( 9284): Skipped 32 frames!  The application may be doing too much work on its main thread.
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 951KB AllocSpace bytes, 9(1028KB) LOS objects, 49% free, 2700KB/5400KB, paused 100us,8.529ms total 92.336ms
+I/flutter ( 9284): UI_QA captured 04-item-create
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@a7f35f
+I/flutter ( 9284): UI_QA captured 06-vault-locked
+I/pxh123.remember( 9284): AssetManager2(0x78ae063b9b58) locale list changing from [] to [en-US]
+I/flutter ( 9284): UI_QA captured 07-vault-unlocked
+I/flutter ( 9284): UI_QA captured 08-credential-detail
+I/pxh123.remember( 9284): AssetManager2(0x78ae063bd398) locale list changing from [] to [en-US]
+I/flutter ( 9284): UI_QA captured 09-credential-edit
+I/pxh123.remember( 9284): AssetManager2(0x78ae063c3dd8) locale list changing from [] to [en-US]
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@a7f35f
+I/flutter ( 9284): UI_QA captured 10-settings
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 332KB AllocSpace bytes, 14(1304KB) LOS objects, 49% free, 2684KB/5368KB, paused 454us,4.219ms total 146.708ms
+I/flutter ( 9284): UI_QA captured 11-appearance-sheet
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@a7f35f
+I/flutter ( 9284): UI_QA captured settings-dark
+W/WindowOnBackDispatcher( 9284): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@a7f35f
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 513KB AllocSpace bytes, 16(1904KB) LOS objects, 49% free, 2692KB/5384KB, paused 116us,24.635ms total 148.997ms
+I/flutter ( 9284): UI_QA captured 12-backup-home
+I/pxh123.remember( 9284): AssetManager2(0x78ae0637c618) locale list changing from [] to [en-US]
+I/flutter ( 9284): UI_QA captured 13-backup-export
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 329KB AllocSpace bytes, 14(1124KB) LOS objects, 49% free, 2692KB/5384KB, paused 37us,12.034ms total 164.865ms
+I/flutter ( 9284): UI_QA captured 14-backup-restore
+I/flutter ( 9284): UI_QA viewport 411.42857142857144 × 914.2857142857143 / 2.625; 16 captures
+I/flutter ( 9284): 01:19 +1: Android 导航滑块、外观弹层及主题有可观测中间态
+I/pxh123.remember( 9284): AssetManager2(0x78ae0638b6b8) locale list changing from [] to [en-US]
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 352KB AllocSpace bytes, 14(1160KB) LOS objects, 49% free, 2700KB/5400KB, paused 35us,5.706ms total 84.716ms
+I/flutter ( 9284): UI_MOTION M02 center-x: 65.67857142857143, 313.0735546161022, 345.75
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 352KB AllocSpace bytes, 16(1964KB) LOS objects, 49% free, 2644KB/5288KB, paused 98us,46.221ms total 114.108ms
+I/flutter ( 9284): UI_MOTION M05 top-y: 914.2857142857143, 615.2504360548088, 612.2857142857143
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 200KB AllocSpace bytes, 16(2000KB) LOS objects, 49% free, 2708KB/5416KB, paused 166us,20.972ms total 225.915ms
+I/pxh123.remember( 9284): NativeAlloc concurrent mark compact GC freed 296KB AllocSpace bytes, 15(1616KB) LOS objects, 49% free, 2676KB/5352KB, paused 110us,5.474ms total 85.890ms
+I/flutter ( 9284): UI_MOTION M19 background: Color(alpha: 1.0000, red: 0.9608, green: 0.9608, blue: 0.9686, colorSpace: ColorSpace.sRGB), Color(alpha: 1.0000, red: 0.5364, green: 0.5364, blue: 0.5408, colorSpace: ColorSpace.sRGB), Color(alpha: 1.0000, red: 0.0000, green: 0.0000, blue: 0.0000, colorSpace: ColorSpace.sRGB)
+I/flutter ( 9284): 01:54 +2: (tearDownAll)
+I/Choreographer( 9284): Skipped 37 frames!  The application may be doing too much work on its main thread.
+I/flutter ( 9284): 01:55 +3: All tests passed!
+All tests passed.
+Leaving the application running.

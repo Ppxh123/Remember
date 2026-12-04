@@ -1,0 +1,7 @@
+API 36, RememberVaultQA36, normal-entry Android APK 0.1.0+1.
+Set the Android global transition animation scale to 0.
+Tapped the Vault tab and observed the real credential prompt from com.android.systemui.
+Pressed Android Back; the prompt closed and the vault remained locked.
+Tapped Verify Identity again and observed the real credential prompt again. Pressed Back to exit.
+This run covers opening, cancellation and retry with reduced motion. No device credential was entered.
+Restored the transition animation scale to 1.0. Cold launch of MainActivity returned Status: ok.

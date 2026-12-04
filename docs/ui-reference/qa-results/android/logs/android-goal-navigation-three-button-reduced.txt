@@ -1,0 +1,91 @@
+Baseline com.android.internal.systemui.navbar.gestural, transition scale 1.0
+Three-button mode 0 confirmed
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Running Gradle task 'assembleDebug'...                             23.8s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,273ms
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:51341/4YzZw9Zdo9E=/
+VMServiceFlutterDriver: Isolate found with number: 2496243437817375
+VMServiceFlutterDriver: Isolate 2496243437817375 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 6712): 00:00 +0: 导航滑块、四项几何、打断重定向和页面动画
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 6712): Skipped 51 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 6712): Davey! duration=1230ms; Flags=1, FrameTimelineVsyncId=368916, IntendedVsync=2273694390680, Vsync=2274544390646, InputEventId=0, HandleInputStart=2274555171808, AnimationStart=2274555173031, PerformTraversalsStart=2274555173843, DrawStart=2274561488624, FrameDeadline=2273711057346, FrameStartTime=2274554741822, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=2274569117769, SyncStart=2274570553088, IssueDrawCommandsStart=2274570744626, SwapBuffers=2274722710813, FrameCompleted=2274926318593, DequeueBufferDuration=1012603, QueueBufferDuration=399501, GpuCompleted=2274925192564, SwapBuffersCompleted=2274926318593, DisplayPresentTime=0, CommandSubmissionCompleted=2274722710813, 
+D/ProfileInstaller( 6712): Installing profile for io.github.ppxh123.remember
+D/InsetsController( 6712): hide(ime(), fromIme=false)
+I/ImeTracker( 6712): io.github.ppxh123.remember:22227d84: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 6712): AssetManager2(0x78a5e2fc1c58) locale list changing from [] to [en-US]
+I/flutter ( 6712): QA_NAV inset=48.0 dp; bottom gap=53.0 dp
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/ImeTracker( 6712): io.github.ppxh123.remember:f127887b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6712): show(ime(), fromIme=false)
+D/InsetsController( 6712): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6712): io.github.ppxh123.remember:b13e8ecb: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6712): show(ime(), fromIme=false)
+I/ImeTracker( 6712): io.github.ppxh123.remember:b13e8ecb: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/AssistStructure( 6712): Flattened final assist data: 488 bytes, containing 1 windows, 3 views
+D/InputConnectionAdaptor( 6712): The input method toggled cursor monitoring on
+I/ImeTracker( 6712): io.github.ppxh123.remember:ac50abe5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6712): show(ime(), fromIme=false)
+I/ImeTracker( 6712): io.github.ppxh123.remember:ac50abe5: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+W/InteractionJankMonitor( 6712): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.ppxh123.remember
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+I/ImeTracker( 6712): io.github.ppxh123.remember:477cb441: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6712): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 6712): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@b2806f0
+D/InsetsController( 6712): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker( 6712): io.github.ppxh123.remember:f127887b: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/CompatChangeReporter( 6712): Compat change id reported: 395521150; UID 10216; state: ENABLED
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+D/FlutterJNI( 6712): Sending viewport metrics to the engine.
+I/ImeTracker( 6712): system_server:389268c2: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 6712): Missed SF frame:JANK_COMPOSER, 371162, 44787167, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6712): Missed SF frame:JANK_COMPOSER, 371184, 54786914, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6712): Missed SF frame:JANK_COMPOSER, 371206, 61324416, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6712): Missed SF frame:JANK_COMPOSER, 371260, 30908580, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6712): Missed SF frame:JANK_COMPOSER, 371275, 55756482, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6712): Missed SF frame:JANK_COMPOSER, 371297, 72873020, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6712): Missed SF frame:JANK_COMPOSER, 371313, 43842305, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6712): Missed SF frame:JANK_COMPOSER, 371328, 104293576, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 6712): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-81
+I/pxh123.remember( 6712): AssetManager2(0x78a5e2fd70f8) locale list changing from [] to [en-US]
+W/WindowOnBackDispatcher( 6712): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@f323f38
+I/flutter ( 6712): QA_NAV four tabs at [65.67857142857143, 159.03571428571428, 252.39285714285717, 345.75], width=93.35714285714286; search/current tab did not replay; reduced=true
+I/flutter ( 6712): 00:08 +1: (tearDownAll)
+I/flutter ( 6712): 00:08 +2: All tests passed!
+All tests passed.
+Leaving the application running.
+Restored mode 2, scale 1.0

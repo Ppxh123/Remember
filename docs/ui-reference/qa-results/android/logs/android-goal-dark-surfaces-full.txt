@@ -1,0 +1,29 @@
+API 36, RememberThemeQA36 and isolated SQLite. ThemeMode.dark forced by a test-only preference. The build used REMEMBER_CAPTURE_UI=true and REMEMBER_DARK_SURFACES_ONLY=true for integration_test/ui_redesign_test.dart.
+The app confirmed the page/sheet dark theme, black base and #1C1C1E card token. For each modal, the Material backdrop was also checked. After the initial Flutter driver interruption, the successful fixture wrote PNGs into its app files directory and they were read via adb exec-out run-as.
+25 actual screenshots were retrieved; the following application logs label each surface:
+12-04 08:36:27.162  6948  6948 I flutter : DARK_SURFACE date-create
+12-04 08:36:28.807  6948  6948 I flutter : DARK_SURFACE calendar-type
+12-04 08:36:30.161  6948  6948 I flutter : DARK_SURFACE lunar-wheel
+12-04 08:36:31.581  6948  6948 I flutter : DARK_SURFACE reminder-disabled
+12-04 08:36:32.560  6948  6948 I flutter : DARK_SURFACE reminder-enabled
+12-04 08:36:33.541  6948  6948 I flutter : DARK_SURFACE reminder-time
+12-04 08:36:35.949  6948  6948 I flutter : DARK_SURFACE date-sort
+12-04 08:36:37.682  6948  6948 I flutter : DARK_SURFACE date-edit
+12-04 08:36:38.882  6948  6948 I flutter : DARK_SURFACE date-share-editor
+12-04 08:36:39.858  6948  6948 I flutter : DARK_SURFACE share-charcoal
+12-04 08:36:40.804  6948  6948 I flutter : DARK_SURFACE share-custom-color
+12-04 08:36:43.573  6948  6948 I flutter : DARK_SURFACE item-create
+12-04 08:36:44.544  6948  6948 I flutter : DARK_SURFACE item-photo-source
+12-04 08:36:47.066  6948  6948 I flutter : DARK_SURFACE expiry-direct
+12-04 08:36:48.054  6948  6948 I flutter : DARK_SURFACE expiry-calculated
+12-04 08:36:49.313  6948  6948 I flutter : DARK_SURFACE item-edit
+12-04 08:36:52.080  6948  6948 I flutter : DARK_SURFACE appearance
+12-04 08:36:53.522  6948  6948 I flutter : DARK_SURFACE timezone
+12-04 08:36:54.914  6948  6948 I flutter : DARK_SURFACE expiry-warning
+12-04 08:36:56.040  6948  6948 I flutter : DARK_SURFACE device-security
+12-04 08:36:57.355  6948  6948 I flutter : DARK_SURFACE about
+12-04 08:36:58.642  6948  6948 I flutter : DARK_SURFACE launch-preview
+12-04 08:36:59.942  6948  6948 I flutter : DARK_SURFACE backup-home
+12-04 08:37:00.688  6948  6948 I flutter : DARK_SURFACE backup-export
+12-04 08:37:01.892  6948  6948 I flutter : DARK_SURFACE backup-restore
+12-04 08:37:01.986  6948  6948 I flutter : 00:39 +2: All tests passed!

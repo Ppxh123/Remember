@@ -1,0 +1,9 @@
+API 36, RememberVaultQA36 (emulator-5564), 1080 x 2400, gesture navigation (navigation_mode=2).
+Normal-entry APK: 0.1.0+1. The installed base APK pulled from pm path and the workspace APK both matched SHA-256 35fb73bf9a4a744e4e1daf2c855d30a3912507c0449542615f49865f4e56651d.
+Started a date draft using fixture text QA-Back-Draft. The draft was never saved.
+Android Monkey injected a single pointer stream at y=900. Down at x=3 px; moves through 18, 43, 90, 150, 220, 300, 380 px with 45 ms spacing. Hold for 1600 ms. Move through 320, 245, 170, 95, 40, 12, 3 px with 45 ms spacing. Hold for 250 ms and lift at x=3. Event drops: zero.
+The saved progress screenshot finished transferring at 2.672 s after Monkey launch. This is a host capture timestamp including transfer, not an animation duration. The Android edge affordance and the partially revealed date home are both visible. See M03-date-predictive-progress.png.
+PIL found changed pixels in the form header region (40,65 to 1040,210) during the swipe and exact pixel restoration in the same region after cancel. The hidden bottom tab region (0,2160 to 1080,2330) matched before, during the saved progress snapshot, and after cancel.
+The settled Android accessibility tree still contained 新建日期 and EditText with QA-Back-Draft, and contained no bottom-tab semantics. The text field lost focus. The software keyboard had already been dismissed before the gesture.
+Prior evidence for committing the gesture is in android-goal-system-back.txt and was reused.
+The vault is a different navigation path. Source inspection found inline detail and edit pages with PopScope(canPop: false), rather than a page route eligible for the shared Android predictive transition. Vault gesture progress and interruption are still pending.

@@ -1,0 +1,42 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             17.8s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,380ms
+I/Choreographer( 6739): Skipped 53 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl( 6739): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@8d832cf, of which baseContext=android.app.ContextImpl@a7ea48
+D/FlutterJNI( 6739): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:49706/eIEVENKexlg=/
+VMServiceFlutterDriver: Isolate found with number: 1935058455954387
+VMServiceFlutterDriver: Isolate 1935058455954387 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 6739): 00:00 +0: Android 应用新进程读取上次拖动的置顶顺序
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 6739): hide(ime(), fromIme=false)
+I/ImeTracker( 6739): io.github.ppxh123.remember:8eb781a9: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/Choreographer( 6739): Skipped 60 frames!  The application may be doing too much work on its main thread.
+D/ProfileInstaller( 6739): Installing profile for io.github.ppxh123.remember
+I/HWUI    ( 6739): Davey! duration=1043ms; Flags=0, FrameTimelineVsyncId=351079, IntendedVsync=1818355763526, Vsync=1819355763486, InputEventId=0, HandleInputStart=1819363511265, AnimationStart=1819363512671, PerformTraversalsStart=1819363513424, DrawStart=1819365418481, FrameDeadline=1818372430192, FrameStartTime=1819362864083, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1819365529767, SyncStart=1819366409081, IssueDrawCommandsStart=1819366482367, SwapBuffers=1819371292450, FrameCompleted=1819399722733, DequeueBufferDuration=3986, QueueBufferDuration=2444399, GpuCompleted=1819399656090, SwapBuffersCompleted=1819399722733, DisplayPresentTime=0, CommandSubmissionCompleted=1819371292450, 
+I/pxh123.remember( 6739): AssetManager2(0x737d81bb9c38) locale list changing from [] to [en-US]
+I/flutter ( 6739): UI_MOTION M13 restarted pid=6739 run=1796137089190470 order=[2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+I/flutter ( 6739): 00:02 +1: (tearDownAll)
+I/flutter ( 6739): 00:02 +2: All tests passed!
+All tests passed.
+Leaving the application running.

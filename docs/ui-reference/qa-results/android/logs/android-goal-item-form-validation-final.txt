@@ -1,0 +1,93 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Running Gradle task 'assembleDebug'...                             22.0s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,073ms
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:58805/0ZkOCuu8wpI=/
+VMServiceFlutterDriver: Isolate found with number: 8600976869887747
+VMServiceFlutterDriver: Isolate 8600976869887747 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 4548): 00:00 +0: Android 到期预计实时更新，非法值和取消无提交
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 4548): hide(ime(), fromIme=false)
+I/ImeTracker( 4548): io.github.ppxh123.remember:c4849e70: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 4548): AssetManager2(0x78a5e2fa37f8) locale list changing from [] to [en-US]
+D/ProfileInstaller( 4548): Installing profile for io.github.ppxh123.remember
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+W/WindowOnBackDispatcher( 4548): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@e7a2fc9
+I/flutter ( 4548): QA_I04_EXPIRY live preview: +2 days → 2027-01-02, +2 months → 2027-02-28, +1 year → 2027-12-31; zero/overflow/cancel did not submit
+I/flutter ( 4548): 00:08 +1: 物品编辑照片横向滚动、购入日期以及失败恢复
+I/pxh123.remember( 4548): AssetManager2(0x78a5e2fcea98) locale list changing from [] to [en-US]
+I/flutter ( 4548): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 4548): The following TestFailure was thrown running a test:
+I/flutter ( 4548): Expected: a value greater than or equal to <48>
+I/flutter ( 4548):   Actual: <40.0>
+I/flutter ( 4548):    Which: is not a value greater than or equal to <48>
+I/flutter ( 4548): 
+I/flutter ( 4548): When the exception was thrown, this was the stack:
+I/flutter ( 4548): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart:191:5)
+I/flutter ( 4548): <asynchronous suspension>
+I/flutter ( 4548): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 4548): <asynchronous suspension>
+I/flutter ( 4548): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 4548): <asynchronous suspension>
+I/flutter ( 4548): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 4548): <asynchronous suspension>
+I/flutter ( 4548): 
+I/flutter ( 4548): This was caught by the test expectation on the following line:
+I/flutter ( 4548):   file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart line 191
+I/flutter ( 4548): The test description was:
+I/flutter ( 4548):   物品编辑照片横向滚动、购入日期以及失败恢复
+I/flutter ( 4548): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 4548): 00:15 +1: 物品编辑照片横向滚动、购入日期以及失败恢复 [E]
+I/flutter ( 4548):   Test failed. See exception logs above.
+I/flutter ( 4548):   The test description was: 物品编辑照片横向滚动、购入日期以及失败恢复
+I/flutter ( 4548):   
+I/flutter ( 4548): 00:15 +1 -1: (tearDownAll)
+I/flutter ( 4548): 00:15 +2 -1: Some tests failed.
+Failure Details:
+Failure in method: 物品编辑照片横向滚动、购入日期以及失败恢复
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: a value greater than or equal to <48>
+  Actual: <40.0>
+   Which: is not a value greater than or equal to <48>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart:191:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/android_item_form_contract_test.dart line 191
+The test description was:
+  物品编辑照片横向滚动、购入日期以及失败恢复
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+Leaving the application running.

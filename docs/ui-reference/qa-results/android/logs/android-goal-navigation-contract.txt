@@ -1,0 +1,88 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             25.2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,163ms
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:65243/4o_odHk2psk=/
+VMServiceFlutterDriver: Isolate found with number: 5835277138366667
+VMServiceFlutterDriver: Isolate 5835277138366667 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 6345): 00:00 +0: 导航滑块、四项几何、打断重定向和页面动画
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 6345): hide(ime(), fromIme=false)
+I/ImeTracker( 6345): io.github.ppxh123.remember:46d1381f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 6345): AssetManager2(0x78a5e2fc0fd8) locale list changing from [] to [en-US]
+D/ProfileInstaller( 6345): Installing profile for io.github.ppxh123.remember
+I/flutter ( 6345): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 6345): The following TestFailure was thrown running a test:
+I/flutter ( 6345): Expected: a numeric value within <0.5> of <20>
+I/flutter ( 6345):   Actual: <19.0>
+I/flutter ( 6345):    Which:  differs by <1.0>
+I/flutter ( 6345): 
+I/flutter ( 6345): When the exception was thrown, this was the stack:
+I/flutter ( 6345): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_navigation_contract_test.dart:51:7)
+I/flutter ( 6345): <asynchronous suspension>
+I/flutter ( 6345): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 6345): <asynchronous suspension>
+I/flutter ( 6345): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 6345): <asynchronous suspension>
+I/flutter ( 6345): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 6345): <asynchronous suspension>
+I/flutter ( 6345): 
+I/flutter ( 6345): This was caught by the test expectation on the following line:
+I/flutter ( 6345):   file:///D:/Codex/Item/Remember/integration_test/android_navigation_contract_test.dart line 51
+I/flutter ( 6345): The test description was:
+I/flutter ( 6345):   导航滑块、四项几何、打断重定向和页面动画
+I/flutter ( 6345): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 6345): 00:04 +0: 导航滑块、四项几何、打断重定向和页面动画 [E]
+I/flutter ( 6345):   Test failed. See exception logs above.
+I/flutter ( 6345):   The test description was: 导航滑块、四项几何、打断重定向和页面动画
+I/flutter ( 6345):   
+I/flutter ( 6345): 00:04 +0 -1: (tearDownAll)
+I/flutter ( 6345): 00:04 +1 -1: Some tests failed.
+Failure Details:
+Failure in method: 导航滑块、四项几何、打断重定向和页面动画
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: a numeric value within <0.5> of <20>
+  Actual: <19.0>
+   Which:  differs by <1.0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_navigation_contract_test.dart:51:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/android_navigation_contract_test.dart line 51
+The test description was:
+  导航滑块、四项几何、打断重定向和页面动画
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+Leaving the application running.

@@ -1,0 +1,90 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             20.6s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,947ms
+I/Choreographer( 8022): Skipped 49 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl( 8022): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@d1226d4, of which baseContext=android.app.ContextImpl@d3d7779
+D/FlutterJNI( 8022): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:51376/0UjmlxZ5W9E=/
+VMServiceFlutterDriver: Isolate found with number: 5730323841875759
+VMServiceFlutterDriver: Isolate 5730323841875759 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 8022): 00:00 +0: Android 照片背景和长标题使用与预览一致的导出构图
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 8022): Skipped 45 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 8022): Davey! duration=990ms; Flags=1, FrameTimelineVsyncId=128624, IntendedVsync=8563152836189, Vsync=8563902836159, InputEventId=0, HandleInputStart=8563918053281, AnimationStart=8563918054436, PerformTraversalsStart=8563918055000, DrawStart=8563927629416, FrameDeadline=8563169502855, FrameStartTime=8563916792441, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=8563935432463, SyncStart=8563936169834, IssueDrawCommandsStart=8563942303851, SwapBuffers=8563966187980, FrameCompleted=8564143875753, DequeueBufferDuration=2462327, QueueBufferDuration=2019368, GpuCompleted=8564140923241, SwapBuffersCompleted=8564143875753, DisplayPresentTime=929, CommandSubmissionCompleted=8563966187980, 
+D/ProfileInstaller( 8022): Installing profile for io.github.ppxh123.remember
+D/InsetsController( 8022): hide(ime(), fromIme=false)
+I/ImeTracker( 8022): io.github.ppxh123.remember:57f1dfbf: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+W/WindowOnBackDispatcher( 8022): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@e919d8a
+I/flutter ( 8022): QA_SHARE_PHOTO_WAITING_FOR_PICKER
+D/InsetsController( 8022): hide(ime(), fromIme=false)
+I/ImeTracker( 8022): io.github.ppxh123.remember:d07a54e8: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+W/HWUI    ( 8022): Image decoding logging dropped!
+W/WindowOnBackDispatcher( 8022): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@e919d8a
+I/flutter ( 8022): QA_SHARE_PICKER_TRANSITIONS: photo opacity=0.11666499999999999 ratio height=540.6189643962989
+I/flutter ( 8022): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 8022): The following assertion was thrown running a test:
+I/flutter ( 8022): The timeDilation was changed and not reset by the test.
+I/flutter ( 8022): 
+I/flutter ( 8022): When the exception was thrown, this was the stack:
+I/flutter ( 8022): #0      SchedulerBinding.debugAssertNoTimeDilation.<anonymous closure> (package:flutter/src/scheduler/binding.dart:717:9)
+I/flutter ( 8022): #1      SchedulerBinding.debugAssertNoTimeDilation (package:flutter/src/scheduler/binding.dart:720:6)
+I/flutter ( 8022): #2      TestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:1993:12)
+I/flutter ( 8022): #3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1973:7)
+I/flutter ( 8022): <asynchronous suspension>
+I/flutter ( 8022): #4      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 8022): <asynchronous suspension>
+I/flutter ( 8022): 
+I/flutter ( 8022): The test description was:
+I/flutter ( 8022):   Android 照片背景和长标题使用与预览一致的导出构图
+I/flutter ( 8022): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 8022): 00:56 +0: Android 照片背景和长标题使用与预览一致的导出构图 [E]
+I/flutter ( 8022):   Test failed. See exception logs above.
+I/flutter ( 8022):   The test description was: Android 照片背景和长标题使用与预览一致的导出构图
+I/flutter ( 8022):   
+I/flutter ( 8022): 00:56 +0 -1: (tearDownAll)
+I/flutter ( 8022): 00:56 +1 -1: Some tests failed.
+Failure Details:
+Failure in method: Android 照片背景和长标题使用与预览一致的导出构图
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following assertion was thrown running a test:
+The timeDilation was changed and not reset by the test.
+
+When the exception was thrown, this was the stack:
+#0      SchedulerBinding.debugAssertNoTimeDilation.<anonymous closure> (package:flutter/src/scheduler/binding.dart:717:9)
+#1      SchedulerBinding.debugAssertNoTimeDilation (package:flutter/src/scheduler/binding.dart:720:6)
+#2      TestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:1993:12)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1973:7)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+The test description was:
+  Android 照片背景和长标题使用与预览一致的导出构图
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+Leaving the application running.

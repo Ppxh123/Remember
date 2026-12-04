@@ -1,0 +1,7 @@
+Android API 36, RememberVaultQA36. Time-zone and item-list first reads delayed and failed separately. Successful retry used the same isolated SQLite database.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/android_supplemental_states_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_HOME_LOAD_RETRY_ONLY=true
+The test observed loading, the retry control, and a rendered fixture record in both modules. The item list screenshot captures its error display.
+I/flutter (12223): 00:00 +0: Android 应用时区与物品列表首读失败后重试
+I/flutter (12223): HOME_LOAD_RETRY zones=2 items=2; loading and error cleared; records from SQLite
+I/flutter (12223): 00:07 +2: All tests passed!
+All tests passed.

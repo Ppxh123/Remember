@@ -1,0 +1,12 @@
+API 36 RememberVaultQA36. Isolated SQLite and fixture notification namespace. Android notification permission restored after the reminders run.
+Item reminder assertions poll the Android pending-request collection after UI actions. They do not call synchronization to make a missing application update pass. Lunar assertions also verify the visible today label for the converted leap-month birthday.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded integration_test/item_reminders_test.dart
+00:00 +0: 直填与推算到期提醒可改期、切时区并关闭
+00:27 +1: All tests passed!
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_LUNAR_RUN=1796311848802 integration_test/lunar_dates_test.dart
+00:00 +0: 农历生日和纪念日跨进程保留原日期并按年换算
+00:23 +1: All tests passed!
+Stopped the process with adb before opening the saved fixture in the verify phase.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_LUNAR_RUN=1796311848802 --dart-define=REMEMBER_LUNAR_PHASE=verify integration_test/lunar_dates_test.dart
+00:00 +0: 农历生日和纪念日跨进程保留原日期并按年换算
+00:10 +1: All tests passed!

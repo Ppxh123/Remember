@@ -1,0 +1,8 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/test/remember_motion_test.dart
+00:00 +0: M05 遮罩先于弹层完成并反向移除
+00:00 +1: M06 慢拖回弹、手势取消与大距离关闭
+00:00 +2: M06 内部滚动优先，滚动到边界也不会误关弹层
+00:01 +3: M15/M16 相册按页推进，放大返回保留所在页
+00:01 +4: M23 减少动态效果时弹层首帧到位仍可取消
+00:01 +5: All tests passed!

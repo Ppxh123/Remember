@@ -1,0 +1,182 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             35.2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,384ms
+I/Choreographer( 5936): Skipped 60 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl( 5936): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@18d9775, of which baseContext=android.app.ContextImpl@69595d6
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/ProfileInstaller( 5936): Installing profile for io.github.ppxh123.remember
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:51344/QnYS54yjngc=/
+VMServiceFlutterDriver: Isolate found with number: 4508897370898991
+VMServiceFlutterDriver: Isolate 4508897370898991 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 5936): 00:00 +0: Android 提醒弹层顶部操作、预设、自定义校验和取消
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 5936): hide(ime(), fromIme=false)
+I/ImeTracker( 5936): io.github.ppxh123.remember:6615ff79: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 5936): AssetManager2(0x7ee404c5a7d8) locale list changing from [] to [en-US]
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/ImeTracker( 5936): io.github.ppxh123.remember:4ffafd55: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+D/InsetsController( 5936): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 5936): io.github.ppxh123.remember:f19b6154: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+I/ImeTracker( 5936): io.github.ppxh123.remember:f19b6154: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/AssistStructure( 5936): Flattened final assist data: 432 bytes, containing 1 windows, 3 views
+D/InputConnectionAdaptor( 5936): The input method toggled cursor monitoring on
+W/InteractionJankMonitor( 5936): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.ppxh123.remember
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+I/ImeTracker( 5936): io.github.ppxh123.remember:4ffafd55: onShown
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+I/ImeTracker( 5936): io.github.ppxh123.remember:5bc414b: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 5936): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 5936): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@c35d804
+D/InsetsController( 5936): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 5936): Compat change id reported: 395521150; UID 10226; state: ENABLED
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+I/ImeTracker( 5936): system_server:732f6c71: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 5936): Missed App frame:UNKNOWN: 3, 136773, 121361934, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:UNKNOWN: 3, 136773, 121361934, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed App frame:UNKNOWN: 3, 136837, 246522906, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:UNKNOWN: 3, 136837, 246522906, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 136965, 25144296, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 136987, 139301567, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 137831, 15754755, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 137846, 11931098, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 137861, 14897547, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 137876, 16115589, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed App frame:UNKNOWN: 3, 137891, 18980392, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:UNKNOWN: 3, 137891, 18980392, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 137905, 95444984, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 137914, 12667196, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed App frame:UNKNOWN: 3, 137929, 41673760, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:UNKNOWN: 3, 137929, 41673760, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 137951, 37815449, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 138010, 30042677, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 138039, 192124781, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 5936): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-80
+V/PerfettoTrigger( 5936): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-81
+I/pxh123.remember( 5936): AssetManager2(0x7ee404c72518) locale list changing from [] to [en-US]
+I/ImeTracker( 5936): io.github.ppxh123.remember:3f8e0e6a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+D/InsetsController( 5936): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 5936): io.github.ppxh123.remember:fccf86df: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+I/ImeTracker( 5936): io.github.ppxh123.remember:fccf86df: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 5936): The input method toggled cursor monitoring on
+I/ImeTracker( 5936): io.github.ppxh123.remember:1b6b778f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+I/ImeTracker( 5936): io.github.ppxh123.remember:1b6b778f: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/ImeTracker( 5936): io.github.ppxh123.remember:bd209e46: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+I/ImeTracker( 5936): io.github.ppxh123.remember:bd209e46: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/ImeTracker( 5936): io.github.ppxh123.remember:3325b7f7: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+I/ImeTracker( 5936): io.github.ppxh123.remember:3325b7f7: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+W/RemoteInputConnectionImpl( 5936): getSurroundingText on inactive InputConnection
+I/ImeTracker( 5936): io.github.ppxh123.remember:a7cee8e1: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 5936): hide(ime(), fromIme=false)
+D/InsetsController( 5936): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker( 5936): io.github.ppxh123.remember:3f8e0e6a: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 5936): system_server:37a0fe9f: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/RemoteInputConnectionImpl( 5936): requestCursorUpdates on inactive InputConnection
+W/RemoteInputConnectionImpl( 5936): getSurroundingText on inactive InputConnection
+W/RemoteInputConnectionImpl( 5936): getSurroundingText on inactive InputConnection
+I/ImeTracker( 5936): io.github.ppxh123.remember:774c5525: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+D/InsetsController( 5936): Setting requestedVisibleTypes to -1 (was -9)
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+I/ImeTracker( 5936): system_server:7030241e: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/WindowOnBackDispatcher( 5936): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@c35d804
+D/InputConnectionAdaptor( 5936): The input method toggled cursor monitoring on
+I/ImeTracker( 5936): io.github.ppxh123.remember:d6fa80fe: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 5936): hide(ime(), fromIme=false)
+D/InsetsController( 5936): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker( 5936): io.github.ppxh123.remember:774c5525: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher( 5936): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@10a130c
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+D/FlutterJNI( 5936): Sending viewport metrics to the engine.
+I/ImeTracker( 5936): system_server:2d04e1b7: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 139189, 32868079, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed App frame:UNKNOWN: 3, 139197, 37695821, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:UNKNOWN: 3, 139197, 37695821, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed App frame:UNKNOWN: 3, 139212, 164292407, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:UNKNOWN: 3, 139212, 164292407, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed App frame:UNKNOWN: 3, 139308, 36991436, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:UNKNOWN: 3, 139308, 36991436, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 139343, 10390826, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 139358, 13197674, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 139380, 13722249, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 139402, 12966334, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 5936): Missed SF frame:JANK_COMPOSER, 139424, 28035525, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 5936): Not triggering com.android.telemetry.interaction-jank-monitor-81 - not enough time since last trigger
+W/WindowOnBackDispatcher( 5936): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@c35d804
+I/ImeTracker( 5936): io.github.ppxh123.remember:52839704: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+D/InsetsController( 5936): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 5936): io.github.ppxh123.remember:c96cb9a4: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 5936): show(ime(), fromIme=false)
+I/ImeTracker( 5936): io.github.ppxh123.remember:c96cb9a4: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 5936): The input method toggled cursor monitoring on
+I/AssistStructure( 5936): Flattened final assist data: 436 bytes, containing 1 windows, 3 views
+I/ImeTracker( 5936): io.github.ppxh123.remember:a9ccfa7d: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 5936): hide(ime(), fromIme=false)
+D/InsetsController( 5936): Setting requestedVisibleTypes to -9 (was -1)
+W/RemoteInputConnectionImpl( 5936): getSurroundingText on inactive InputConnection
+W/WindowOnBackDispatcher( 5936): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@10a130c
+W/RemoteInputConnectionImpl( 5936): getSurroundingText on inactive InputConnection
+W/WindowOnBackDispatcher( 5936): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@c35d804
+W/WindowOnBackDispatcher( 5936): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@10a130c
+I/flutter ( 5936): QA_REMINDER_SHEET: checked default/shortcuts/custom limits/time/cancel/disable
+I/flutter ( 5936): 00:16 +1: (tearDownAll)
+I/flutter ( 5936): 00:16 +2: All tests passed!
+All tests passed.
+Leaving the application running.

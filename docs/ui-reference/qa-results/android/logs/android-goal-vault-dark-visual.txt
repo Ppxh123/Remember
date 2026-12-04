@@ -1,0 +1,40 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             29.9s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,913ms
+D/FlutterJNI( 5030): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:63602/pObIEDuoY_w=/
+VMServiceFlutterDriver: Isolate found with number: 6433280942152823
+VMServiceFlutterDriver: Isolate 6433280942152823 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 5030): 00:00 +0: Android 深色保险箱补充页面截图
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller( 5030): Installing profile for io.github.ppxh123.remember
+D/InsetsController( 5030): hide(ime(), fromIme=false)
+I/ImeTracker( 5030): io.github.ppxh123.remember:6abe4ea3: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 5030): AssetManager2(0x7ee404c64a58) locale list changing from [] to [en-US]
+W/WindowOnBackDispatcher( 5030): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@48f321
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/pxh123.remember( 5030): AssetManager2(0x7ee404c898f8) locale list changing from [] to [en-US]
+I/flutter ( 5030): 00:07 +1: (tearDownAll)
+I/flutter ( 5030): 00:07 +2: All tests passed!
+All tests passed.
+Leaving the application running.

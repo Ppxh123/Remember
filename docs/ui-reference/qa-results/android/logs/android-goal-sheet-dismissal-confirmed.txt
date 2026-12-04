@@ -1,0 +1,103 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             15.9s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,321ms
+D/FlutterJNI( 9285): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:61625/3BIEq79LPSg=/
+VMServiceFlutterDriver: Isolate found with number: 8789526826734063
+VMServiceFlutterDriver: Isolate 8789526826734063 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 9285): 00:00 +0: Android 弹层拖动回弹、滚轮手势隔离和遮罩退出
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller( 9285): Installing profile for io.github.ppxh123.remember
+D/InsetsController( 9285): hide(ime(), fromIme=false)
+I/ImeTracker( 9285): io.github.ppxh123.remember:7d41d6f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/flutter ( 9285): UI_MOTION capturing M06-sheet-wheel-isolated
+I/flutter ( 9285): UI_MOTION capturing M06-sheet-short-drag
+I/flutter ( 9285): UI_MOTION capturing M06-sheet-drag-cancelled
+I/flutter ( 9285): UI_MOTION capturing M05-sheet-barrier-before
+W/WindowOnBackDispatcher( 9285): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@66eb8d9
+I/flutter ( 9285): UI_MOTION capturing M05-sheet-barrier-closing
+I/flutter ( 9285): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 9285): The following TestFailure was thrown running a test:
+I/flutter ( 9285): Expected: no matching candidates
+I/flutter ( 9285):   Actual: _TypeWidgetFinder:<Found 1 widget with type "BottomSheet": [
+I/flutter ( 9285):             BottomSheet(dependencies: [InheritedCupertinoTheme, _InheritedTheme,
+I/flutter ( 9285): _LocalizationsScope-[GlobalKey#62196]], state: _BottomSheetState#2df1b),
+I/flutter ( 9285):           ]>
+I/flutter ( 9285):    Which: means one was found but none were expected
+I/flutter ( 9285): 
+I/flutter ( 9285): When the exception was thrown, this was the stack:
+I/flutter ( 9285): #4      _testSheetDismissal.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/ui_motion_test.dart:326:7)
+I/flutter ( 9285): <asynchronous suspension>
+I/flutter ( 9285): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 9285): <asynchronous suspension>
+I/flutter ( 9285): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 9285): <asynchronous suspension>
+I/flutter ( 9285): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 9285): <asynchronous suspension>
+I/flutter ( 9285): 
+I/flutter ( 9285): This was caught by the test expectation on the following line:
+I/flutter ( 9285):   file:///D:/Codex/Item/Remember/integration_test/ui_motion_test.dart line 326
+I/flutter ( 9285): The test description was:
+I/flutter ( 9285):   Android 弹层拖动回弹、滚轮手势隔离和遮罩退出
+I/flutter ( 9285): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 9285): 00:11 +0: Android 弹层拖动回弹、滚轮手势隔离和遮罩退出 [E]
+I/flutter ( 9285):   Test failed. See exception logs above.
+I/flutter ( 9285):   The test description was: Android 弹层拖动回弹、滚轮手势隔离和遮罩退出
+I/flutter ( 9285):   
+I/flutter ( 9285): 00:11 +0 -1: (tearDownAll)
+I/flutter ( 9285): 00:11 +1 -1: Some tests failed.
+Failure Details:
+Failure in method: Android 弹层拖动回弹、滚轮手势隔离和遮罩退出
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TypeWidgetFinder:<Found 1 widget with type
+"BottomSheet": [
+            BottomSheet(dependencies: [InheritedCupertinoTheme,
+_InheritedTheme, _LocalizationsScope-[GlobalKey#62196]], state:
+_BottomSheetState#2df1b),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      _testSheetDismissal.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/ui_motion_test.dart:326:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/ui_motion_test.dart line 326
+The test description was:
+  Android 弹层拖动回弹、滚轮手势隔离和遮罩退出
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+Leaving the application running.

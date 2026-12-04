@@ -1,8 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:remember/app/remember_app.dart';
-import 'package:remember/dates/date_entries.dart';
+import 'package:remember/app/remember_ui.dart';
 import 'package:remember/storage/remember_database.dart';
 
 void main() {
@@ -38,54 +39,68 @@ void main() {
       await _beginEntry(tester, '纪念日');
       await tester.tap(find.text('农历日期'));
       await tester.pumpAndSettle();
-      final dialog = find.byType(AlertDialog);
-      final fields = find.descendant(
-        of: dialog,
-        matching: find.byType(TextFormField),
+      final month = tester.widget<CupertinoPicker>(
+        find.byKey(const ValueKey('农历月份')),
       );
-      await tester.enterText(fields.at(1), '4');
-      await tester.enterText(fields.at(2), '30');
-      final leapToggle = find.widgetWithText(SwitchListTile, '闰月');
-      await tester.ensureVisible(leapToggle);
-      await tester.tap(leapToggle);
-      await tester.tap(find.descendant(of: dialog, matching: find.text('确定')));
+      month.scrollController!.jumpToItem(3);
+      await tester.pumpAndSettle();
+      final day = tester.widget<CupertinoPicker>(
+        find.byKey(const ValueKey('农历日')),
+      );
+      day.scrollController!.jumpToItem(29);
+      await tester.pumpAndSettle();
+      final leapToggle = tester.widget<RememberSwitchTile>(
+        find.widgetWithText(RememberSwitchTile, '闰月'),
+      );
+      expect(leapToggle.onChanged, isNull);
+      await tester.tap(find.text('完成'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField), '农历纪念日');
       await tester.tap(find.text('保存'));
       await tester.pumpAndSettle();
-
-      expect(find.text('2023年3月31日星期五'), findsOneWidget);
-      expect(find.text('2023年6月17日星期六'), findsOneWidget);
     } else {
       expect(
         requestedRun,
         isNotEmpty,
         reason: 'Use the run ID from the save phase',
       );
-      expect(find.text('2024年3月19日星期二'), findsOneWidget);
-      expect(find.text('2024年6月5日星期三'), findsOneWidget);
     }
-
-    expect(find.text('闰月生日'), findsOneWidget);
-    expect(find.text('生日 · 农历'), findsOneWidget);
-    expect(find.text('原始日期 2023年闰二月初十'), findsOneWidget);
-    expect(find.text('今天'), findsOneWidget);
-    expect(find.text('农历纪念日'), findsOneWidget);
-    expect(find.text('纪念日 · 农历'), findsOneWidget);
-    expect(find.text('原始日期 2023年四月三十'), findsOneWidget);
+    for (final (title, type, lunar, occurrence) in [
+      (
+        '闰月生日',
+        '生日',
+        '2023年闰二月初十',
+        phase == 'save' ? '2023年3月31日星期五' : '2024年3月19日星期二',
+      ),
+      (
+        '农历纪念日',
+        '纪念日',
+        '2023年四月三十',
+        phase == 'save' ? '2023年6月17日星期六' : '2024年6月5日星期三',
+      ),
+    ]) {
+      await tester.tap(find.widgetWithText(ListTile, title));
+      await tester.pumpAndSettle();
+      expect(find.text('$type · 农历'), findsNWidgets(2));
+      expect(find.text(lunar), findsOneWidget);
+      expect(find.text(occurrence), findsOneWidget);
+      if (title == '闰月生日') {
+        expect(find.text('今天', findRichText: true), findsWidgets);
+      }
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+    }
     await tester.pumpWidget(const SizedBox.shrink());
     await db.close();
   });
 }
 
 Future<void> _beginEntry(WidgetTester tester, String type) async {
-  await tester.tap(find.text('添加日期'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
+  await tester.tap(find.byTooltip('添加日期'));
   await tester.pumpAndSettle();
   await tester.tap(find.text(type).last);
   await tester.pumpAndSettle();
-  await tester.tap(find.byType(DropdownButtonFormField<DateEntryCalendar>));
+  await tester.tap(find.text('历法'));
   await tester.pumpAndSettle();
   await tester.tap(find.text('农历').last);
   await tester.pumpAndSettle();

@@ -1,0 +1,73 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/integration_test/android_item_mutation_test.dart
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             20.7s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,398ms
+00:00 +0: 物品长列表删除局部记录后保留滚动位置
+
+Warning: A call to tap() with finder "Found 1 widget with text "夹具 12": [
+  Text("夹具 12", debugLabel: (dense titleMedium 2021).merge(unknown), inherit: false, color: Color(alpha: 1.0000, red: 0.1137, green: 0.1137, blue: 0.1216, colorSpace: ColorSpace.sRGB), size: 16.0, weight: 500, letterSpacing: 0.1, baseline: ideographic, height: 1.5x, leadingDistribution: even, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery, _ScrollableScope]),
+]" derived an Offset (Offset(125.5, 37.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#4218a relayoutBoundary=up21
+The hit test result at that offset is: HitTestResult(RenderParagraph#1eb0d@Offset(65.5, 1.0), RenderFlex#67938@Offset(113.5, 13.0), RenderPadding#f32b9@Offset(125.5, 13.0), RenderDecoratedBox#bbfba@Offset(125.5, 13.0), RenderBackdropFilter#12e27@Offset(125.5, 13.0), RenderClipRect#e1155@Offset(125.5, 13.0), RenderAnimatedOpacity#1281e@Offset(125.5, 13.0), RenderExcludeSemantics#2671c@Offset(125.5, 13.0), RenderIgnorePointer#cc451@Offset(125.5, 13.0), RenderStack#d44f5@Offset(125.5, 13.0), RenderConstrainedBox#647ca@Offset(125.5, 13.0), RenderConstrainedBox#bd3d7@Offset(125.5, 13.0), RenderPositionedBox#05d6b@Offset(125.5, 13.0), RenderOpacity#26b36@Offset(125.5, 13.0), RenderIgnorePointer#6574b@Offset(125.5, 13.0), _RenderVisibility#da6af@Offset(125.5, 13.0), RenderIndexedStack#563e3@Offset(125.5, 13.0), RenderPadding#2e457@Offset(125.5, 37.0), RenderCustomMultiChildLayoutBox#87049@Offset(125.5, 37.0), _RenderInkFeatures#d7a36@Offset(125.5, 37.0), RenderPhysicalModel#13087@Offset(125.5, 37.0), RenderAnnotatedRegion<SystemUiOverlayStyle>#c4a7b@Offset(125.5, 37.0), RenderSemanticsAnnotations#382c8@Offset(125.5, 37.0), RenderRepaintBoundary#3cd7d@Offset(125.5, 37.0), RenderIgnorePointer#83f73@Offset(125.5, 37.0), RenderOpacity#2c50f@Offset(125.5, 37.0), RenderRepaintBoundary#11621@Offset(125.5, 37.0), RenderSemanticsAnnotations#46d23@Offset(125.5, 37.0), RenderOffstage#5794d@Offset(125.5, 37.0), RenderSemanticsAnnotations#42abd@Offset(125.5, 37.0), _RenderTheater#46f98@Offset(125.5, 37.0), RenderAbsorbPointer#4d337@Offset(125.5, 37.0), RenderPointerListener#044c3@Offset(125.5, 37.0), RenderSemanticsAnnotations#c21aa@Offset(125.5, 37.0), RenderSemanticsAnnotations#d696e@Offset(125.5, 37.0), RenderSemanticsAnnotations#62b0e@Offset(125.5, 37.0), RenderSemanticsAnnotations#7110b@Offset(125.5, 37.0), RenderTapRegionSurface#4d7b4@Offset(125.5, 37.0), RenderSemanticsAnnotations#13720@Offset(125.5, 37.0), RenderSemanticsAnnotations#46744@Offset(125.5, 37.0), HitTestEntry<HitTestTarget>#7d5c7(_ReusableRenderView#c4ba1), HitTestEntry<HitTestTarget>#000d4(<IntegrationTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_mutation_test.dart:61:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_mutation_test.dart:64:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  物品长列表删除局部记录后保留滚动位置
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:07 +0 -1: 物品长列表删除局部记录后保留滚动位置 [E]
+  Test failed. See exception logs above.
+  The test description was: 物品长列表删除局部记录后保留滚动位置
+  
+00:07 +0 -1: (tearDownAll)
+00:07 +0 -1: Some tests failed.
+
+Failing tests:
+  D:/Codex/Item/Remember/integration_test/android_item_mutation_test.dart: 物品长列表删除局部记录后保留滚动位置

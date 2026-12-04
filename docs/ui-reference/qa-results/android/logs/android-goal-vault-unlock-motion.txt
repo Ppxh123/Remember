@@ -1,0 +1,8 @@
+API 36, RememberVaultQA36 (emulator-5564). Used isolated SQLite and a fictional credential; the first authentication response was held by the test bridge.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/android_vault_states_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_VAULT_UNLOCK_MOTION_ONLY=true
+One automatic request. The waiting screen contained no credential row.
+Observed the actual Flutter list tween configured for 240 ms. Screenshot sampling slowed Flutter 8x; the elapsed sampler time includes bridge delay.
+VAULT_UNLOCK first=0.45 middle=0.8151664292216301 offset=2.352427264451981 at 689ms
+Tapping Lock during entry removed the credential row on the next frame, showed the locked state and closed the first session. A second manual authentication settled at opacity 1 and offset 0.
+00:12 +2: All tests passed!
+Reuse android-goal-vault-isolated-native.txt for actual device-credential success and incorrect PIN, android-goal-vault-no-device-lock.txt for missing system lock, android-goal-vault-foreground-native.txt for foreground session behavior, and android-goal-vault-lock-first-frame.txt for interruption while leaving or gesturing back.

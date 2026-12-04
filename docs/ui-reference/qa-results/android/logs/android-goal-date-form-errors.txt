@@ -1,0 +1,7 @@
+API 36, RememberVaultQA36. Isolated SQLite; first write held and failed on purpose.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/android_supplemental_states_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_DATE_FORM_ERRORS_ONLY=true
+An out-of-range Gregorian date switched to Lunar disabled Save. Switching back retained the Gregorian value. While the first save waited, a second tap and a system Back left the sole in-flight write and form intact. The transient error left SQLite empty and the draft editable. Retry stored exactly one birthday with the original Gregorian date.
+I/flutter (11450): 00:00 +0: Android 日期拒绝超范围农历、重复提交并保留故障草稿
+I/flutter (11450): DATE_FORM_ERRORS invalid lunar blocked; only one concurrent write; failure preserved draft; retry saved one record
+I/flutter (11450): 00:13 +2: All tests passed!
+All tests passed.

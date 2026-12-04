@@ -1,0 +1,4 @@
+airplane_mode_on=1 wifi_on=0
+Starting: Intent { cmp=io.github.ppxh123.remember/.MainActivity }
+MainActivity showed date empty state offline
+Restored previous emulator network settings

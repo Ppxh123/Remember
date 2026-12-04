@@ -1,0 +1,15 @@
+Android 36 RememberThemeQA36, independent SQLite, normal rendering pipeline. Real Android night mode changed while the detail and expiry sheet remained open. Driver attached to the existing VM and six captures were read from app files storage.
+250 ms theme. The real app view asserted all six palette colors applied in the same sampled frame and the date number explicitly used the current ink color. The date detail title and expiry sheet geometry were stable. Retargeting preserved the sheet element and did not write a preference.
+12-04 08:34:26.902  6754  6754 I flutter : QA_THEME_NIGHT_DARK_DATE
+12-04 08:34:28.113  6754  6754 I flutter : M19_DATE middle=ff99999a,ffaaaaab,ff6e6e70,ff7e7e85,ffa4a4a8,ffa5a5a7
+12-04 08:34:33.875  6754  6754 I flutter : QA_THEME_NIGHT_LIGHT_EXPIRY
+12-04 08:34:34.992  6754  6754 I flutter : M19_EXPIRY reverse=ff666667,ff7b7b7c,ff9b9b9d,ff8c8c92,ff808083,ff7c7c7f
+12-04 08:34:38.121  6754  6754 I flutter : QA_THEME_NIGHT_DARK_RETARGET
+12-04 08:34:39.095  6754  6754 I flutter : QA_THEME_NIGHT_LIGHT_RETARGET
+12-04 08:34:43.395  6754  6754 I flutter : M19_RETARGET same sheet and detail; final light; system-only preference unchanged
+12-04 08:34:43.460  6754  6754 I flutter : 00:20 +2: All tests passed!
+flutter test --no-pub --name "M19 详情" test/remember_motion_test.dart --reporter expanded
+Flutter test clock checked six palette roles at 0 / 125 / 250 ms in both directions and instantaneous update under reduced motion.
+00:00 +0: loading D:/Codex/Item/Remember/test/remember_motion_test.dart
+00:00 +0: M19 详情主题在 0、125、250 ms 同步插值
+00:06 +1: All tests passed!

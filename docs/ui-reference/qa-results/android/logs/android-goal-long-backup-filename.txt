@@ -1,0 +1,2 @@
+QA AVD 840px width at 420dpi, Android font_scale=2.0
+Restored isolated AVD screen size and system font scale

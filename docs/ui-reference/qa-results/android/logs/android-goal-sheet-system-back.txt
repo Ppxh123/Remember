@@ -1,0 +1,2 @@
+Android appearance sheet open with Dark option
+System Back dismissed the appearance sheet and retained Settings tab

@@ -1,0 +1,9 @@
+APK E289754700884FC3926AAD63CCD2C7ACD44C5398FEB265696B216696D753A2CF
+Performing Streamed Install
+Success
+Starting: Intent { cmp=io.github.ppxh123.remember/.MainActivity }
+
+      secure=false
+
+Automatic attempt reported missing lock and vault remained locked
+Manual retry reported the same missing secure lock

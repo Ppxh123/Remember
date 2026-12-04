@@ -1,0 +1,4 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/test/remember_motion_test.dart
+00:00 +0: M02 导航图标选中时插值线宽与颜色
+00:00 +1: All tests passed!

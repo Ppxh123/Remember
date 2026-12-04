@@ -54,6 +54,10 @@ void main() {
   });
 
   testWidgets('有到期日的物品提供提醒入口', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(414, 844);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     final items = _ReminderItems();
     final dates = _MemoryDateEntries();
     final timeZones = _MemoryTimeZones();
@@ -86,9 +90,11 @@ void main() {
 
     await tester.tap(find.text('设置到期提醒'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(SwitchListTile, '启用提醒'));
+    await tester.tap(find.text('启用提醒'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('保存提醒'));
+    await tester.tap(
+      find.descendant(of: find.byType(BottomSheet), matching: find.text('完成')),
+    );
     await tester.pumpAndSettle();
     expect(find.text('通知权限未开启，提醒未启用'), findsOneWidget);
     expect(find.text('提醒用物品'), findsOneWidget);
@@ -248,15 +254,22 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('设置提醒'));
+    await tester.tap(find.widgetWithText(ListTile, '取件'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(SwitchListTile, '启用提醒'));
+    final reminderRow = find.widgetWithText(ListTile, '设置提醒');
+    await tester.ensureVisible(reminderRow);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('保存提醒'));
+    await tester.tap(reminderRow);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('启用提醒'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(of: find.byType(BottomSheet), matching: find.text('完成')),
+    );
     await tester.pumpAndSettle();
     expect(find.text('通知权限未开启，提醒未启用'), findsOneWidget);
     expect(storage.records, isEmpty);
-    expect(find.text('取件'), findsOneWidget);
+    expect(find.textContaining('取件', findRichText: true), findsOneWidget);
 
     delivery.granted = true;
     final key = (scope: ReminderScope.date, id: 1);
@@ -306,15 +319,13 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('添加日期'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
+    await tester.tap(find.byTooltip('添加日期'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('生日').last);
     await tester.pumpAndSettle();
 
     expect(find.text('历法'), findsOneWidget);
-    await tester.tap(find.byType(DropdownButtonFormField<DateEntryCalendar>));
+    await tester.tap(find.text('历法'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('农历').last);
     await tester.pumpAndSettle();
@@ -323,10 +334,12 @@ void main() {
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
 
-    expect(find.text('生日 · 农历'), findsOneWidget);
-    expect(find.text('原始日期 2023年闰二月初十'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ListTile, '闰月生日'));
+    await tester.pumpAndSettle();
+    expect(find.text('生日 · 农历'), findsNWidgets(2));
+    expect(find.text('2023年闰二月初十'), findsOneWidget);
     expect(find.text('2023年3月31日星期五'), findsOneWidget);
-    expect(find.text('今天'), findsOneWidget);
+    expect(find.text('今天', findRichText: true), findsWidgets);
   });
 
   testWidgets('超出农历录入范围时要求重新选择日期', (tester) async {
@@ -339,20 +352,18 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('添加日期'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
+    await tester.tap(find.byTooltip('添加日期'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('生日').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<DateEntryCalendar>));
+    await tester.tap(find.text('历法'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('农历').last);
     await tester.pumpAndSettle();
 
     expect(find.text('请选择 1901–2100 年的农历日期'), findsOneWidget);
-    final save = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, '保存'),
+    final save = tester.widget<TextButton>(
+      find.widgetWithText(TextButton, '保存'),
     );
     expect(save.onPressed, isNull);
   });
@@ -369,20 +380,21 @@ void main() {
     await tester.pumpAndSettle();
 
     for (final (type, title) in [('生日', '妈妈生日'), ('纪念日', '结婚纪念日')]) {
-      await tester.tap(find.text('添加日期'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byType(DropdownButtonFormField<DateEntryType>));
+      await tester.tap(find.byTooltip('添加日期'));
       await tester.pumpAndSettle();
       await tester.tap(find.text(type).last);
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField), title);
       await tester.tap(find.text('保存'));
       await tester.pumpAndSettle();
-      expect(find.text(title), findsOneWidget);
-      expect(find.text('$type · 公历'), findsOneWidget);
+      expect(find.widgetWithText(ListTile, title), findsOneWidget);
+      expect(find.textContaining('· $type'), findsOneWidget);
     }
 
-    expect(find.text('今天'), findsNWidgets(2));
+    expect(
+      find.ancestor(of: find.text('今天'), matching: find.byType(ListTile)),
+      findsNWidgets(2),
+    );
   });
 
   testWidgets('公历二月二十九日平年取月末并在闰年还原', (tester) async {
@@ -411,9 +423,19 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('原始日期 2024年2月29日星期四'), findsOneWidget);
+      await tester.tap(find.widgetWithText(ListTile, '闰年生日'));
+      await tester.pumpAndSettle();
+      expect(find.text('2024年2月29日星期四'), findsOneWidget);
       expect(find.text(expectedDate), findsOneWidget);
-      expect(find.text(countdown), findsOneWidget);
+      expect(
+        find.text(
+          countdown == '今天'
+              ? countdown
+              : countdown.replaceFirst('还有 ', '').replaceFirst(' 天', '  天'),
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
     }
   });
 
@@ -426,11 +448,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('北京时间'), findsOneWidget);
+    expect(find.textContaining('北京时间'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('设置'));
+    await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
     await tester.pumpAndSettle();
     expect(find.text('应用时区'), findsOneWidget);
+    await tester.tap(find.text('应用时区'));
+    await tester.pumpAndSettle();
     expect(find.text('跟随手机时区'), findsOneWidget);
   });
 
@@ -471,33 +495,33 @@ void main() {
 
     final originalDate = find.text('2026年11月20日星期五');
     expect(originalDate, findsOneWidget);
-    expect(find.text('今天'), findsOneWidget);
+    expect(find.text('今天', findRichText: true), findsWidgets);
 
     await _chooseTimeZone(tester, '跟随手机时区');
-    expect(find.text('还有 1 天'), findsOneWidget);
+    expect(find.text('1  天', findRichText: true), findsOneWidget);
     expect(originalDate, findsOneWidget);
 
     deviceOffset = const Duration(hours: 9);
     changes.add(null);
     await tester.pumpAndSettle();
-    expect(find.text('今天'), findsOneWidget);
+    expect(find.text('今天', findRichText: true), findsWidgets);
 
     deviceOffset = Duration.zero;
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
-    expect(find.text('还有 1 天'), findsOneWidget);
+    expect(find.text('1  天', findRichText: true), findsOneWidget);
 
     await _chooseTimeZone(tester, '北京时间');
-    expect(find.text('今天'), findsOneWidget);
+    expect(find.text('今天', findRichText: true), findsWidgets);
     expect(originalDate, findsOneWidget);
 
     changes.add(null);
     await tester.pumpAndSettle();
-    expect(find.text('今天'), findsOneWidget);
+    expect(find.text('今天', findRichText: true), findsWidgets);
   });
 
-  testWidgets('打开应用直接进入日期页，并可切换三个入口', (tester) async {
+  testWidgets('打开应用直接进入日期页，并可切换四个入口', (tester) async {
     await tester.pumpWidget(
       MainApp(
         dateEntries: _MemoryDateEntries(),
@@ -507,16 +531,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('莫忘'), findsOneWidget);
     expect(find.text('还没有日期条目'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(NavigationDestination, '物品'));
     await tester.pumpAndSettle();
     expect(find.text('还没有物品记录'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(NavigationDestination, '凭据保险箱'));
+    await tester.tap(find.widgetWithText(NavigationDestination, '保险箱'));
     await tester.pumpAndSettle();
-    expect(find.text('保险箱已上锁'), findsOneWidget);
+    expect(find.text('保险箱已锁定'), findsOneWidget);
     expect(find.text('验证身份'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(NavigationDestination, '日期'));
@@ -554,10 +577,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final tab = find.widgetWithText(NavigationDestination, '凭据保险箱');
+    final tab = find.widgetWithText(NavigationDestination, '保险箱');
     final unlock = find.text('验证身份');
-    final locked = find.text('保险箱已上锁');
-    final add = find.text('添加凭据');
+    final locked = find.text('保险箱已锁定');
+    final add = find.byTooltip('添加凭据');
     await tester.tap(tab);
     await tester.pumpAndSettle();
     await tester.tap(unlock);
@@ -609,27 +632,29 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('添加日期'));
+    await tester.tap(find.byTooltip('添加日期'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField), '搬家');
     await tester.tap(find.text('目标日期'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('20'));
-    await tester.tap(find.text('确定'));
+    await tester.tap(find.text('完成'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('保存'));
     await tester.pumpAndSettle();
 
     expect(find.text('搬家'), findsOneWidget);
-    expect(find.text('还有 1 天'), findsOneWidget);
+    expect(find.text('1  天', findRichText: true), findsOneWidget);
 
     now = DateTime.utc(2026, 11, 19, 16);
     await tester.pump(const Duration(minutes: 5));
-    expect(find.text('今天'), findsOneWidget);
+    expect(find.text('今天', findRichText: true), findsWidgets);
 
     now = DateTime.utc(2026, 11, 20, 16);
     await tester.pump(const Duration(days: 1));
-    expect(find.text('已过 1 天'), findsOneWidget);
+    await tester.tap(find.textContaining('已过去 ·'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 天前'), findsOneWidget);
     expect(find.text('搬家'), findsOneWidget);
   });
 }
@@ -649,11 +674,13 @@ class _StoredCredentialFixture implements CredentialCiphertextStore {
 }
 
 Future<void> _chooseTimeZone(WidgetTester tester, String label) async {
-  await tester.tap(find.byTooltip('设置'));
+  await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
   await tester.pumpAndSettle();
-  await tester.tap(
-    find.descendant(of: find.byType(SimpleDialog), matching: find.text(label)),
-  );
+  await tester.tap(find.text('应用时区'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+  await tester.tap(find.widgetWithText(NavigationDestination, '日期'));
   await tester.pumpAndSettle();
 }
 

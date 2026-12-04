@@ -1,0 +1,7 @@
+Android API 36, RememberVaultQA36. Independent SQLite; call results injected at the platform picker boundary. The normal native picker paths are recorded in android-goal-native-media-picker.txt.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/android_item_form_contract_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_ITEM_PHOTO_ERRORS_ONLY=true
+Camera denied, no available camera, and unreadable image outcomes produced appropriate messages without modifying the database or discarding the draft. A successful gallery retry saved exactly one matching image.
+I/flutter (13316): 00:00 +0: Android 照片拒绝、相机不可用与读取失败后可恢复
+I/flutter (13316): ITEM_PHOTO_ERRORS denial/unavailable/read failures retained draft; retry saved one photo
+I/flutter (13316): 00:14 +2: All tests passed!
+All tests passed.

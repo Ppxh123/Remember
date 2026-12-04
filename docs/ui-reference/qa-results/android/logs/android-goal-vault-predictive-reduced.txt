@@ -1,0 +1,9 @@
+API 36, RememberVaultQA36 (emulator-5564). Android global transition_animation_scale set to 0; Flutter MediaQuery.disableAnimations was true. The app used an isolated SQLite database and a fixture credential bridge.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_VAULT_REDUCED_ONLY=true integration_test/android_vault_states_test.dart
+At VAULT_REDUCED_SWIPE_READY, Android Monkey moved one pointer from x=3 to x=380 at y=900, paused, reversed to x=3 and lifted. Zero dropped events. The new test observed Navigator.userGestureInProgress changing from true to false.
+The progress frame was captured 2.750 s after Monkey launch, including host transfer. Compared to the before frame, changed pixels are confined to (36,669)-(163,795) around the Android edge indicator. The app content did not move or fade.
+VAULT_REDUCED native cancel: offset=0, opacity=1, draft retained
+VAULT_REDUCED commit reached detail; system back restored vault tab
+The commit check dispatched platform-channel progress and commit, verified the underlying detail then the selected vault tab, and confirmed the navigator was no longer handling a gesture.
+00:15 +1: All tests passed!
+Android transition_animation_scale restored to 1.0. Normal-entry stage APK reinstalled, and cold launch returned Status: ok.

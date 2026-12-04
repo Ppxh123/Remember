@@ -1,0 +1,5 @@
+Analyzing Remember...
+
+   info - integration_test\android_vault_states_test.dart:209:11 - Statements in an if should be enclosed in a block. Try wrapping the statement in a block. - curly_braces_in_flow_control_structures
+
+1 issue found.

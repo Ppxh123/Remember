@@ -11,15 +11,20 @@ import '../items/item_photo_picker.dart';
 import '../reminders/reminders.dart';
 import '../vault/credential_vault.dart';
 import 'home_page.dart';
+import 'remember_ui.dart';
+import 'ui_preferences.dart';
 
-class MainApp extends StatelessWidget {
+class MainApp extends StatefulWidget {
   const MainApp({
     super.key,
     required this.dateEntries,
     required this.items,
     required this.timeZones,
+    this.initialPreferences = const UiPreferences(),
+    this.savePreferences,
     this.reminders,
     this.vault,
+    this.autoUnlockVault = false,
     this.backupExporter,
     this.backupImporter,
     this.pickPhotos = pickItemPhotos,
@@ -32,6 +37,7 @@ class MainApp extends StatelessWidget {
   final ItemEntries items;
   final Reminders? reminders;
   final CredentialVault? vault;
+  final bool autoUnlockVault;
   final BackupExporter? backupExporter;
   final BackupImporter? backupImporter;
   final PickItemPhotos pickPhotos;
@@ -40,51 +46,64 @@ class MainApp extends StatelessWidget {
   final Stream<void> deviceTimeChanges;
   final DateTime Function() now;
 
+  final UiPreferences initialPreferences;
+  final Future<void> Function(UiPreferences)? savePreferences;
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  late UiPreferences _preferences = widget.initialPreferences;
+  bool _savingPreferences = false;
+
+  Future<void> _choosePreferences(UiPreferences selected) async {
+    if (_savingPreferences) return;
+    _savingPreferences = true;
+    try {
+      await widget.savePreferences?.call(selected);
+      if (mounted) setState(() => _preferences = selected);
+    } finally {
+      _savingPreferences = false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final colors = ColorScheme.fromSeed(seedColor: const Color(0xFFE87632))
-        .copyWith(
-          primary: const Color(0xFF9A3D17),
-          primaryContainer: const Color(0xFFFFE1C8),
-          onPrimaryContainer: const Color(0xFF47200E),
-          surface: const Color(0xFFFFF8F0),
-        );
-
+    final reduceMotion =
+        MediaQuery.maybeDisableAnimationsOf(context) ??
+        WidgetsBinding
+            .instance
+            .platformDispatcher
+            .accessibilityFeatures
+            .disableAnimations;
     return MaterialApp(
       title: '莫忘',
       debugShowCheckedModeBanner: false,
       locale: const Locale('zh', 'CN'),
       supportedLocales: const [Locale('zh', 'CN')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      theme: ThemeData(
-        colorScheme: colors,
-        scaffoldBackgroundColor: colors.surface,
-        appBarTheme: AppBarTheme(
-          backgroundColor: colors.surface,
-          surfaceTintColor: Colors.transparent,
-          titleTextStyle: const TextStyle(
-            color: Color(0xFF35241C),
-            fontSize: 25,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: const Color(0xFFFFF1E5),
-          indicatorColor: colors.primaryContainer,
-        ),
-      ),
+      theme: rememberTheme(Brightness.light),
+      darkTheme: rememberTheme(Brightness.dark),
+      themeMode: _preferences.appearance,
+      themeAnimationDuration: reduceMotion
+          ? Duration.zero
+          : const Duration(milliseconds: 250),
       home: HomePage(
-        entries: dateEntries,
-        items: items,
-        reminders: reminders,
-        vault: vault,
-        backupExporter: backupExporter,
-        backupImporter: backupImporter,
-        pickPhotos: pickPhotos,
-        calendarStore: timeZones,
-        now: now,
-        deviceDayAt: deviceDayAt,
-        deviceTimeChanges: deviceTimeChanges,
+        preferences: _preferences,
+        onPreferencesChanged: _choosePreferences,
+        entries: widget.dateEntries,
+        items: widget.items,
+        reminders: widget.reminders,
+        vault: widget.vault,
+        autoUnlockVault: widget.autoUnlockVault,
+        backupExporter: widget.backupExporter,
+        backupImporter: widget.backupImporter,
+        pickPhotos: widget.pickPhotos,
+        calendarStore: widget.timeZones,
+        now: widget.now,
+        deviceDayAt: widget.deviceDayAt,
+        deviceTimeChanges: widget.deviceTimeChanges,
       ),
     );
   }

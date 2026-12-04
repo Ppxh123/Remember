@@ -1,0 +1,13 @@
+现在开始在当前 Remember Flutter 仓库进行完整 UI 重构。**本次交付采用严格的 Android-first 两阶段制度：第一阶段只完成 Android 的完整重构与验收；只有 Android 阶段通过并获得用户明确确认后，才允许开始第二阶段 iOS 验收。不得并行推进或自动进入 iOS 阶段。**
+
+本次为 2026-12-01 Android-first 全新交付，之前的 UI 交接文件和旧任务书作废。先完整阅读 `docs/ui-reference/PHASE_GATES.md`，再完整阅读 `docs/ui-reference/CODEX_TASK.md`，按其索引读完 DESIGN_SYSTEM.md、SCREEN_CONTRACTS.md、MOTION_CONTRACTS.md、QA 验收矩阵、验证协议、最终 HTML 的全部 CSS 与 JavaScript、14 张用户确认截图及补充渲染截图。
+
+**当前唯一实施与验收目标是 Android。** 在 Android 阶段完成全部页面、所有真实交互、23 项动效、Android 原生能力、Android 模拟器与真机验证。iOS 项目、原生文件、签名与配置必须保留；当前不运行 iOS Simulator、不做 iOS 真机验收、不提交 iOS 验收结论。共享 Flutter UI 代码保持平台无关，不得为了 Android 破坏 iOS 后续复用能力。iOS 专属实现与验收留待 Android Gate 正式通过后。
+
+实际运行 HTML，检查每个路由、状态、弹层、手势和动效。不要只读文档或只看首页。以用户最终截图和 HTML 的最终级联样式为视觉依据，尊重当前仓库 AGENTS.md、CONTEXT.md、ADR 和业务安全约束。
+
+先确认当前 Git 基线与已有测试，不要擅自删除/重置源码或强推。建立 Android 验收矩阵，直接开始分阶段实施，保留现有业务、安全、数据、通知和加密备份。必须实现全部真实页面和交互，以及 MOTION_CONTRACTS.md 23 项动画；不要用 WebView、假数据、假身份认证、假通知、假备份或截图代替实际 UI。原型中的模拟控件仅供测试。
+
+每阶段都运行 Android 测试、生成 Flutter 截图、对照参考图并修正差异；逐项提供动画初态/中间帧/终态或实际录屏以及测试断言。不能以 flutter analyze 通过或静态截图宣称动效已完成。第一阶段报告全部写入 `docs/ui-reference/qa-results/android/`。所有 iOS 验收矩阵条目保持 `DEFERRED`，不得标 PASS、FAIL 或 BLOCKED，也不得把它们计入 Android 阶段完成率。
+
+Android Gate 未通过前不得开始 iOS 阶段。Android Gate 通过后仍须等待用户明确授权，才能开始 iOS 阶段。任何缺失/失败/环境阻塞均明确记录，不得标 PASS 或宣称全部完成。设计已经确认，除涉及真实不可逆数据、安全协议等重大冲突外，不再询问设计偏好；继续执行可实施内容，直到达到 Android 阶段硬性完成标准。遵守仓库的 Issue、汇报、提交及推送规范。

@@ -1,0 +1,46 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+integration_test/android_vault_states_test.dart:212:16: Error: The method 'argument' isn't defined for the type 'MethodCall'.
+ - 'MethodCall' is from 'package:flutter/src/services/message_codec.dart' ('/D:/FlutterSDK/flutter/packages/flutter/lib/src/services/message_codec.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'argument'.
+          call.argument<Uint8List>('bytes')!,
+               ^^^^^^^^
+integration_test/android_vault_states_test.dart:216:28: Error: The method 'argument' isn't defined for the type 'MethodCall'.
+ - 'MethodCall' is from 'package:flutter/src/services/message_codec.dart' ('/D:/FlutterSDK/flutter/packages/flutter/lib/src/services/message_codec.dart').
+Try correcting the name to the name of an existing method, or defining a method named 'argument'.
+        final token = call.argument<Uint8List>('bytes')![1];
+                           ^^^^^^^^
+Target kernel_snapshot_program failed: Exception
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFlutterBuildDebug'.
+> Process 'command 'D:\FlutterSDK\flutter\bin\flutter.bat'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (Powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 20s
+Running Gradle task 'assembleDebug'...                             20.9s
+Gradle task assembleDebug failed with exit code 1

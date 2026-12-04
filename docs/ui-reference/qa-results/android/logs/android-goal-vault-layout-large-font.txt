@@ -1,0 +1,5 @@
+API 36, isolated SQLite and fictional password. The layout change affected credential labels and value styles, so this run selected only the existing dark, 2x-text credential detail case.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_VAULT_EDGE_ONLY=true --plain-name "Android 长密码放大字体、滚动与返回后遮蔽" integration_test/android_vault_states_test.dart
+00:00 +0: Android 长密码放大字体、滚动与返回后遮蔽
+QA_VAULT_LONG: 2x text, horizontal scroll, stable row and redisplay masked
+00:09 +1: All tests passed!

@@ -1,0 +1,58 @@
+Flutter final handoff verification. The production changes synchronize text and surfaces with the primary theme animation.
+flutter analyze --no-pub
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Analyzing Remember...                                           
+No issues found! (ran in 47.0s)
+flutter test --no-pub --reporter expanded
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/test/item_expiry_test.dart
+00:00 +0: D:/Codex/Item/Remember/test/item_expiry_test.dart: 保质期跨月、闰年和跨年按自然日推算
+00:00 +1: D:/Codex/Item/Remember/test/item_expiry_test.dart: 到期日当天和次日的状态依据应用当前日期
+00:00 +2: D:/Codex/Item/Remember/test/item_expiry_test.dart: 物品可在新建时设置到期日
+00:00 +3: D:/Codex/Item/Remember/test/item_expiry_test.dart: 物品可在新建时设置到期日
+00:00 +4: D:/Codex/Item/Remember/test/item_expiry_test.dart: 物品可在新建时设置到期日
+00:00 +5: D:/Codex/Item/Remember/test/item_expiry_test.dart: 物品可在新建时设置到期日
+00:00 +6: D:/Codex/Item/Remember/test/item_expiry_test.dart: 物品可在新建时设置到期日
+00:00 +7: D:/Codex/Item/Remember/test/item_expiry_test.dart: 物品可在新建时设置到期日
+00:00 +8: D:/Codex/Item/Remember/test/item_expiry_test.dart: 物品可在新建时设置到期日
+00:01 +9: D:/Codex/Item/Remember/test/item_expiry_test.dart: 物品可在新建时设置到期日
+00:01 +10: D:/Codex/Item/Remember/test/remember_app_test.dart: 有到期日的物品提供提醒入口
+00:01 +11: D:/Codex/Item/Remember/test/remember_app_test.dart: 有到期日的物品提供提醒入口
+00:01 +12: D:/Codex/Item/Remember/test/remember_app_test.dart: 有到期日的物品提供提醒入口
+00:02 +13: D:/Codex/Item/Remember/test/remember_app_test.dart: 有到期日的物品提供提醒入口
+00:02 +14: D:/Codex/Item/Remember/test/remember_app_test.dart: 有到期日的物品提供提醒入口
+00:02 +15: D:/Codex/Item/Remember/test/remember_app_test.dart: 有到期日的物品提供提醒入口
+00:02 +16: D:/Codex/Item/Remember/test/remember_app_test.dart: 有到期日的物品提供提醒入口
+00:02 +17: D:/Codex/Item/Remember/test/remember_app_test.dart: 有到期日的物品提供提醒入口
+00:02 +18: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 首页和表单的触区、状态语义和键盘焦点
+00:02 +19: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 首页和表单的触区、状态语义和键盘焦点
+00:02 +20: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 首页和表单的触区、状态语义和键盘焦点
+00:02 +21: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 首页和表单的触区、状态语义和键盘焦点
+00:03 +22: D:/Codex/Item/Remember/test/remember_app_test.dart: 一次性日期有可编辑的提醒入口
+00:03 +23: D:/Codex/Item/Remember/test/remember_motion_test.dart: M08/M09 筛选结果与空状态过渡，快速切回保留物品
+00:03 +24: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 窄屏 320 dp、文字 2.0 倍与减少动态效果
+00:04 +25: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 窄屏 320 dp、文字 2.0 倍与减少动态效果
+00:04 +26: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 窄屏 320 dp、文字 2.0 倍与减少动态效果
+00:04 +27: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 窄屏 320 dp、文字 2.0 倍与减少动态效果
+00:04 +28: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 窄屏 320 dp、文字 2.0 倍与减少动态效果
+00:05 +29: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 窄屏 320 dp、文字 2.0 倍与减少动态效果
+00:05 +30: D:/Codex/Item/Remember/test/remember_app_test.dart: 新建公历生日和纪念日，目标当天显示今天
+00:05 +31: D:/Codex/Item/Remember/test/remember_app_test.dart: 新建公历生日和纪念日，目标当天显示今天
+00:05 +32: D:/Codex/Item/Remember/test/remember_app_test.dart: 新建公历生日和纪念日，目标当天显示今天
+00:05 +33: D:/Codex/Item/Remember/test/remember_app_test.dart: 新建公历生日和纪念日，目标当天显示今天
+00:06 +34: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 窄屏 360 dp、文字 1.3 倍与减少动态效果
+00:06 +35: D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart: 窄屏 360 dp、文字 1.3 倍与减少动态效果
+00:06 +36: D:/Codex/Item/Remember/test/remember_app_test.dart: 公历二月二十九日平年取月末并在闰年还原
+00:06 +37: D:/Codex/Item/Remember/test/remember_motion_test.dart: M15/M16 相册按页推进，放大返回保留所在页
+00:06 +38: D:/Codex/Item/Remember/test/remember_app_test.dart: 在全局设置中选择应用时区
+00:07 +39: D:/Codex/Item/Remember/test/remember_motion_test.dart: M17/M18 自动认证一次，后台首帧清除已揭示密码
+00:07 +40: D:/Codex/Item/Remember/test/remember_app_test.dart: 切换应用时区和接收手机时区变化都会重算同一条目
+00:07 +41: D:/Codex/Item/Remember/test/remember_motion_test.dart: M19 详情主题在 0、125、250 ms 同步插值
+00:08 +42: D:/Codex/Item/Remember/test/remember_motion_test.dart: M19 详情主题在 0、125、250 ms 同步插值
+00:08 +43: D:/Codex/Item/Remember/test/remember_app_test.dart: 取消设备验证保持上锁，切换页面和进入后台后重新验证
+00:08 +44: D:/Codex/Item/Remember/test/remember_motion_test.dart: M20 启动画面预览复用发行图标并可重复播放
+00:08 +45: D:/Codex/Item/Remember/test/remember_app_test.dart: 保存一次性日期，按北京时间跨日更新且保留条目
+00:09 +46: D:/Codex/Item/Remember/test/remember_app_test.dart: 保存一次性日期，按北京时间跨日更新且保留条目
+00:09 +47: D:/Codex/Item/Remember/test/remember_motion_test.dart: M21 分享比例平滑调整，标识开关和重置同步
+00:09 +48: D:/Codex/Item/Remember/test/remember_motion_test.dart: M23 减少动态效果时弹层首帧到位仍可取消
+00:09 +49: All tests passed!

@@ -1,0 +1,10 @@
+API 36, RememberVaultQA36. Four refreshed captures using an isolated SQLite database; vault uses fictional credentials and a fixture bridge.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/ui_redesign_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_REFRESH_REFERENCE_GAPS=true
+Checked the visible label above each actual input and the unlocked header actions. The Add button opened credential creation.
+I/flutter (16966): UI_QA captured R01-07-current-02-date-create-once
+I/flutter (16966): UI_QA captured R01-07-current-05-date-create-birthday
+I/flutter (16966): UI_QA captured R01-07-current-04-item-create
+I/flutter (16966): UI_QA captured R01-07-current-07-vault-unlocked
+I/flutter (16966): REFERENCE_REFRESH three visible name labels; vault add and lock available
+I/flutter (16966): 00:18 +2: All tests passed!
+All tests passed.

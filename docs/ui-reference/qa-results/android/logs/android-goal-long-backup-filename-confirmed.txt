@@ -1,0 +1,3 @@
+QA AVD 840px width at 420dpi, Android font_scale=2.0
+App exposed complete filename from the actual system picker; restore was not invoked.
+Restored isolated AVD screen size and system font scale

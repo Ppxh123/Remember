@@ -1,0 +1,693 @@
+{
+  "tabs": [
+    [
+      "dates",
+      "日期",
+      "calendar"
+    ],
+    [
+      "items",
+      "物品",
+      "box"
+    ],
+    [
+      "vault",
+      "保险箱",
+      "lock"
+    ],
+    [
+      "settings",
+      "设置",
+      "settings"
+    ]
+  ],
+  "routes": [
+    "dateDetail",
+    "dateForm",
+    "itemDetail",
+    "itemForm",
+    "credentialDetail",
+    "credentialForm",
+    "backup",
+    "export",
+    "restore",
+    "share",
+    "about",
+    "security",
+    "launch"
+  ],
+  "checkpoints": [
+    {
+      "label": "date-home",
+      "tab": "dates",
+      "route": "home",
+      "sheet": false,
+      "header": "日期",
+      "actions": [
+        "dateSearch",
+        "newDate",
+        "dateDetail",
+        "dateFilter",
+        "dragMode",
+        "dateSort",
+        "pastToggle"
+      ]
+    },
+    {
+      "label": "date-search",
+      "tab": "dates",
+      "route": "home",
+      "sheet": false,
+      "header": "日期",
+      "actions": [
+        "dateSearch",
+        "newDate",
+        "dateDetail",
+        "dateFilter",
+        "dragMode",
+        "dateSort",
+        "pastToggle"
+      ]
+    },
+    {
+      "label": "date-sort",
+      "tab": "dates",
+      "route": "home",
+      "sheet": true,
+      "header": "日期",
+      "actions": [
+        "dateSearch",
+        "newDate",
+        "dateDetail",
+        "dateFilter",
+        "dragMode",
+        "dateSort",
+        "pastToggle",
+        "closeSheet",
+        "choice"
+      ]
+    },
+    {
+      "label": "date-past-expanded",
+      "tab": "dates",
+      "route": "home",
+      "sheet": false,
+      "header": "日期",
+      "actions": [
+        "dateSearch",
+        "newDate",
+        "dateDetail",
+        "dateFilter",
+        "dragMode",
+        "dateSort",
+        "pastToggle"
+      ]
+    },
+    {
+      "label": "date-pins",
+      "tab": "dates",
+      "route": "home",
+      "sheet": false,
+      "header": "日期",
+      "actions": [
+        "dateSearch",
+        "newDate",
+        "dateDetail",
+        "dateFilter",
+        "dragMode",
+        "dateSort",
+        "pastToggle"
+      ]
+    },
+    {
+      "label": "date-detail",
+      "tab": "dates",
+      "route": "dateDetail",
+      "sheet": false,
+      "header": "日期详情编辑",
+      "actions": [
+        "back",
+        "editDate",
+        "pinToggle",
+        "remindDate",
+        "shareDate",
+        "noop",
+        "deleteDate"
+      ]
+    },
+    {
+      "label": "date-reminder",
+      "tab": "dates",
+      "route": "dateDetail",
+      "sheet": true,
+      "header": "日期详情编辑",
+      "actions": [
+        "back",
+        "editDate",
+        "pinToggle",
+        "remindDate",
+        "shareDate",
+        "noop",
+        "deleteDate",
+        "closeSheet",
+        "remDone",
+        "remPreset"
+      ]
+    },
+    {
+      "label": "date-share",
+      "tab": "dates",
+      "route": "share",
+      "sheet": false,
+      "header": "分享卡片",
+      "actions": [
+        "back",
+        "resetShare",
+        "shareBg",
+        "shareImage",
+        "shareNative",
+        "saveImage"
+      ]
+    },
+    {
+      "label": "date-share-dark",
+      "tab": "dates",
+      "route": "share",
+      "sheet": false,
+      "header": "分享卡片",
+      "actions": [
+        "back",
+        "resetShare",
+        "shareBg",
+        "shareImage",
+        "shareNative",
+        "saveImage"
+      ]
+    },
+    {
+      "label": "date-edit",
+      "tab": "dates",
+      "route": "dateForm",
+      "sheet": false,
+      "header": "取消编辑日期保存",
+      "actions": [
+        "back",
+        "saveDate",
+        "dateType",
+        "draftCalendar",
+        "draftDate",
+        "remindDraft"
+      ]
+    },
+    {
+      "label": "date-calendar-type",
+      "tab": "dates",
+      "route": "dateForm",
+      "sheet": true,
+      "header": "取消编辑日期保存",
+      "actions": [
+        "back",
+        "saveDate",
+        "dateType",
+        "draftCalendar",
+        "draftDate",
+        "remindDraft",
+        "closeSheet",
+        "choice"
+      ]
+    },
+    {
+      "label": "gregorian-calendar",
+      "tab": "dates",
+      "route": "dateForm",
+      "sheet": true,
+      "header": "取消编辑日期保存",
+      "actions": [
+        "back",
+        "saveDate",
+        "dateType",
+        "draftCalendar",
+        "draftDate",
+        "remindDraft",
+        "closeSheet",
+        "pickerDone",
+        "pickerMode",
+        "prevMonth",
+        "nextMonth",
+        "calDay",
+        "calToday"
+      ]
+    },
+    {
+      "label": "gregorian-wheel",
+      "tab": "dates",
+      "route": "dateForm",
+      "sheet": true,
+      "header": "取消编辑日期保存",
+      "actions": [
+        "back",
+        "saveDate",
+        "dateType",
+        "draftCalendar",
+        "draftDate",
+        "remindDraft",
+        "closeSheet",
+        "pickerDone",
+        "pickerMode",
+        "wheelValue"
+      ]
+    },
+    {
+      "label": "date-create",
+      "tab": "dates",
+      "route": "dateForm",
+      "sheet": false,
+      "header": "取消新建日期保存",
+      "actions": [
+        "back",
+        "saveDate",
+        "dateType",
+        "draftDate",
+        "remindDraft"
+      ]
+    },
+    {
+      "label": "birthday-create",
+      "tab": "dates",
+      "route": "dateForm",
+      "sheet": false,
+      "header": "取消新建日期保存",
+      "actions": [
+        "back",
+        "saveDate",
+        "dateType",
+        "draftCalendar",
+        "draftDate",
+        "remindDraft"
+      ]
+    },
+    {
+      "label": "items-grid",
+      "tab": "items",
+      "route": "home",
+      "sheet": false,
+      "header": "物品",
+      "actions": [
+        "newItem",
+        "itemFilter",
+        "layout",
+        "itemDetail"
+      ]
+    },
+    {
+      "label": "items-list",
+      "tab": "items",
+      "route": "home",
+      "sheet": false,
+      "header": "物品",
+      "actions": [
+        "newItem",
+        "itemFilter",
+        "layout",
+        "itemDetail"
+      ]
+    },
+    {
+      "label": "item-detail",
+      "tab": "items",
+      "route": "itemDetail",
+      "sheet": false,
+      "header": "物品详情编辑",
+      "actions": [
+        "back",
+        "editItem",
+        "photoZoom",
+        "prevPhoto",
+        "nextPhoto",
+        "photoIndex",
+        "noop",
+        "expiryItem",
+        "needExpiry",
+        "deleteItem"
+      ]
+    },
+    {
+      "label": "item-photo-zoom",
+      "tab": "items",
+      "route": "itemDetail",
+      "sheet": false,
+      "header": "物品详情编辑",
+      "actions": [
+        "back",
+        "editItem",
+        "photoZoom",
+        "prevPhoto",
+        "nextPhoto",
+        "photoIndex",
+        "noop",
+        "expiryItem",
+        "needExpiry",
+        "deleteItem"
+      ]
+    },
+    {
+      "label": "expiry-direct",
+      "tab": "items",
+      "route": "itemDetail",
+      "sheet": true,
+      "header": "物品详情编辑",
+      "actions": [
+        "back",
+        "editItem",
+        "photoZoom",
+        "prevPhoto",
+        "nextPhoto",
+        "photoIndex",
+        "noop",
+        "expiryItem",
+        "needExpiry",
+        "deleteItem",
+        "closeSheet",
+        "expiryDone",
+        "expiryMode"
+      ]
+    },
+    {
+      "label": "expiry-calculated",
+      "tab": "items",
+      "route": "itemDetail",
+      "sheet": true,
+      "header": "物品详情编辑",
+      "actions": [
+        "back",
+        "editItem",
+        "photoZoom",
+        "prevPhoto",
+        "nextPhoto",
+        "photoIndex",
+        "noop",
+        "expiryItem",
+        "needExpiry",
+        "deleteItem",
+        "closeSheet",
+        "expiryDone",
+        "expiryMode"
+      ]
+    },
+    {
+      "label": "item-create",
+      "tab": "items",
+      "route": "itemForm",
+      "sheet": false,
+      "header": "取消新建物品保存",
+      "actions": [
+        "back",
+        "saveItem",
+        "photoSource",
+        "purchaseDraft",
+        "expiryDraft"
+      ]
+    },
+    {
+      "label": "photo-source",
+      "tab": "items",
+      "route": "itemForm",
+      "sheet": true,
+      "header": "取消新建物品保存",
+      "actions": [
+        "back",
+        "saveItem",
+        "photoSource",
+        "purchaseDraft",
+        "expiryDraft",
+        "closeSheet",
+        "choice"
+      ]
+    },
+    {
+      "label": "vault-locked",
+      "tab": "vault",
+      "route": "home",
+      "sheet": false,
+      "header": "保险箱",
+      "actions": [
+        "unlock"
+      ]
+    },
+    {
+      "label": "vault-auth-simulation",
+      "tab": "vault",
+      "route": "home",
+      "sheet": true,
+      "header": "保险箱",
+      "actions": [
+        "unlock",
+        "closeSheet",
+        "authSuccess",
+        "authFail"
+      ]
+    },
+    {
+      "label": "vault-unlocked",
+      "tab": "vault",
+      "route": "home",
+      "sheet": false,
+      "header": "保险箱",
+      "actions": [
+        "lock",
+        "newCredential",
+        "credentialDetail"
+      ]
+    },
+    {
+      "label": "credential-detail",
+      "tab": "vault",
+      "route": "credentialDetail",
+      "sheet": false,
+      "header": "凭据详情编辑",
+      "actions": [
+        "back",
+        "editCredential",
+        "copyAccount",
+        "reveal",
+        "copyPassword",
+        "deleteCredential"
+      ]
+    },
+    {
+      "label": "credential-edit",
+      "tab": "vault",
+      "route": "credentialForm",
+      "sheet": false,
+      "header": "取消编辑凭据保存",
+      "actions": [
+        "back",
+        "saveCredential"
+      ]
+    },
+    {
+      "label": "credential-create",
+      "tab": "vault",
+      "route": "credentialForm",
+      "sheet": false,
+      "header": "取消添加凭据保存",
+      "actions": [
+        "back",
+        "saveCredential"
+      ]
+    },
+    {
+      "label": "settings",
+      "tab": "settings",
+      "route": "home",
+      "sheet": false,
+      "header": "设置",
+      "actions": [
+        "appearance",
+        "zone",
+        "warning",
+        "backup",
+        "security",
+        "about",
+        "launch",
+        "demo"
+      ]
+    },
+    {
+      "label": "appearance",
+      "tab": "settings",
+      "route": "home",
+      "sheet": true,
+      "header": "设置",
+      "actions": [
+        "appearance",
+        "zone",
+        "warning",
+        "backup",
+        "security",
+        "about",
+        "launch",
+        "demo",
+        "closeSheet",
+        "choice"
+      ]
+    },
+    {
+      "label": "settings-dark",
+      "tab": "settings",
+      "route": "home",
+      "sheet": false,
+      "header": "设置",
+      "actions": [
+        "appearance",
+        "zone",
+        "warning",
+        "backup",
+        "security",
+        "about",
+        "launch",
+        "demo"
+      ]
+    },
+    {
+      "label": "expiry-warning",
+      "tab": "settings",
+      "route": "home",
+      "sheet": true,
+      "header": "设置",
+      "actions": [
+        "appearance",
+        "zone",
+        "warning",
+        "backup",
+        "security",
+        "about",
+        "launch",
+        "demo",
+        "closeSheet",
+        "warnDone"
+      ]
+    },
+    {
+      "label": "time-zone",
+      "tab": "settings",
+      "route": "home",
+      "sheet": true,
+      "header": "设置",
+      "actions": [
+        "appearance",
+        "zone",
+        "warning",
+        "backup",
+        "security",
+        "about",
+        "launch",
+        "demo",
+        "closeSheet",
+        "choice"
+      ]
+    },
+    {
+      "label": "security",
+      "tab": "settings",
+      "route": "security",
+      "sheet": false,
+      "header": "设备身份保护",
+      "actions": [
+        "back"
+      ]
+    },
+    {
+      "label": "about",
+      "tab": "settings",
+      "route": "about",
+      "sheet": false,
+      "header": "关于莫忘",
+      "actions": [
+        "back"
+      ]
+    },
+    {
+      "label": "launch",
+      "tab": "settings",
+      "route": "launch",
+      "sheet": false,
+      "header": "",
+      "actions": [
+        "back"
+      ]
+    },
+    {
+      "label": "backup-home",
+      "tab": "settings",
+      "route": "backup",
+      "sheet": false,
+      "header": "备份与恢复",
+      "actions": [
+        "back",
+        "export",
+        "restore"
+      ]
+    },
+    {
+      "label": "backup-export",
+      "tab": "settings",
+      "route": "export",
+      "sheet": false,
+      "header": "导出加密备份",
+      "actions": [
+        "back",
+        "exportSubmit"
+      ]
+    },
+    {
+      "label": "backup-restore",
+      "tab": "settings",
+      "route": "restore",
+      "sheet": false,
+      "header": "从备份恢复",
+      "actions": [
+        "back",
+        "selectBackup",
+        "demoBackup",
+        "restoreSubmit"
+      ]
+    },
+    {
+      "label": "dates-empty",
+      "tab": "dates",
+      "route": "home",
+      "sheet": false,
+      "header": "日期",
+      "actions": [
+        "dateSearch",
+        "newDate",
+        "dateFilter",
+        "dateSort"
+      ]
+    },
+    {
+      "label": "items-empty",
+      "tab": "items",
+      "route": "home",
+      "sheet": false,
+      "header": "物品",
+      "actions": [
+        "newItem",
+        "itemFilter",
+        "layout"
+      ]
+    },
+    {
+      "label": "vault-empty",
+      "tab": "vault",
+      "route": "home",
+      "sheet": false,
+      "header": "保险箱",
+      "actions": [
+        "lock",
+        "newCredential"
+      ]
+    }
+  ]
+}

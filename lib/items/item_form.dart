@@ -1,8 +1,10 @@
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
+import '../app/remember_ui.dart';
+import '../dates/date_picker_sheet.dart';
 import 'item_entries.dart';
 import 'item_expiry.dart';
 import 'item_expiry_dialog.dart';
@@ -13,11 +15,15 @@ class ItemForm extends StatefulWidget {
     required this.today,
     required this.entries,
     required this.pickPhotos,
+    this.initial,
+    this.update,
     super.key,
   });
 
   final DateTime today;
   final ItemEntries entries;
+  final ItemDraft? initial;
+  final Future<void> Function(ItemDraft)? update;
   final PickItemPhotos pickPhotos;
 
   @override
@@ -26,10 +32,10 @@ class ItemForm extends StatefulWidget {
 
 class _ItemFormState extends State<ItemForm> {
   final _form = GlobalKey<FormState>();
-  final _name = TextEditingController();
-  final _photos = <Uint8List>[];
-  DateTime? _purchasedOn;
-  ItemExpiry? _expiry;
+  late final _name = TextEditingController(text: widget.initial?.name);
+  late final _photos = [...?widget.initial?.photos];
+  late DateTime? _purchasedOn = widget.initial?.purchasedOn;
+  late ItemExpiry? _expiry = widget.initial?.expiry;
   bool _busy = true;
   String? _error;
 
@@ -58,12 +64,10 @@ class _ItemFormState extends State<ItemForm> {
 
   Future<void> _choosePurchaseDate() async {
     FocusScope.of(context).unfocus();
-    final date = await showDatePicker(
-      context: context,
+    final date = await pickGregorianDate(
+      context,
       initialDate: _purchasedOn ?? widget.today,
-      firstDate: DateTime(1),
-      lastDate: DateTime(9999, 12, 31),
-      currentDate: widget.today,
+      today: widget.today,
     );
     if (mounted && date != null) {
       setState(
@@ -82,8 +86,16 @@ class _ItemFormState extends State<ItemForm> {
     try {
       final photos = await widget.pickPhotos(source);
       if (mounted) setState(() => _photos.addAll(photos));
-    } catch (_) {
-      if (mounted) setState(() => _error = '无法读取照片，请重试');
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _error = switch (error) {
+            PlatformException(code: 'camera_access_denied') => '请允许相机权限后重试',
+            PlatformException(code: 'no_available_camera') => '相机不可用，可从相册选择照片',
+            _ => '无法读取照片，请重试',
+          };
+        });
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -91,10 +103,10 @@ class _ItemFormState extends State<ItemForm> {
 
   Future<void> _chooseExpiry() async {
     FocusScope.of(context).unfocus();
-    final selected = await showDialog<ExpiryEdit>(
-      context: context,
-      builder: (_) =>
-          ItemExpiryDialog(today: widget.today, initialExpiry: _expiry),
+    final selected = await pickItemExpiry(
+      context,
+      today: widget.today,
+      initial: _expiry,
     );
     if (mounted && selected != null) setState(() => _expiry = selected.expiry);
   }
@@ -106,15 +118,17 @@ class _ItemFormState extends State<ItemForm> {
       _error = null;
     });
     try {
-      await widget.entries.addItem(
-        ItemDraft(
-          name: _name.text.trim(),
-          purchasedOn: _purchasedOn,
-          expiry: _expiry,
-          photos: List.of(_photos),
-        ),
+      final draft = ItemDraft(
+        name: _name.text.trim(),
+        purchasedOn: _purchasedOn,
+        expiry: _expiry,
+        photos: List.of(_photos),
       );
-      if (mounted) Navigator.of(context).pop(true);
+      await (widget.update ?? widget.entries.addItem)(draft);
+      if (mounted) {
+        HapticFeedback.lightImpact();
+        Navigator.of(context).pop(draft);
+      }
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -125,142 +139,190 @@ class _ItemFormState extends State<ItemForm> {
     }
   }
 
+  Future<void> _choosePhotoSource() async {
+    final source = await showChoices(
+      context,
+      title: '添加照片',
+      options: const {
+        ItemPhotoSource.camera: '拍照',
+        ItemPhotoSource.gallery: '从相册选择',
+      },
+    );
+    if (source != null && mounted) await _pick(source);
+  }
+
   @override
   Widget build(BuildContext context) {
     final locale = MaterialLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     return PopScope(
       canPop: !_busy,
       child: Scaffold(
-        appBar: AppBar(title: const Text('添加物品')),
+        appBar: AppBar(
+          automaticallyImplyLeading: false,
+          leadingWidth: 70,
+          leading: RememberPress.button(
+            TextButton(
+              onPressed: _busy ? null : () => Navigator.maybePop(context),
+              child: const Text('取消'),
+            ),
+          ),
+          title: Text(widget.initial == null ? '新建物品' : '编辑物品'),
+          actions: [
+            RememberPress.button(
+              TextButton(
+                onPressed: _busy ? null : _save,
+                child: const Text('保存物品'),
+              ),
+            ),
+          ],
+        ),
         body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 620),
-              child: Form(
-                key: _form,
-                child: ListView(
-                  padding: const EdgeInsets.all(20),
-                  children: [
-                    TextFormField(
-                      controller: _name,
-                      enabled: !_busy,
-                      decoration: const InputDecoration(
-                        labelText: '物品名称',
-                        border: OutlineInputBorder(),
+          top: false,
+          child: PageWidth(
+            child: Form(
+              key: _form,
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  CustomPaint(
+                    foregroundPainter: _PhotoBorder(colors.outlineVariant),
+                    child: Material(
+                      color: colors.surfaceContainer,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(22),
                       ),
-                      validator: (text) => text == null || text.trim().isEmpty
-                          ? '请输入物品名称'
-                          : null,
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: _busy ? null : _choosePhotoSource,
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Column(
+                            children: [
+                              const Icon(Icons.photo_camera_outlined, size: 30),
+                              const SizedBox(height: 8),
+                              Text('添加照片', style: theme.textTheme.titleMedium),
+                              const SizedBox(height: 4),
+                              Text(
+                                '拍照或从相册选择 · 选填',
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ),
+                  ),
+                  if (_photos.isNotEmpty) ...[
                     const SizedBox(height: 12),
-                    ListTile(
-                      leading: const Icon(Icons.event_outlined),
-                      title: const Text('购入日期'),
-                      subtitle: Text(
-                        _purchasedOn == null
-                            ? '选填'
-                            : locale.formatFullDate(_purchasedOn!),
-                      ),
-                      onTap: _busy ? null : _choosePurchaseDate,
-                      trailing: _purchasedOn == null
-                          ? const Icon(Icons.chevron_right)
-                          : IconButton(
-                              tooltip: '清除购入日期',
-                              onPressed: _busy
-                                  ? null
-                                  : () => setState(() => _purchasedOn = null),
-                              icon: const Icon(Icons.close),
-                            ),
-                    ),
-                    const SizedBox(height: 16),
-                    ListTile(
-                      leading: const Icon(Icons.event_available_outlined),
-                      title: const Text('设置到期日'),
-                      subtitle: Text(
-                        _expiry == null ? '选填' : expiryLabel(context, _expiry!),
-                      ),
-                      onTap: _busy ? null : _chooseExpiry,
-                    ),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        OutlinedButton.icon(
-                          onPressed: _busy
-                              ? null
-                              : () => _pick(ItemPhotoSource.camera),
-                          icon: const Icon(Icons.photo_camera_outlined),
-                          label: const Text('拍照'),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: _busy
-                              ? null
-                              : () => _pick(ItemPhotoSource.gallery),
-                          icon: const Icon(Icons.photo_library_outlined),
-                          label: const Text('从相册选择'),
-                        ),
-                      ],
-                    ),
-                    if (_photos.isNotEmpty) ...[
-                      const SizedBox(height: 12),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (var index = 0; index < _photos.length; index++)
-                            Stack(
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: Image.memory(
-                                    _photos[index],
-                                    width: 96,
-                                    height: 96,
-                                    cacheWidth: 192,
-                                    fit: BoxFit.cover,
-                                    semanticLabel: '照片 ${index + 1}',
-                                    errorBuilder: (_, _, _) => const SizedBox(
-                                      width: 96,
-                                      height: 96,
-                                      child: Icon(Icons.broken_image_outlined),
-                                    ),
-                                  ),
+                    SizedBox(
+                      height: 96,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: _photos.length,
+                        separatorBuilder: (_, _) => const SizedBox(width: 8),
+                        itemBuilder: (context, index) => Stack(
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: Image.memory(
+                                _photos[index],
+                                width: 96,
+                                height: 96,
+                                cacheWidth: 192,
+                                fit: BoxFit.cover,
+                                semanticLabel: '照片 ${index + 1}',
+                                errorBuilder: (_, _, _) => const SizedBox(
+                                  width: 96,
+                                  height: 96,
+                                  child: Icon(Icons.broken_image_outlined),
                                 ),
-                                Positioned(
-                                  top: 0,
-                                  right: 0,
-                                  child: IconButton.filledTonal(
-                                    tooltip: '移除照片 ${index + 1}',
-                                    onPressed: _busy
-                                        ? null
-                                        : () => setState(
-                                            () => _photos.removeAt(index),
-                                          ),
-                                    icon: const Icon(Icons.close, size: 16),
-                                    visualDensity: VisualDensity.compact,
-                                  ),
-                                ),
-                              ],
+                              ),
                             ),
-                        ],
-                      ),
-                    ],
-                    if (_error case final message?) ...[
-                      const SizedBox(height: 12),
-                      Text(
-                        message,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
+                            Positioned(
+                              top: 0,
+                              right: 0,
+                              width: 48,
+                              height: 48,
+                              child: IconButton.filledTonal(
+                                tooltip: '移除照片 ${index + 1}',
+                                style: IconButton.styleFrom(
+                                  padding: EdgeInsets.zero,
+                                ),
+                                onPressed: _busy
+                                    ? null
+                                    : () => setState(
+                                        () => _photos.removeAt(index),
+                                      ),
+                                icon: const Icon(Icons.close, size: 16),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                    ],
-                    const SizedBox(height: 20),
-                    FilledButton(
-                      onPressed: _busy ? null : _save,
-                      child: const Text('保存物品'),
                     ),
                   ],
-                ),
+
+                  const SizedBox(height: 16),
+                  SurfaceGroup(
+                    children: [
+                      RememberNameField(
+                        controller: _name,
+                        enabled: !_busy,
+                        hint: '输入物品名称',
+                        validator: (text) => text == null || text.trim().isEmpty
+                            ? '请输入物品名称'
+                            : null,
+                      ),
+                      const Divider(indent: 16, endIndent: 16),
+                      ListTile(
+                        title: const Text('购入日期'),
+                        subtitle: Text(
+                          _purchasedOn == null
+                              ? '未设置'
+                              : locale.formatFullDate(_purchasedOn!),
+                        ),
+                        onTap: _busy ? null : _choosePurchaseDate,
+                        trailing: _purchasedOn == null
+                            ? const Icon(Icons.chevron_right, size: 18)
+                            : IconButton(
+                                tooltip: '清除购入日期',
+                                onPressed: _busy
+                                    ? null
+                                    : () => setState(() => _purchasedOn = null),
+                                icon: const Icon(Icons.close),
+                              ),
+                      ),
+                      const Divider(indent: 16, endIndent: 16),
+                      ListTile(
+                        title: const Text('设置到期日'),
+                        subtitle: Text(
+                          _expiry == null
+                              ? '未设置'
+                              : expiryLabel(context, _expiry!),
+                        ),
+                        trailing: const Icon(Icons.chevron_right, size: 18),
+                        onTap: _busy ? null : _chooseExpiry,
+                      ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(
+                      '仅名称必填，照片和日期均可选填。',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                  if (_error case final message?)
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        message,
+                        style: TextStyle(color: colors.error),
+                      ),
+                    ),
+                ],
               ),
             ),
           ),
@@ -268,4 +330,37 @@ class _ItemFormState extends State<ItemForm> {
       ),
     );
   }
+}
+
+class _PhotoBorder extends CustomPainter {
+  const _PhotoBorder(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final metrics =
+        (Path()..addRRect(
+              RRect.fromRectAndRadius(
+                (Offset.zero & size).deflate(.5),
+                const Radius.circular(22),
+              ),
+            ))
+            .computeMetrics();
+    final stroke = Paint()
+      ..color = color
+      ..strokeWidth = 1
+      ..style = PaintingStyle.stroke;
+    for (final path in metrics) {
+      for (double start = 0; start < path.length; start += 8) {
+        canvas.drawPath(
+          path.extractPath(start, (start + 4).clamp(0, path.length)),
+          stroke,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PhotoBorder oldDelegate) => oldDelegate.color != color;
 }

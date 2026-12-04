@@ -1,0 +1,8 @@
+Normal entry built with flutter build apk --debug --no-pub.
+Android API 36, RememberVaultQA36 (emulator-5564). adb install -r succeeded.
+Version name 0.1.0, version code 1, minSdk 24, targetSdk 36.
+SHA-256 41c9033fe34bd4ae0337bd7336843628b722c9a29f971c29e3e380734a9beca6.
+The workspace APK matched the installed base APK pulled with adb after installation.
+Cold launch via io.github.ppxh123.remember/.MainActivity succeeded.
+The updated vault screen opened the real Android credential prompt. Android Back canceled it, restoring the selected Vault tab, the locked state, and an accessible Verify Identity button.
+Returned to the Dates tab. Normal entry APK retained at build/app/outputs/flutter-apk/app-debug.apk.

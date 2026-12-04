@@ -1,0 +1,8 @@
+Android API 36 temporary AVD RememberReducedAuthQA36 (emulator-5566). A temporary Android user had fresh app data and a fixture PIN. Existing RememberVaultQA36 (emulator-5564) was not used for this credential configuration.
+Normal-entry APK 0.1.0+1 installed. Host SHA-256 and the hash of the installed base APK matched 9fb27d0e78fd7878066fa0903a7ed82084b93eb18cfb6183fac01a2867228708.
+Android global transition_animation_scale=0. Opened the Vault from the normal Android activity of the temporary user, waited for the Android BiometricPrompt window, and entered the fixture PIN in the SystemUI interface.
+Real Android SystemUI PIN prompt visible with system transition_animation_scale=0.
+Real Android credential succeeded and the normal-entry app opened the unlocked empty vault.
+Manual lock restored the locked vault after successful system authentication.
+Prior actual cancellation and retry with transition_animation_scale=0 are in android-goal-vault-reduced-native-auth.txt. Flutter route, sheet, filter, theme, carousel and draft checks remain in their own logs.
+Temporary AVD and fixture secret were removed. Original API 36 QA emulator remained available with transition_animation_scale=1.0.

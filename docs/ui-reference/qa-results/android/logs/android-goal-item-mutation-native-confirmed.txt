@@ -1,0 +1,61 @@
+Prior notification grant: False
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             14.8s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,767ms
+I/pxh123.remember(16571): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+I/Choreographer(16571): Skipped 128 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl(16571): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@29de6e6, of which baseContext=android.app.ContextImpl@ee14bc3
+D/FlutterJNI(16571): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:55215/_NUbrFlFqbQ=/
+VMServiceFlutterDriver: Isolate found with number: 1216563341705503
+VMServiceFlutterDriver: Isolate 1216563341705503 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (16571): 00:00 +0: 物品删除与新增过渡，确认后清理照片和提醒
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller(16571): Installing profile for io.github.ppxh123.remember
+D/InsetsController(16571): hide(ime(), fromIme=false)
+I/ImeTracker(16571): io.github.ppxh123.remember:5880c1b0: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember(16571): AssetManager2(0x7a7316480918) locale list changing from [] to [en-US]
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/flutter (16571): QA_ITEM_MUTATION_RECORD_READY speed=1.0
+W/WindowOnBackDispatcher(16571): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@7bd3306
+I/ImeTracker(16571): io.github.ppxh123.remember:e4bdcffd: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(16571): show(ime(), fromIme=false)
+D/InsetsController(16571): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker(16571): io.github.ppxh123.remember:54223f2e: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(16571): show(ime(), fromIme=false)
+I/ImeTracker(16571): io.github.ppxh123.remember:54223f2e: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor(16571): The input method toggled cursor monitoring on
+I/ImeTracker(16571): io.github.ppxh123.remember:7104db43: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController(16571): hide(ime(), fromIme=false)
+D/InsetsController(16571): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter(16571): Compat change id reported: 395521150; UID 10216; state: ENABLED
+W/WindowOnBackDispatcher(16571): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@7bd3306
+I/pxh123.remember(16571): NativeAlloc concurrent mark compact GC freed 3222KB AllocSpace bytes, 16(444KB) LOS objects, 49% free, 2680KB/5361KB, paused 167us,36.103ms total 294.321ms
+W/WindowOnBackDispatcher(16571): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@f13ef99
+I/ImeTracker(16571): system_server:14d1a942: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/flutter (16571): QA_ITEM_MUTATION deleteOpacity=null insertOpacity=null; cancel retained item/photo/rule; delete cleared item/photo/rule/delivery; native=true; speed=1.0
+I/flutter (16571): 00:15 +1: (tearDownAll)
+All tests passed.
+Leaving the application running.
+I/flutter (16571): 00:15 +2: All tests passed!
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]

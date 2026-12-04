@@ -1,0 +1,15 @@
+Normal entry APK SHA-256 B0642F4487D1215983FCA399FF6C4D22936289B9E467CF3FD146DDE241E0EA56. Production source unchanged by shell checks.
+Performing Streamed Install
+Success
+/data/app/~~6HC43b73NW6LvTmqqydrOg==/io.github.ppxh123.remember-clTXq6r5D8A5oG3x_kNlyQ==/base.apk: 1 file pulled, 0 skipped. 35.7 MB/s (224999806 bytes in 6.013s)
+Installed SHA-256 B0642F4487D1215983FCA399FF6C4D22936289B9E467CF3FD146DDE241E0EA56
+Starting: Intent { cmp=io.github.ppxh123.remember/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: io.github.ppxh123.remember/.MainActivity
+TotalTime: 5544
+WaitTime: 5546
+Complete
+    topResumedActivity=ActivityRecord{184564816 u0 io.github.ppxh123.remember/.MainActivity t59}
+Physical size: 1080x2400
+1.0

@@ -62,6 +62,14 @@ void main() {
     );
     final calculated = items.singleWhere((item) => item.name == '推算到期物品');
     final direct = items.singleWhere((item) => item.name == '直填到期物品');
+    Future<void> expectSchedule(String title, DateTime? expected) async {
+      var actual = await _scheduled(plugin, tag, title);
+      for (var i = 0; i < 40 && actual != expected; i++) {
+        await tester.pump(const Duration(milliseconds: 75));
+        actual = await _scheduled(plugin, tag, title);
+      }
+      expect(actual, expected, reason: '应用应主动更新 $title 的系统通知');
+    }
 
     try {
       await tester.pumpWidget(
@@ -120,27 +128,29 @@ void main() {
       await tester.tap(find.text('到期日'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('27'));
-      await tester.tap(find.text('确定'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('完成'));
+      await tester.pumpAndSettle();
+      expect(find.text('2030年2月27日星期三'), findsOneWidget);
       await tester.tap(find.text('确认到期日'));
       await tester.pumpAndSettle();
-      expect(
-        await _scheduled(plugin, tag, directTitle),
-        DateTime.utc(2030, 2, 27, 1),
-      );
+      await expectSchedule(directTitle, DateTime.utc(2030, 2, 27, 1));
       await _leaveDetails(tester);
 
-      await tester.tap(find.byTooltip('设置'));
+      await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('跟随手机时区'));
+      await tester.tap(find.text('应用时区'));
       await tester.pumpAndSettle();
-      await reminders.synchronize();
-      expect(
-        await _scheduled(plugin, tag, directTitle),
+      await tester.tap(find.text('跟随手机时区').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(NavigationDestination, '物品'));
+      await tester.pumpAndSettle();
+      await expectSchedule(
+        directTitle,
         await deviceInstantAt(DateTime.utc(2030, 2, 27), 9, 0),
       );
-      expect(
-        await _scheduled(plugin, tag, calculatedTitle),
+      await expectSchedule(
+        calculatedTitle,
         await deviceInstantAt(DateTime.utc(2030, 2, 27), 11, 0),
       );
 
@@ -155,7 +165,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('清除到期日'));
       await tester.pumpAndSettle();
-      expect(await _scheduled(plugin, tag, calculatedTitle), isNull);
+      await expectSchedule(calculatedTitle, null);
       expect(await db.readReminders(), isEmpty);
       expect(find.text('设置到期提醒'), findsNothing);
     } finally {
@@ -175,15 +185,17 @@ Future<void> _open(WidgetTester tester, String title) async {
 Future<void> _leaveDetails(WidgetTester tester) async {
   await tester.binding.handlePopRoute();
   await tester.pumpAndSettle();
-  expect(find.text('物品记录'), findsOneWidget);
+  expect(find.widgetWithText(NavigationDestination, '物品'), findsOneWidget);
 }
 
 Future<void> _toggle(WidgetTester tester) async {
   await tester.tap(find.text('设置到期提醒'));
   await tester.pumpAndSettle();
-  await tester.tap(find.widgetWithText(SwitchListTile, '启用提醒'));
+  await tester.tap(find.text('启用提醒'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('保存提醒'));
+  await tester.tap(
+    find.descendant(of: find.byType(BottomSheet), matching: find.text('完成')),
+  );
   await tester.pumpAndSettle();
 }
 

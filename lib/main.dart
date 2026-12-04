@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import 'app/remember_app.dart';
+import 'app/ui_preferences.dart';
 import 'backup/backup_exporter.dart';
 import 'backup/backup_importer.dart';
 import 'backup/backup_snapshot.dart';
@@ -10,14 +13,24 @@ import 'reminders/reminders.dart';
 import 'storage/remember_database.dart';
 import 'vault/credential_vault.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   const database = RememberDatabase();
   const vault = CredentialVault(database);
+  var preferences = const UiPreferences();
+  try {
+    preferences = UiPreferences.fromValues(await database.readUiPreferences());
+  } catch (error) {
+    debugPrint('Unable to load UI preferences: $error');
+  }
   runApp(
     MainApp(
+      initialPreferences: preferences,
+      savePreferences: (value) => database.writeUiPreferences(value.values),
       dateEntries: database,
       items: database,
       vault: vault,
+      autoUnlockVault: Platform.isAndroid,
       backupExporter: BackupExporter(
         source: BackupSource(database.databaseName),
         vault: vault,

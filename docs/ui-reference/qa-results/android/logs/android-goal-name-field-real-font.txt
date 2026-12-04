@@ -1,0 +1,6 @@
+Physical density: 420
+Physical size: 1080x2400
+Override size: 840x1840
+Android font_scale 2.0
+Starting: Intent { cmp=io.github.ppxh123.remember/.MainActivity }
+Restored isolated AVD screen size and system font scale

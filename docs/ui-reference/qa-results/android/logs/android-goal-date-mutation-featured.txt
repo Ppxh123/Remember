@@ -1,0 +1,76 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             14.9s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,918ms
+D/FlutterJNI(14367): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:63258/hVWHHWgeMII=/
+VMServiceFlutterDriver: Isolate found with number: 3066590713492351
+VMServiceFlutterDriver: Isolate 3066590713492351 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (14367): 00:00 +0: M09 首次插入和删除最后一条日期保留过渡
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller(14367): Installing profile for io.github.ppxh123.remember
+I/Choreographer(14367): Skipped 60 frames!  The application may be doing too much work on its main thread.
+I/HWUI    (14367): Davey! duration=1243ms; Flags=1, FrameTimelineVsyncId=630290, IntendedVsync=29757501988415, Vsync=29758501988375, InputEventId=0, HandleInputStart=29758508681234, AnimationStart=29758508682629, PerformTraversalsStart=29758508683114, DrawStart=29758513388146, FrameDeadline=29757518655081, FrameStartTime=29758503273800, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=29758514194470, SyncStart=29758515321793, IssueDrawCommandsStart=29758515711972, SwapBuffers=29758545821384, FrameCompleted=29758746155229, DequeueBufferDuration=628151, QueueBufferDuration=1432229, GpuCompleted=29758745391957, SwapBuffersCompleted=29758746155229, DisplayPresentTime=0, CommandSubmissionCompleted=29758545821384, 
+D/InsetsController(14367): hide(ime(), fromIme=false)
+I/ImeTracker(14367): io.github.ppxh123.remember:f278d3e6: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember(14367): AssetManager2(0x7a7316483e38) locale list changing from [] to [en-US]
+I/pxh123.remember(14367): AssetManager2(0x7a731648cad8) locale list changing from [] to [en-US]
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+E/flutter (14367): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+I/ImeTracker(14367): io.github.ppxh123.remember:71613b38: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(14367): show(ime(), fromIme=false)
+D/InsetsController(14367): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker(14367): io.github.ppxh123.remember:b2cc240e: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(14367): show(ime(), fromIme=false)
+I/ImeTracker(14367): io.github.ppxh123.remember:b2cc240e: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor(14367): The input method toggled cursor monitoring on
+I/ImeTracker(14367): io.github.ppxh123.remember:8eb7a10f: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController(14367): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher(14367): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@dbebdc7
+D/InsetsController(14367): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker(14367): io.github.ppxh123.remember:71613b38: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+D/CompatChangeReporter(14367): Compat change id reported: 395521150; UID 10216; state: ENABLED
+W/InteractionJankMonitor(14367): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.ppxh123.remember
+D/FlutterJNI(14367): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher(14367): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@387e9a6
+D/FlutterJNI(14367): Sending viewport metrics to the engine.
+D/FlutterJNI(14367): Sending viewport metrics to the engine.
+D/FlutterJNI(14367): Sending viewport metrics to the engine.
+D/FlutterJNI(14367): Sending viewport metrics to the engine.
+D/FlutterJNI(14367): Sending viewport metrics to the engine.
+D/FlutterJNI(14367): Sending viewport metrics to the engine.
+I/ImeTracker(14367): system_server:d906abf9: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker(14367): Missed SF frame:JANK_COMPOSER, 632471, 51037713, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(14367): Missed App frame:UNKNOWN: 3, 632479, 69849057, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(14367): Missed SF frame:UNKNOWN: 3, 632479, 69849057, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(14367): Missed SF frame:JANK_COMPOSER, 632494, 276004195, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(14367): Missed SF frame:JANK_COMPOSER, 632525, 85980920, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger(14367): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-81
+I/flutter (14367): QA_M09 inserting=0.5775634765625
+E/flutter (14367): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+W/WindowOnBackDispatcher(14367): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@387e9a6
+E/flutter (14367): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+I/flutter (14367): QA_M09 SQLite insert 0→1 opacity=0.5775634765625, delete 1→0 opacity=0.4220338726043701, outgoing featured card opacity=0.8863636363636364
+I/flutter (14367): 00:16 +1: (tearDownAll)
+I/flutter (14367): 00:16 +2: All tests passed!
+All tests passed.
+Leaving the application running.

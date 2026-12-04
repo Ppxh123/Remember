@@ -1,0 +1,103 @@
+﻿action	source	production_treatment
+tab	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+back	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+closeSheet	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+noop	handle(a,id)	只读行，不做假点击
+dateSearch	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+dateFilter	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+dateSort	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+pastToggle	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+dragMode	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+dateDetail	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+newDate	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+editDate	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+dateType	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+draftCalendar	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+draftDate	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+saveDate	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+pinToggle	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+deleteDate	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+remindDate	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+remindDraft	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+shareDate	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+pickerMode	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+prevMonth	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+nextMonth	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+calDay	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+calToday	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+wheelValue	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+pickerDone	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+remPreset	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+remDone	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+itemFilter	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+layout	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+itemDetail	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+newItem	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+editItem	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+saveItem	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+photoSource	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+removePhoto	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+purchaseDraft	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+clearPurchase	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+expiryDraft	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+expiryItem	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+expiryMode	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+expiryDone	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+expiryClear	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+needExpiry	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+remindItem	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+prevPhoto	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+nextPhoto	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+photoIndex	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+photoZoom	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+closeZoom	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+deleteItem	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+unlock	handle(a,id)	真实设备认证
+authSuccess	handle(a,id)	仅测试 double，生产禁止模拟按钮
+authFail	handle(a,id)	仅测试 double，生产禁止模拟按钮
+lock	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+credentialDetail	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+newCredential	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+editCredential	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+saveCredential	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+reveal	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+copyAccount	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+copyPassword	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+deleteCredential	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+appearance	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+mode	handle(a,id)	原型桌面外观按钮，生产通过设置
+zone	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+warning	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+warnDone	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+backup	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+export	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+restore	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+exportSubmit	handle(a,id)	真实认证及加密导出，不模拟
+selectBackup	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+demoBackup	handle(a,id)	仅原型；生产不提供示例备份
+restoreSubmit	handle(a,id)	真实校验、确认和恢复，不模拟
+restoreExport	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+restoreConfirm	handle(a,id)	真实校验后原子替换，不模拟
+about	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+security	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+launch	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+demo	handle(a,id)	仅原型；生产不提供演示数据重置
+shareBg	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+shareImage	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+resetShare	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+saveImage	handle(a,id)	实际写入系统相册
+shareNative	handle(a,id)	真实系统分享
+choice	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+confirm	handle(a,id)	按 HTML 行为与 SCREEN_CONTRACTS 实施并验收
+inputUpdate	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+startDrag	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+endDrag	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+pointermove	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+touchstart/touchend	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+visibilitychange	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+prefers-color-scheme change	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+screen scroll	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+Escape/system back	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+file input change	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+wheel scroll snap	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收
+shareRatio/shareColor/shareBrand	独立事件监听/输入函数	对应真实 Flutter 手势、生命周期、原生能力及验收

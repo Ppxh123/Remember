@@ -1,0 +1,9 @@
+Android 36, RememberVaultQA36 (emulator-5564), gesture navigation. The integration app used an isolated SQLite database, synthetic credentials, and a deterministic credential bridge.
+Command: flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_VAULT_PREDICTIVE_ONLY=true --dart-define=REMEMBER_VAULT_NATIVE_SWIPE=true integration_test/android_vault_states_test.dart
+At VAULT_NATIVE_SWIPE_READY, Android Monkey dispatched one pointer stream from x=3 to x=380 at y=900, paused, then reversed to x=3 and lifted. No events dropped.
+M03-vault-predictive-progress.png was captured 2.797 seconds after launching Monkey, including screenshot transfer. The frame shows the system edge arrow and the underlying credential details beneath the editing form.
+VAULT_NATIVE_SWIPE_CANCEL maxOffset=2.346296399831772; draft retained
+VAULT_PREDICTIVE edit drag=3.8500000000000005 -> 1.4 -> 0; draft retained; commit and lock passed
+The deterministic platform-channel phase separately checked that commit continued from the current transform, the original record remained after abandoning the draft, and inactivity during a subsequent detail gesture cleared the route stack and ended the navigator gesture. No Flutter exceptions.
+M03-vault-predictive-committed.png is the detail frame captured after the later deterministic commit.
+00:18 +1: All tests passed!

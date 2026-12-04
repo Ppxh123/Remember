@@ -1,0 +1,53 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Running Gradle task 'assembleDebug'...                             76.5s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,259ms
+D/ProfileInstaller( 4720): Installing profile for io.github.ppxh123.remember
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:57534/LNvJIed-Sho=/
+VMServiceFlutterDriver: Isolate found with number: 2928320737708699
+VMServiceFlutterDriver: Isolate 2928320737708699 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 4720): 00:00 +0: 物品编辑照片横向滚动、购入日期以及失败恢复
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 4720): hide(ime(), fromIme=false)
+I/ImeTracker( 4720): io.github.ppxh123.remember:b6dc241f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 4720): AssetManager2(0x78a5e2fbf6d8) locale list changing from [] to [en-US]
+E/flutter ( 4720): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/ImeTracker( 4720): io.github.ppxh123.remember:1636fd74: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4720): show(ime(), fromIme=false)
+D/InsetsController( 4720): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 4720): io.github.ppxh123.remember:c97f9dd5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 4720): show(ime(), fromIme=false)
+I/ImeTracker( 4720): io.github.ppxh123.remember:c97f9dd5: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/ImeTracker( 4720): io.github.ppxh123.remember:20575066: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 4720): hide(ime(), fromIme=false)
+D/InsetsController( 4720): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 4720): Compat change id reported: 395521150; UID 10216; state: ENABLED
+W/RemoteInputConnectionImpl( 4720): requestCursorUpdates on inactive InputConnection
+I/pxh123.remember( 4720): Background concurrent mark compact GC freed 1216KB AllocSpace bytes, 14(1256KB) LOS objects, 49% free, 2592KB/5185KB, paused 43us,1.877ms total 292.725ms
+I/pxh123.remember( 4720): AssetManager2(0x78a5e2fd3598) locale list changing from [] to [en-US]
+I/flutter ( 4720): QA_I04 horizontal five-photo strip; cancel isolated; delayed write disabled submit; failure retained draft; retry committed four ordered photos and purchase date
+I/flutter ( 4720): 00:19 +1: (tearDownAll)
+I/flutter ( 4720): 00:19 +2: All tests passed!
+All tests passed.
+W/RemoteInputConnectionImpl( 4720): getSurroundingText on inactive InputConnection
+Leaving the application running.

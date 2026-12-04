@@ -1,0 +1,7 @@
+flutter test --no-pub --name '首页和表单的触区' test/remember_ui_accessibility_test.dart --reporter expanded
+The fixture used the normal MainApp, a 411 × 914 dp viewport and Flutter's enabled accessibility tree.
+Date and Items tabs expose readable labels, tap actions and selected state. Switching tabs updates the selected state. The filter exposes its label and selected state. The Items screen displays the unset expiry state in text.
+The Date and Items tabs, active filter, add-date control and Save affordance are at least 48 dp on the shorter side.
+On the actual date form, the name input exposes its name. Tab can reach the field and continue, and Shift+Tab returns focus to it. The navigation bar is absent while the form is open.
+00:01 +1: All tests passed!
+The prior normal-entry Android accessibility hierarchy is recorded in android-goal-production-smoke.txt. This test checks Flutter semantics and physical keyboard traversal; it does not identify a TalkBack speech transcript.

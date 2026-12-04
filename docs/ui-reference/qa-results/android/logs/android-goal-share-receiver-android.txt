@@ -1,0 +1,4 @@
+    topResumedActivity=ActivityRecord{154563105 u0 io.github.ppxh123.remember.qareceiver/.ReceivePngActivity t51}
+
+12-01 15:13:59.900  7045  7045 I RememberQaReceiver: PASS: decoded 64x64 fixture from granted URI
+

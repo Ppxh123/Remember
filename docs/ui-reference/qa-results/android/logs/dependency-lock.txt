@@ -1,0 +1,9 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Resolving dependencies...
+Downloading packages...
+  sodium 3.4.6 (4.0.4 available)
+  sodium_libs 3.4.6+4 (discontinued replaced by sodium)
+Got dependencies!
+1 package is discontinued.
+1 package has newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.

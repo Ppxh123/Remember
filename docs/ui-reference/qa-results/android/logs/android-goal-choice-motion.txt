@@ -1,0 +1,45 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Running Gradle task 'assembleDebug'...                             37.7s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           3.2s
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:50781/ydPvjlKWF6Y=/
+VMServiceFlutterDriver: Isolate found with number: 2738709184181735
+VMServiceFlutterDriver: Isolate 2738709184181735 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 5164): 00:00 +0: Android 筛选颜色与外观勾选、取消和持久化
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 5164): Skipped 52 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 5164): Davey! duration=1183ms; Flags=1, FrameTimelineVsyncId=227662, IntendedVsync=1112027770480, Vsync=1112894437112, InputEventId=0, HandleInputStart=1112895367035, AnimationStart=1112895368258, PerformTraversalsStart=1112895368793, DrawStart=1112902784547, FrameDeadline=1112044437146, FrameStartTime=1112895117742, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=1112903805134, SyncStart=1112904051922, IssueDrawCommandsStart=1112904201294, SwapBuffers=1112952139395, FrameCompleted=1113211970133, DequeueBufferDuration=1201664, QueueBufferDuration=295970, GpuCompleted=1113211970133, SwapBuffersCompleted=1113203524066, DisplayPresentTime=132645883224660, CommandSubmissionCompleted=1112952139395, 
+D/InsetsController( 5164): hide(ime(), fromIme=false)
+I/ImeTracker( 5164): io.github.ppxh123.remember:942537fb: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 5164): AssetManager2(0x78a5e2fc3558) locale list changing from [] to [en-US]
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/flutter ( 5164): QA_M08 foreground Color(alpha: 1.0000, red: 0.4000, green: 0.4000, blue: 0.4275, colorSpace: ColorSpace.sRGB) → Color(alpha: 1.0000, red: 0.5250, green: 0.5250, blue: 0.5467, colorSpace: ColorSpace.sRGB) → Color(alpha: 1.0000, red: 0.4000, green: 0.4000, blue: 0.4275, colorSpace: ColorSpace.sRGB); background Color(alpha: 1.0000, red: 0.9294, green: 0.9294, blue: 0.9412, colorSpace: ColorSpace.sRGB) → Color(alpha: 1.0000, red: 0.8039, green: 0.8039, blue: 0.8157, colorSpace: ColorSpace.sRGB) → Color(alpha: 1.0000, red: 0.9294, green: 0.9294, blue: 0.9412, colorSpace: ColorSpace.sRGB)
+W/WindowOnBackDispatcher( 5164): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@4def53a
+W/WindowOnBackDispatcher( 5164): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@4def53a
+I/flutter ( 5164): QA_M08 outgoing check=0.75 incoming check=0.25
+I/pxh123.remember( 5164): NativeAlloc concurrent mark compact GC freed 549KB AllocSpace bytes, 16(1880KB) LOS objects, 49% free, 2628KB/5256KB, paused 67us,7.102ms total 24.912ms
+W/WindowOnBackDispatcher( 5164): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@4def53a
+I/flutter ( 5164): QA_T01 three options; cancel did not write; dark took effect and persisted; reduced=false
+I/flutter ( 5164): 00:23 +1: (tearDownAll)
+I/flutter ( 5164): 00:24 +2: All tests passed!
+All tests passed.
+Leaving the application running.

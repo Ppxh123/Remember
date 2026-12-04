@@ -1,0 +1,4 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/test/remember_motion_test.dart
+00:00 +0: M15/M16 相册按页推进，放大返回保留所在页
+00:01 +1: All tests passed!

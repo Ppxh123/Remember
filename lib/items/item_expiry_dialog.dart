@@ -1,8 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../app/remember_ui.dart';
+import '../dates/date_picker_sheet.dart';
 import 'item_expiry.dart';
 
 typedef ExpiryEdit = ({ItemExpiry? expiry});
+
+Future<ExpiryEdit?> pickItemExpiry(
+  BuildContext context, {
+  required DateTime today,
+  ItemExpiry? initial,
+}) => showRememberSheet(
+  context,
+  builder: (_) => ItemExpiryDialog(today: today, initialExpiry: initial),
+);
 
 class ItemExpiryDialog extends StatefulWidget {
   const ItemExpiryDialog({required this.today, this.initialExpiry, super.key});
@@ -34,12 +45,10 @@ class _ItemExpiryDialogState extends State<ItemExpiryDialog> {
 
   Future<void> _pickDate() async {
     FocusScope.of(context).unfocus();
-    final selected = await showDatePicker(
-      context: context,
+    final selected = await pickGregorianDate(
+      context,
       initialDate: _calculate ? _producedOn : _directDate,
-      currentDate: widget.today,
-      firstDate: DateTime(1),
-      lastDate: DateTime(9999, 12, 31),
+      today: widget.today,
     );
     if (selected == null || !mounted) return;
     final date = DateTime.utc(selected.year, selected.month, selected.day);
@@ -53,90 +62,122 @@ class _ItemExpiryDialogState extends State<ItemExpiryDialog> {
     });
   }
 
-  void _confirm() {
-    if (!_calculate) {
-      Navigator.of(context).pop((expiry: ItemExpiry.direct(_directDate)));
-      return;
-    }
+  ItemExpiry? get _preview {
+    if (!_calculate) return ItemExpiry.direct(_directDate);
     final amount = int.tryParse(_quantity.text.trim());
-    if (amount == null || amount < 1) {
-      setState(() => _error = '请输入正整数保质期');
-      return;
-    }
+    if (amount == null || amount < 1) return null;
     try {
-      final expiry = ItemExpiry.calculated(
+      return ItemExpiry.calculated(
         ShelfLife(producedOn: _producedOn, amount: amount, unit: _unit),
       );
-      Navigator.of(context).pop((expiry: expiry));
     } on ArgumentError {
-      setState(() => _error = '推算日期超出可录入范围');
+      return null;
     }
+  }
+
+  void _confirm() {
+    final expiry = _preview;
+    if (expiry == null) {
+      final amount = int.tryParse(_quantity.text.trim());
+      setState(
+        () =>
+            _error = amount == null || amount < 1 ? '请输入正整数保质期' : '推算日期超出可录入范围',
+      );
+      return;
+    }
+    Navigator.pop(context, (expiry: expiry));
   }
 
   @override
   Widget build(BuildContext context) {
     final labels = MaterialLocalizations.of(context);
-    return AlertDialog(
-      title: const Text('设置到期日'),
-      scrollable: true,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('按生产日期和保质期推算'),
-            value: _calculate,
-            onChanged: (value) => setState(() {
-              _calculate = value;
-              _error = null;
-            }),
-          ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(_calculate ? '生产日期' : '到期日'),
-            subtitle: Text(
-              labels.formatFullDate(_calculate ? _producedOn : _directDate),
+    final theme = Theme.of(context);
+    final preview = _preview;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SheetHeader(title: '设置到期日'),
+        const SizedBox(height: 12),
+        RememberSegments<bool>(
+          values: const {false: '直接设置', true: '保质期推算'},
+          selected: _calculate,
+          onSelect: (value) => setState(() {
+            _calculate = value;
+            _error = null;
+          }),
+        ),
+        const SizedBox(height: 12),
+        SurfaceGroup(
+          children: [
+            ListTile(
+              title: Text(_calculate ? '生产日期' : '到期日'),
+              subtitle: Text(
+                labels.formatFullDate(_calculate ? _producedOn : _directDate),
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: _pickDate,
             ),
-            trailing: const Icon(Icons.event_outlined),
-            onTap: _pickDate,
-          ),
-          if (_calculate) ...[
-            TextFormField(
-              controller: _quantity,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: '保质期'),
-            ),
-            DropdownButtonFormField<ShelfLifeUnit>(
-              initialValue: _unit,
-              decoration: const InputDecoration(labelText: '单位'),
-              items: [
-                for (final unit in ShelfLifeUnit.values)
-                  DropdownMenuItem(value: unit, child: Text(unit.label)),
-              ],
-              onChanged: (unit) {
-                if (unit != null) setState(() => _unit = unit);
-              },
+            RememberAnimatedSize(
+              alignment: Alignment.topCenter,
+              child: !_calculate
+                  ? const SizedBox.shrink()
+                  : Column(
+                      children: [
+                        const Divider(indent: 16, endIndent: 16),
+                        TextFormField(
+                          controller: _quantity,
+                          keyboardType: TextInputType.number,
+                          decoration: InputDecoration(
+                            labelText: '保质期',
+                            errorText: _error,
+                          ),
+                          onChanged: (_) => setState(() => _error = null),
+                        ),
+                        const Divider(indent: 16, endIndent: 16),
+                        DropdownButtonFormField<ShelfLifeUnit>(
+                          initialValue: _unit,
+                          decoration: const InputDecoration(labelText: '单位'),
+                          items: [
+                            for (final unit in ShelfLifeUnit.values)
+                              DropdownMenuItem(
+                                value: unit,
+                                child: Text(unit.label),
+                              ),
+                          ],
+                          onChanged: (unit) {
+                            if (unit != null) {
+                              setState(() {
+                                _unit = unit;
+                                _error = null;
+                              });
+                            }
+                          },
+                        ),
+                      ],
+                    ),
             ),
           ],
-          if (_error case final error?)
-            Text(
-              error,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
+        ),
+        if (_calculate && preview != null)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+            child: Text(
+              '预计${expiryLabel(context, preview)}',
+              style: theme.textTheme.bodySmall,
             ),
-        ],
-      ),
-      actions: [
+          ),
+        const SizedBox(height: 12),
+        FilledButton(onPressed: _confirm, child: const Text('确认到期日')),
         if (widget.initialExpiry != null)
           TextButton(
             onPressed: () =>
-                Navigator.of(context).pop((expiry: null as ItemExpiry?)),
+                Navigator.pop(context, (expiry: null as ItemExpiry?)),
+            style: TextButton.styleFrom(
+              foregroundColor: theme.colorScheme.error,
+            ),
             child: const Text('清除到期日'),
           ),
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(labels.cancelButtonLabel),
-        ),
-        TextButton(onPressed: _confirm, child: const Text('确认到期日')),
       ],
     );
   }

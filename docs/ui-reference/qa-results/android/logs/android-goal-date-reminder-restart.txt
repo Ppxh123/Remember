@@ -1,0 +1,12 @@
+Android API 36, RememberVaultQA36 (emulator-5564). SQLite fixture remember-qa-date-restart-1796291649306.db.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_DATE_REMINDER_RESTART_RUN=1796291649306 integration_test/android_reminder_sheet_test.dart
+The edit used the normal date detail, editor and date picker. It renamed the date and changed the target from December 8 to December 12, retaining its existing 10:25 Beijing reminder one day before.
+DATE_REMINDER_RESTART pid=11675 previous=0 target=2026-12-12T00:00:00.000Z planned=2026-12-11T02:25:00.000Z
+All tests passed.
+adb -s emulator-5564 shell am force-stop io.github.ppxh123.remember; pidof verified that the old application process was gone.
+flutter test --no-pub --no-uninstall -d emulator-5564 --reporter expanded --dart-define=REMEMBER_DATE_REMINDER_RESTART_RUN=1796291649306 --dart-define=REMEMBER_DATE_REMINDER_PREVIOUS_PID=11675 integration_test/android_reminder_sheet_test.dart
+The second process did not seed data. It opened the edited date from SQLite, checked the visible reminder summary, read the original rule options, and recomputed the same December 11 10:25 Beijing reminder.
+DATE_REMINDER_RESTART pid=11792 previous=11675 target=2026-12-12T00:00:00.000Z planned=2026-12-11T02:25:00.000Z
+All tests passed.
+Scheduling calculation used the actual Reminders service with a recording delivery fixture. Existing Android plugin pending-request verification is in android-goal-reminder-date-mutation.txt.
+The same normal-entry APK was reinstalled; MainActivity cold launch returned Status: ok.

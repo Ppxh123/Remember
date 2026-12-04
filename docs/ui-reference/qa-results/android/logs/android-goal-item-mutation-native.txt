@@ -1,0 +1,101 @@
+Prior notification grant: False
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             32.5s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,646ms
+I/WindowExtensionsImpl(16111): Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+D/FlutterRenderer(16111): Width is zero. 0,0
+D/FlutterJNI(16111): Sending viewport metrics to the engine.
+I/pxh123.remember(16111): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+I/Choreographer(16111): Skipped 96 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl(16111): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@2355e4b, of which baseContext=android.app.ContextImpl@487507d
+D/ProfileInstaller(16111): Installing profile for io.github.ppxh123.remember
+D/FlutterJNI(16111): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:59579/5MeuWvcXBnU=/
+VMServiceFlutterDriver: Isolate found with number: 781447199040183
+VMServiceFlutterDriver: Isolate 781447199040183 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (16111): 00:00 +0: 物品删除与新增过渡，确认后清理照片和提醒
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController(16111): hide(ime(), fromIme=false)
+I/ImeTracker(16111): io.github.ppxh123.remember:e6e71761: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember(16111): AssetManager2(0x7a731647f658) locale list changing from [] to [en-US]
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/flutter (16111): QA_ITEM_MUTATION_RECORD_READY speed=1.0
+W/WindowOnBackDispatcher(16111): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@8cc5748
+I/flutter (16111): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter (16111): The following TestFailure was thrown running a test:
+I/flutter (16111): Expected: exactly one matching candidate
+I/flutter (16111):   Actual: _TextWidgetFinder:<Found 0 widgets with text "还没有物品记录": []>
+I/flutter (16111):    Which: means none were found but one was expected
+I/flutter (16111): 
+I/flutter (16111): When the exception was thrown, this was the stack:
+I/flutter (16111): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_mutation_test.dart:133:7)
+I/flutter (16111): <asynchronous suspension>
+I/flutter (16111): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter (16111): <asynchronous suspension>
+I/flutter (16111): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter (16111): <asynchronous suspension>
+I/flutter (16111): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter (16111): <asynchronous suspension>
+I/flutter (16111): 
+I/flutter (16111): This was caught by the test expectation on the following line:
+I/flutter (16111):   file:///D:/Codex/Item/Remember/integration_test/android_item_mutation_test.dart line 133
+I/flutter (16111): The test description was:
+I/flutter (16111):   物品删除与新增过渡，确认后清理照片和提醒
+I/flutter (16111): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter (16111): 00:12 +0: 物品删除与新增过渡，确认后清理照片和提醒 [E]
+I/flutter (16111):   Test failed. See exception logs above.
+I/flutter (16111):   The test description was: 物品删除与新增过渡，确认后清理照片和提醒
+I/flutter (16111):   
+I/flutter (16111): 00:13 +0 -1: (tearDownAll)
+Failure Details:
+Failure in method: 物品删除与新增过渡，确认后清理照片和提醒
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "还没有物品记录":
+[]>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_item_mutation_test.dart:133:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/android_item_mutation_test.dart line 133
+The test description was:
+  物品删除与新增过渡，确认后清理照片和提醒
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+Leaving the application running.
+I/flutter (16111): 00:13 +1 -1: Some tests failed.
+        android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]

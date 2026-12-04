@@ -1,0 +1,6 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/test/remember_motion_test.dart
+00:00 +0: M08/M09 筛选结果与空状态过渡，快速切回保留物品
+00:01 +1: M14 物品切换时组高度连续变化并复用封面查询
+00:01 +2: M13 置顶拖动保存手动顺序并请求触觉反馈
+00:02 +3: All tests passed!

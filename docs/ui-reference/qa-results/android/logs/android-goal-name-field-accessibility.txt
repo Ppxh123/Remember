@@ -1,0 +1,5 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/test/remember_ui_accessibility_test.dart
+00:00 +0: 窄屏 320 dp、文字 2.0 倍与减少动态效果
+00:02 +1: 窄屏 360 dp、文字 1.3 倍与减少动态效果
+00:03 +2: All tests passed!

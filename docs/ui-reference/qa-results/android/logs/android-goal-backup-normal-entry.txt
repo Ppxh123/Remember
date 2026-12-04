@@ -1,0 +1,7 @@
+Reused verified APK 5689F363D9EB18F27DDD346C44B59E2C7C27788CF4AD9B2DEB76C5C21C74733A
+Performing Streamed Install
+Success
+/data/app/~~21GhrgG8eDwDDdNq_wgq9Q==/io.github.ppxh123.remember-6HiL5GwQmjF06CQLJNcBjQ==/base.apk: 1 file pulled, 0 skipped. 47.4 MB/s (224999806 bytes in 4.523s)
+Installed SHA-256 5689F363D9EB18F27DDD346C44B59E2C7C27788CF4AD9B2DEB76C5C21C74733A
+Starting: Intent { cmp=io.github.ppxh123.remember/.MainActivity }
+Native picker + Android keyboard + normal app validation rejected the corrupted test file. No replacement sheet.

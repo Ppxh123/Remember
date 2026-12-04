@@ -1,0 +1,122 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             21.8s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,828ms
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:58934/qlgN70VUS6w=/
+VMServiceFlutterDriver: Isolate found with number: 6090993015711795
+VMServiceFlutterDriver: Isolate 6090993015711795 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 8983): 00:00 +0: Android 恢复校验失败、替换取消和先导出再确认
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 8983): hide(ime(), fromIme=false)
+I/ImeTracker( 8983): io.github.ppxh123.remember:44112ed8: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+D/ProfileInstaller( 8983): Installing profile for io.github.ppxh123.remember
+I/pxh123.remember( 8983): AssetManager2(0x7a73164898d8) locale list changing from [] to [en-US]
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/ImeTracker( 8983): io.github.ppxh123.remember:e5b62e11: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 8983): show(ime(), fromIme=false)
+D/InsetsController( 8983): Setting requestedVisibleTypes to -1 (was -9)
+I/pxh123.remember( 8983): NativeAlloc concurrent mark compact GC freed 2582KB AllocSpace bytes, 8(156KB) LOS objects, 49% free, 2644KB/5288KB, paused 956us,8.312ms total 49.788ms
+D/InputConnectionAdaptor( 8983): The input method toggled cursor monitoring on
+I/AssistStructure( 8983): Flattened final assist data: 432 bytes, containing 1 windows, 3 views
+W/InteractionJankMonitor( 8983): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.ppxh123.remember
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+I/ImeTracker( 8983): system_server:edebf170: onShown
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+D/FlutterJNI( 8983): Sending viewport metrics to the engine.
+W/FrameTracker( 8983): Missed SF frame:JANK_COMPOSER, 260880, 84353482, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 8983): Missed SF frame:JANK_COMPOSER, 260975, 39840269, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 8983): Missed App frame:UNKNOWN: 3, 260997, 156792703, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 8983): Missed SF frame:UNKNOWN: 3, 260997, 156792703, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 8983): Missed SF frame:JANK_COMPOSER, 261124, 44817131, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 8983): Missed SF frame:JANK_COMPOSER, 261145, 67798796, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 8983): Missed SF frame:JANK_COMPOSER, 261212, 64596261, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+W/FrameTracker( 8983): Missed SF frame:JANK_COMPOSER, 261234, 101713871, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+V/PerfettoTrigger( 8983): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-80
+I/flutter ( 8983): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 8983): The following TestFailure was thrown running a test:
+I/flutter ( 8983): Expected: exactly one matching candidate
+I/flutter ( 8983):   Actual: _TextWidgetFinder:<Found 0 widgets with text "此备份版本需要更新的莫忘，请更新后重试。": []>
+I/flutter ( 8983):    Which: means none were found but one was expected
+I/flutter ( 8983): 
+I/flutter ( 8983): When the exception was thrown, this was the stack:
+I/flutter ( 8983): #4      _wait (file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart:244:3)
+I/flutter ( 8983): <asynchronous suspension>
+I/flutter ( 8983): #5      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart:169:7)
+I/flutter ( 8983): <asynchronous suspension>
+I/flutter ( 8983): #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 8983): <asynchronous suspension>
+I/flutter ( 8983): #7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 8983): <asynchronous suspension>
+I/flutter ( 8983): #8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 8983): <asynchronous suspension>
+I/flutter ( 8983): 
+I/flutter ( 8983): This was caught by the test expectation on the following line:
+I/flutter ( 8983):   file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart line 244
+I/flutter ( 8983): The test description was:
+I/flutter ( 8983):   Android 恢复校验失败、替换取消和先导出再确认
+I/flutter ( 8983): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 8983): 00:23 +0: Android 恢复校验失败、替换取消和先导出再确认 [E]
+I/flutter ( 8983):   Test failed. See exception logs above.
+I/flutter ( 8983):   The test description was: Android 恢复校验失败、替换取消和先导出再确认
+I/flutter ( 8983):   
+I/flutter ( 8983): 00:23 +0 -1: (tearDownAll)
+Failure Details:
+Failure in method: Android 恢复校验失败、替换取消和先导出再确认
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text
+"此备份版本需要更新的莫忘，请更新后重试。": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      _wait (file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart:244:3)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart:169:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart line 244
+The test description was:
+  Android 恢复校验失败、替换取消和先导出再确认
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+I/flutter ( 8983): 00:23 +1 -1: Some tests failed.
+Leaving the application running.

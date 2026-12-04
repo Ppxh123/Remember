@@ -1,0 +1,2 @@
+light: status background/ink=245/98; gesture background/handle=236/94
+dark: status background/ink=0/255; gesture background/handle=0/235

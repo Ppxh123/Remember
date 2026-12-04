@@ -1,0 +1,185 @@
+{
+  "note": "Actual Chromium CSS animations paused and sampled at currentTime. Reference only, not Flutter proof. F enhancements do not exist as animations in HTML.",
+  "sequences": [
+    {
+      "id": "M02-nav-pill",
+      "animations": [
+        {
+          "kind": "CSSTransition",
+          "property": "transform",
+          "duration": 300
+        }
+      ],
+      "times_ms": [
+        0,
+        75,
+        150,
+        225,
+        300
+      ],
+      "frames": [
+        "M02-nav-pill-000ms.png",
+        "M02-nav-pill-075ms.png",
+        "M02-nav-pill-150ms.png",
+        "M02-nav-pill-225ms.png",
+        "M02-nav-pill-300ms.png"
+      ]
+    },
+    {
+      "id": "M05-sheet-open",
+      "animations": [
+        {
+          "kind": "CSSTransition",
+          "property": "transform",
+          "duration": 360
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "opacity",
+          "duration": 250
+        }
+      ],
+      "times_ms": [
+        0,
+        90,
+        180,
+        270,
+        360
+      ],
+      "frames": [
+        "M05-sheet-open-000ms.png",
+        "M05-sheet-open-090ms.png",
+        "M05-sheet-open-180ms.png",
+        "M05-sheet-open-270ms.png",
+        "M05-sheet-open-360ms.png"
+      ]
+    },
+    {
+      "id": "M03-nav-hide",
+      "animations": [
+        {
+          "kind": "CSSTransition",
+          "property": "opacity",
+          "duration": 200
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "transform",
+          "duration": 300
+        }
+      ],
+      "times_ms": [
+        0,
+        75,
+        150,
+        225,
+        300
+      ],
+      "frames": [
+        "M03-nav-hide-000ms.png",
+        "M03-nav-hide-075ms.png",
+        "M03-nav-hide-150ms.png",
+        "M03-nav-hide-225ms.png",
+        "M03-nav-hide-300ms.png"
+      ]
+    },
+    {
+      "id": "M19-theme",
+      "animations": [
+        {
+          "kind": "CSSTransition",
+          "property": "background-color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "background-color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "background-color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "background-color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "background-color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "background-color",
+          "duration": 250
+        },
+        {
+          "kind": "CSSTransition",
+          "property": "color",
+          "duration": 250
+        }
+      ],
+      "times_ms": [
+        0,
+        60,
+        125,
+        190,
+        250
+      ],
+      "frames": [
+        "M19-theme-000ms.png",
+        "M19-theme-060ms.png",
+        "M19-theme-125ms.png",
+        "M19-theme-190ms.png",
+        "M19-theme-250ms.png"
+      ]
+    },
+    {
+      "id": "M01-screen-enter",
+      "animations": [
+        {
+          "kind": "CSSAnimation",
+          "property": "enter",
+          "duration": 270
+        }
+      ],
+      "times_ms": [
+        0,
+        67,
+        135,
+        202,
+        270
+      ],
+      "frames": [
+        "M01-screen-enter-000ms.png",
+        "M01-screen-enter-067ms.png",
+        "M01-screen-enter-135ms.png",
+        "M01-screen-enter-202ms.png",
+        "M01-screen-enter-270ms.png"
+      ]
+    }
+  ]
+}

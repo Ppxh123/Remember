@@ -1,0 +1,9 @@
+Build: flutter build apk --debug --no-pub, using lib/main.dart.
+Deliverable: build/app/outputs/flutter-apk/remember-android-0.1.0-build1.apk.
+Version name 0.1.0, version code 1, minSdk 24, targetSdk 36.
+Android API 36, RememberThemeQA36 (emulator-5566). adb install -r succeeded.
+SHA-256 2ec35423b707593f6feca971b1cb1b8cfa6506f5674a526320ade6d74f5f510a.
+The delivered APK and the base APK pulled after installation matched.
+Cold launch via io.github.ppxh123.remember/.MainActivity returned Status: ok.
+The accessibility hierarchy confirmed all four tabs. Normal-entry actions opened the date form and returned, opened Items, Settings and the Appearance sheet, and confirmed the vault remained locked in the isolated QA setup. The app was returned to Date home.
+Current Flutter analysis and all 49 unit/widget cases passed; Android integration and system evidence remains in the coverage, test and motion reports.

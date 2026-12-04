@@ -49,9 +49,13 @@ void main() {
       await _newItem(tester, '相机');
       await tester.tap(find.text('购入日期'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('确定'));
+      await tester.tap(find.text('完成'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('添加照片'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('拍照'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('添加照片'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('从相册选择'));
       await tester.pumpAndSettle();
@@ -67,9 +71,17 @@ void main() {
     }
 
     expect(find.text('无照片物品'), findsOneWidget);
-    expect(find.text('购入日期 2026年6月1日星期一'), findsOneWidget);
+    await tester.ensureVisible(find.text('无照片物品'));
+    await tester.tap(find.text('无照片物品'));
+    await tester.pumpAndSettle();
+    expect(find.text('物品详情'), findsOneWidget);
+    expect(find.text('购入日期 2026年6月1日星期一'), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('相机'));
     await tester.tap(find.text('相机'));
     await tester.pumpAndSettle();
+    expect(find.text('购入日期 2026年6月1日星期一'), findsOneWidget);
     if (const bool.fromEnvironment('REMEMBER_EDIT_EXPIRY')) {
       await tester.tap(find.text('设置到期日'));
       await tester.pumpAndSettle();
@@ -77,10 +89,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('到期日 2026年6月1日星期一'), findsOneWidget);
     }
-    final photos = tester.widgetList<Image>(find.byType(Image)).toList();
-    expect(photos, hasLength(2));
-    expect((photos[0].image as MemoryImage).bytes, largePhoto);
-    expect((photos[1].image as MemoryImage).bytes, blue);
+    Image photo(int index) => tester.widget<Image>(
+      find.byWidgetPredicate(
+        (node) => node is Image && node.semanticLabel == '放大物品照片 $index',
+      ),
+    );
+    expect((photo(1).image as MemoryImage).bytes, largePhoto);
+    await tester.tap(find.byTooltip('下一张照片'));
+    await tester.pumpAndSettle();
+    expect((photo(2).image as MemoryImage).bytes, blue);
     expect(find.text('照片无法显示'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     await db.close();
@@ -88,7 +105,7 @@ void main() {
 }
 
 Future<void> _newItem(WidgetTester tester, String name) async {
-  await tester.tap(find.text('添加物品'));
+  await tester.tap(find.byTooltip('添加物品'));
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextFormField), name);
   // Hide the edit keyboard before using controls below it.

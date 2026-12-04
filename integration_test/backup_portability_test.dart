@@ -136,7 +136,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await _tap(tester, find.byTooltip('备份与恢复'));
+    await _tap(tester, find.widgetWithText(NavigationDestination, '设置'));
+    await _tap(tester, find.text('备份与恢复'));
     await _tap(tester, find.text('从备份恢复'));
     await _tap(tester, find.text('选择备份文件'));
     await _waitFor(tester, find.text('Android transfer.remember'));

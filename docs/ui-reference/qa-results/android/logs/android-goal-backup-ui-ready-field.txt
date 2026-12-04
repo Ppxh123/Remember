@@ -1,0 +1,111 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             15.3s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        1,924ms
+D/WindowLayoutComponentImpl( 9367): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@487507d, of which baseContext=android.app.ContextImpl@e28ecbe
+D/FlutterJNI( 9367): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:50259/-9QlZNe-aOk=/
+VMServiceFlutterDriver: Isolate found with number: 854831246173119
+VMServiceFlutterDriver: Isolate 854831246173119 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 9367): 00:00 +0: Android 恢复校验失败、替换取消和先导出再确认
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController( 9367): hide(ime(), fromIme=false)
+I/ImeTracker( 9367): io.github.ppxh123.remember:55558f32: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember( 9367): AssetManager2(0x7a7316488938) locale list changing from [] to [en-US]
+D/ProfileInstaller( 9367): Installing profile for io.github.ppxh123.remember
+E/flutter ( 9367): [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/ImeTracker( 9367): io.github.ppxh123.remember:6f271346: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 9367): show(ime(), fromIme=false)
+D/InsetsController( 9367): Setting requestedVisibleTypes to -1 (was -9)
+I/pxh123.remember( 9367): NativeAlloc concurrent mark compact GC freed 2575KB AllocSpace bytes, 8(156KB) LOS objects, 49% free, 2616KB/5232KB, paused 3.016ms,8.313ms total 65.417ms
+D/InputConnectionAdaptor( 9367): The input method toggled cursor monitoring on
+I/AssistStructure( 9367): Flattened final assist data: 432 bytes, containing 1 windows, 3 views
+I/ImeTracker( 9367): io.github.ppxh123.remember:17b64f96: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 9367): hide(ime(), fromIme=false)
+D/InsetsController( 9367): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 9367): Compat change id reported: 395521150; UID 10216; state: ENABLED
+W/WindowOnBackDispatcher( 9367): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@9248d8d
+I/ImeTracker( 9367): system_server:fdf0f06c: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/flutter ( 9367): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 9367): The following TestFailure was thrown running a test:
+I/flutter ( 9367): Expected: 'fixture-passphrase'
+I/flutter ( 9367):   Actual: ''
+I/flutter ( 9367):    Which: is different. Both strings start the same, but the actual value is missing the following
+I/flutter ( 9367): trailing characters: fixture-pa ...
+I/flutter ( 9367): 
+I/flutter ( 9367): When the exception was thrown, this was the stack:
+I/flutter ( 9367): #4      main.<anonymous closure>.submit (file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart:175:7)
+I/flutter ( 9367): <asynchronous suspension>
+I/flutter ( 9367): #5      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart:186:7)
+I/flutter ( 9367): <asynchronous suspension>
+I/flutter ( 9367): #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 9367): <asynchronous suspension>
+I/flutter ( 9367): #7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 9367): <asynchronous suspension>
+I/flutter ( 9367): #8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 9367): <asynchronous suspension>
+I/flutter ( 9367): 
+I/flutter ( 9367): This was caught by the test expectation on the following line:
+I/flutter ( 9367):   file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart line 175
+I/flutter ( 9367): The test description was:
+I/flutter ( 9367):   Android 恢复校验失败、替换取消和先导出再确认
+I/flutter ( 9367): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 9367): 00:10 +0: Android 恢复校验失败、替换取消和先导出再确认 [E]
+I/flutter ( 9367):   Test failed. See exception logs above.
+I/flutter ( 9367):   The test description was: Android 恢复校验失败、替换取消和先导出再确认
+I/flutter ( 9367):   
+I/flutter ( 9367): 00:10 +0 -1: (tearDownAll)
+I/flutter ( 9367): 00:10 +1 -1: Some tests failed.
+Failure Details:
+Failure in method: Android 恢复校验失败、替换取消和先导出再确认
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: 'fixture-passphrase'
+  Actual: ''
+   Which: is different. Both strings start the same, but the
+actual value is missing the following trailing characters:
+fixture-pa ...
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.submit (file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart:175:7)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart:186:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/android_backup_ui_test.dart line 175
+The test description was:
+  Android 恢复校验失败、替换取消和先导出再确认
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+
+Leaving the application running.

@@ -1,0 +1,7 @@
+Restored verified app-debug.apk SHA-256 E289754700884FC3926AAD63CCD2C7ACD44C5398FEB265696B216696D753A2CF
+Performing Streamed Install
+Success
+/data/app/~~dEjwoFseJjzsOWWy-Dhj7A==/io.github.ppxh123.remember-WmcwKCqA9wtPVZZ3CpeSPQ==/base.apk: 1 file pulled, 0 skipped. 49.0 MB/s (224999806 bytes in 4.377s)
+Installed SHA-256 E289754700884FC3926AAD63CCD2C7ACD44C5398FEB265696B216696D753A2CF
+Starting: Intent { cmp=io.github.ppxh123.remember/.MainActivity }
+Night mode: no

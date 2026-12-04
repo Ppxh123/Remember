@@ -82,6 +82,11 @@ class Reminders {
 
   bool supports(DateEntry entry) => entry.id != null;
 
+  Future<Set<int>> enabledForScope(ReminderScope scope) async => {
+    for (final reminder in await store.readReminders())
+      if (reminder.key.scope == scope) reminder.key.id,
+  };
+
   Future<ReminderOptions?> read(ReminderKey key) async {
     final records = await store.readReminders();
     for (final record in records) {
@@ -98,8 +103,9 @@ class Reminders {
       return ReminderSaveResult.denied;
     }
     return _enqueue(() async {
+      final previous = await store.readReminders();
       final records = [
-        for (final record in await store.readReminders())
+        for (final record in previous)
           if (record.key != key) record,
         if (options != null) (key: key, options: options),
       ];
@@ -108,10 +114,22 @@ class Reminders {
           !(plans[key]?.any((plan) => plan.at.isAfter(now())) ?? false)) {
         return ReminderSaveResult.passed;
       }
-      await store.writeReminder(key, options);
-      await delivery.replacePending(
-        plans.values.expand((entries) => entries).toList(),
-      );
+      try {
+        await delivery.replacePending(
+          plans.values.expand((entries) => entries).toList(),
+        );
+        await store.writeReminder(key, options);
+      } catch (_) {
+        try {
+          final restored = await _plans(previous);
+          await delivery.replacePending(
+            restored.values.expand((entries) => entries).toList(),
+          );
+        } catch (_) {
+          // Keep the previous persisted rules for the next synchronization.
+        }
+        rethrow;
+      }
       return ReminderSaveResult.saved;
     });
   }

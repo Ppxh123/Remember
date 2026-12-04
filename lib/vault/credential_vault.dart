@@ -9,6 +9,17 @@ abstract interface class CredentialCiphertextStore {
   Future<void> addCredentialCiphertext(Uint8List ciphertext);
 }
 
+typedef CredentialCiphertext = ({int id, Uint8List ciphertext});
+typedef VaultRecord = ({int? id, Credential credential});
+
+abstract interface class ManagedCredentialCiphertexts
+    implements CredentialCiphertextStore {
+  Future<List<CredentialCiphertext>> readVaultRecords();
+  Future<int> insertVaultRecord(Uint8List ciphertext);
+  Future<void> updateVaultRecord(int id, Uint8List ciphertext);
+  Future<void> deleteVaultRecord(int id);
+}
+
 enum VaultIssue { noDeviceLock, cancelled, unavailable }
 
 final class VaultException implements Exception {
@@ -22,6 +33,15 @@ final class CredentialVault {
 
   static const channel = MethodChannel('io.github.ppxh123.remember/vault');
   final CredentialCiphertextStore store;
+
+  Future<bool> usesLegacyCredentialActivity() async {
+    try {
+      return await channel.invokeMethod<bool>('usesLegacyCredentialActivity') ??
+          false;
+    } on MissingPluginException {
+      return false;
+    }
+  }
 
   Future<VaultSession> unlock({String reason = '验证身份以打开凭据保险箱'}) async {
     try {
@@ -49,29 +69,85 @@ final class VaultSession {
     final credentials = <Credential>[];
     for (final ciphertext
         in ciphertexts ?? await _store.readCredentialCiphertexts()) {
-      // Platform channel buffers can be read-only. Only clear the local copy.
-      final plaintext = Uint8List.fromList(
-        await _transform('decrypt', ciphertext),
-      );
-      try {
-        final fields = jsonDecode(utf8.decode(plaintext)) as List<Object?>;
-        credentials.add((
-          service: fields[0] as String,
-          account: fields[1] as String,
-          password: fields[2] as String,
-        ));
-      } finally {
-        plaintext.fillRange(0, plaintext.length, 0);
-      }
+      credentials.add(await _decrypt(ciphertext));
     }
     _requireUnlocked();
     return credentials;
   }
 
-  Future<void> add(Credential credential) async {
+  Future<List<VaultRecord>> readRecords() async {
+    _requireUnlocked();
+    final store = _store;
+    if (store is! ManagedCredentialCiphertexts) {
+      return [
+        for (final credential in await read())
+          (id: null, credential: credential),
+      ];
+    }
+    final records = <VaultRecord>[];
+    for (final record in await store.readVaultRecords()) {
+      records.add((
+        id: record.id,
+        credential: await _decrypt(record.ciphertext),
+      ));
+    }
+    _requireUnlocked();
+    return records;
+  }
+
+  Future<Credential> _decrypt(Uint8List ciphertext) async {
+    // Platform channel buffers can be read-only. Only clear the local copy.
+    final plaintext = Uint8List.fromList(
+      await _transform('decrypt', ciphertext),
+    );
+    try {
+      final fields = jsonDecode(utf8.decode(plaintext)) as List<Object?>;
+      return (
+        service: fields[0] as String,
+        account: fields[1] as String,
+        password: fields[2] as String,
+      );
+    } finally {
+      plaintext.fillRange(0, plaintext.length, 0);
+    }
+  }
+
+  Future<void> update(int id, Credential credential) async {
     final ciphertext = await encrypt(credential);
     _requireUnlocked();
-    await _store.addCredentialCiphertext(ciphertext);
+    await (_store as ManagedCredentialCiphertexts).updateVaultRecord(
+      id,
+      ciphertext,
+    );
+  }
+
+  Future<void> delete(int id) async {
+    _requireUnlocked();
+    await (_store as ManagedCredentialCiphertexts).deleteVaultRecord(id);
+  }
+
+  Future<void> copy(String value) async {
+    _requireUnlocked();
+    await CredentialVault.channel.invokeMethod<void>('copySensitive', {
+      'session': _id,
+      'value': value,
+    });
+    _requireUnlocked();
+  }
+
+  Future<void> add(Credential credential) async {
+    await addRecord(credential);
+  }
+
+  Future<int?> addRecord(Credential credential) async {
+    final ciphertext = await encrypt(credential);
+    _requireUnlocked();
+    final store = _store;
+    if (store is ManagedCredentialCiphertexts) {
+      return store.insertVaultRecord(ciphertext);
+    }
+    await store.addCredentialCiphertext(ciphertext);
+    return null;
   }
 
   Future<Uint8List> encrypt(Credential credential) async {

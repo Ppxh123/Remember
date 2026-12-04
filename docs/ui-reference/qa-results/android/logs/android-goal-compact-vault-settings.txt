@@ -1,0 +1,50 @@
+Original screen size: Physical size: 1080x2400
+Physical size: 1080x2400
+Override size: 1080x1850
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             21.3s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,873ms
+I/pxh123.remember(18091): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+I/Choreographer(18091): Skipped 129 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl(18091): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@d1226d4, of which baseContext=android.app.ContextImpl@d3d7779
+D/FlutterJNI(18091): Sending viewport metrics to the engine.
+D/ProfileInstaller(18091): Installing profile for io.github.ppxh123.remember
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:60062/V_qfizAlvqo=/
+VMServiceFlutterDriver: Isolate found with number: 4315115785427647
+VMServiceFlutterDriver: Isolate 4315115785427647 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (18091): 00:00 +0: M04 Android 四页紧凑标题、返回顶部、紧凑新增入口
+VMServiceFlutterDriver: Connected to Flutter application.
+D/InsetsController(18091): hide(ime(), fromIme=false)
+I/ImeTracker(18091): io.github.ppxh123.remember:fd159cdd: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember(18091): AssetManager2(0x7a731647f658) locale list changing from [] to [en-US]
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/flutter (18091): QA_M04 vault offsets=74/76/0 dp; alpha in=0.16667 out=0.777775; centered title
+I/pxh123.remember(18091): AssetManager2(0x7a7316476058) locale list changing from [] to [en-US]
+W/WindowOnBackDispatcher(18091): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@e519a8
+I/flutter (18091): QA_M04 settings offsets=74/76/0 dp; alpha in=0.11110999999999999 out=0.86111; centered title
+I/flutter (18091): QA_S01_04 last settings row above navigation and clickable; tab tap did not activate the row
+I/flutter (18091): 00:23 +1: (tearDownAll)
+I/flutter (18091): 00:23 +2: All tests passed!
+All tests passed.
+Leaving the application running.
+Physical size: 1080x2400

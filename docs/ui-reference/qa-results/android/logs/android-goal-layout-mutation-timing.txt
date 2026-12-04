@@ -1,0 +1,182 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             20.8s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...        2,721ms
+I/pxh123.remember(13962): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+I/Choreographer(13962): Skipped 56 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl(13962): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@487507d, of which baseContext=android.app.ContextImpl@e28ecbe
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:64579/3ZfE_gKsW8w=/
+VMServiceFlutterDriver: Isolate found with number: 8556640372930867
+VMServiceFlutterDriver: Isolate 8556640372930867 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter (13962): 00:00 +0: M09 首次插入和删除最后一条日期保留过渡
+VMServiceFlutterDriver: Connected to Flutter application.
+D/ProfileInstaller(13962): Installing profile for io.github.ppxh123.remember
+D/InsetsController(13962): hide(ime(), fromIme=false)
+I/ImeTracker(13962): io.github.ppxh123.remember:63d41aa1: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+I/pxh123.remember(13962): AssetManager2(0x7a73164866d8) locale list changing from [] to [en-US]
+I/ImeTracker(13962): io.github.ppxh123.remember:12a04388: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(13962): show(ime(), fromIme=false)
+D/InsetsController(13962): Setting requestedVisibleTypes to -1 (was -9)
+W/pxh123.remember(13962): Suspending all threads took: 6.014ms
+I/ImeTracker(13962): io.github.ppxh123.remember:10bbeb47: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController(13962): show(ime(), fromIme=false)
+I/ImeTracker(13962): io.github.ppxh123.remember:10bbeb47: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/pxh123.remember(13962): NativeAlloc concurrent mark compact GC freed 2452KB AllocSpace bytes, 15(688KB) LOS objects, 49% free, 2672KB/5344KB, paused 9.649ms,21.225ms total 101.489ms
+D/InputConnectionAdaptor(13962): The input method toggled cursor monitoring on
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+W/InteractionJankMonitor(13962): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.ppxh123.remember
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+I/ImeTracker(13962): io.github.ppxh123.remember:de78fc01: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController(13962): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher(13962): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@7b823cf
+D/InsetsController(13962): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker(13962): io.github.ppxh123.remember:12a04388: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/CompatChangeReporter(13962): Compat change id reported: 395521150; UID 10216; state: ENABLED
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+W/WindowOnBackDispatcher(13962): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@1d4cece
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+D/FlutterJNI(13962): Sending viewport metrics to the engine.
+I/ImeTracker(13962): system_server:b253ad73: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker(13962): Missed App frame:UNKNOWN: 3, 575842, 193128540, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed SF frame:UNKNOWN: 3, 575842, 193128540, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed SF frame:JANK_COMPOSER, 575934, 23932651, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed App frame:UNKNOWN: 3, 575956, 48106977, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed SF frame:UNKNOWN: 3, 575956, 48106977, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed App frame:UNKNOWN: 3, 575978, 119293334, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed SF frame:UNKNOWN: 3, 575978, 119293334, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed SF frame:JANK_COMPOSER, 576042, 30681781, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed App frame:UNKNOWN: 3, 576057, 106431326, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed SF frame:UNKNOWN: 3, 576057, 106431326, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed SF frame:JANK_COMPOSER, 576080, 29114392, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed App frame:UNKNOWN: 3, 576102, 73429627, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker(13962): Missed SF frame:UNKNOWN: 3, 576102, 73429627, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+V/PerfettoTrigger(13962): Triggering /system/bin/trigger_perfetto com.android.telemetry.interaction-jank-monitor-81
+I/flutter (13962): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter (13962): The following TestFailure was thrown running a test:
+I/flutter (13962): 没有捕捉到日期列表的局部淡变过程
+I/flutter (13962): 
+I/flutter (13962): When the exception was thrown, this was the stack:
+I/flutter (13962): #0      fail (package:matcher/src/expect/expect.dart:187:31)
+I/flutter (13962): #1      _sampleFade (file:///D:/Codex/Item/Remember/integration_test/android_result_motion_test.dart:267:3)
+I/flutter (13962): <asynchronous suspension>
+I/flutter (13962): #2      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_result_motion_test.dart:110:23)
+I/flutter (13962): <asynchronous suspension>
+I/flutter (13962): #3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter (13962): <asynchronous suspension>
+I/flutter (13962): #4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter (13962): <asynchronous suspension>
+I/flutter (13962): #5      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter (13962): <asynchronous suspension>
+I/flutter (13962): 
+I/flutter (13962): The test description was:
+I/flutter (13962):   M09 首次插入和删除最后一条日期保留过渡
+I/flutter (13962): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter (13962): 00:10 +0: M09 首次插入和删除最后一条日期保留过渡 [E]
+I/flutter (13962):   Test failed. See exception logs above.
+I/flutter (13962):   The test description was: M09 首次插入和删除最后一条日期保留过渡
+I/flutter (13962):   
+I/flutter (13962): 00:10 +0 -1: M08/M14 筛选过程、空态和长物品列表切换
+I/pxh123.remember(13962): AssetManager2(0x7a731649a278) locale list changing from [] to [en-US]
+I/pxh123.remember(13962): NativeAlloc concurrent mark compact GC freed 256KB AllocSpace bytes, 15(1688KB) LOS objects, 49% free, 2704KB/5408KB, paused 71us,13.892ms total 32.975ms
+I/flutter (13962): QA_M14 grid=270.2142857142857 forward=214.56946428571428 list=200.0 reverse=251.30271240234373 interrupted=200.0; reached item 20
+I/flutter (13962): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter (13962): The following assertion was thrown running a test:
+I/flutter (13962): The timeDilation was changed and not reset by the test.
+I/flutter (13962): 
+I/flutter (13962): When the exception was thrown, this was the stack:
+I/flutter (13962): #0      SchedulerBinding.debugAssertNoTimeDilation.<anonymous closure> (package:flutter/src/scheduler/binding.dart:717:9)
+I/flutter (13962): #1      SchedulerBinding.debugAssertNoTimeDilation (package:flutter/src/scheduler/binding.dart:720:6)
+I/flutter (13962): #2      TestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:1993:12)
+I/flutter (13962): #3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1973:7)
+I/flutter (13962): <asynchronous suspension>
+I/flutter (13962): #4      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter (13962): <asynchronous suspension>
+I/flutter (13962): 
+I/flutter (13962): The test description was:
+I/flutter (13962):   M08/M14 筛选过程、空态和长物品列表切换
+I/flutter (13962): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter (13962): 00:20 +0 -1: M08/M14 筛选过程、空态和长物品列表切换 [E]
+I/flutter (13962):   Test failed. See exception logs above.
+I/flutter (13962):   The test description was: M08/M14 筛选过程、空态和长物品列表切换
+I/flutter (13962):   
+I/flutter (13962): 00:20 +0 -2: (tearDownAll)
+I/flutter (13962): 00:20 +1 -2: Some tests failed.
+Failure Details:
+Failure in method: M09 首次插入和删除最后一条日期保留过渡
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+没有捕捉到日期列表的局部淡变过程
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _sampleFade (file:///D:/Codex/Item/Remember/integration_test/android_result_motion_test.dart:267:3)
+<asynchronous suspension>
+#2      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/android_result_motion_test.dart:110:23)
+<asynchronous suspension>
+#3      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+The test description was:
+  M09 首次插入和删除最后一条日期保留过渡
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+Failure in method: M08/M14 筛选过程、空态和长物品列表切换
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following assertion was thrown running a test:
+The timeDilation was changed and not reset by the test.
+
+When the exception was thrown, this was the stack:
+#0      SchedulerBinding.debugAssertNoTimeDilation.<anonymous closure> (package:flutter/src/scheduler/binding.dart:717:9)
+#1      SchedulerBinding.debugAssertNoTimeDilation (package:flutter/src/scheduler/binding.dart:720:6)
+#2      TestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:1993:12)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1973:7)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+The test description was:
+  M08/M14 筛选过程、空态和长物品列表切换
+═════════════════════════════════════════════════════════════════
+
+end of failure 2
+
+
+
+Leaving the application running.

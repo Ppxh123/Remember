@@ -1,0 +1,435 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                          
+WARNING: Your app uses the following plugins that apply Kotlin Gradle Plugin (KGP): sodium_libs
+Future versions of Flutter will fail to build if your app uses plugins that apply KGP.
+
+Please check the changelogs of these plugins and upgrade to a version that supports Built-in Kotlin.
+If no such version exists, report the issue to the plugin. If necessary, here is a guide on filing 
+an issue against a plugin: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-app-developers#report-incompatible-kotlin-gradle-plugin-usage-to-plugin-authors
+
+If you are a plugin author, please migrate your plugin to Built-in Kotlin using this guide: https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
+Found a pubspec.yaml at d:\pub_cache\hosted\pub.flutter-io.cn\sodium_libs-3.4.6+4. But it has resolution `workspace`.
+But found no workspace root including it in parent directories.
+
+See https://dart.dev/go/pub-workspaces for more information.
+SHA512 �� libsodium-1.0.20-android.zip.sha512 ��ϣ:
+9467a67c42c5f4df4a8e133dfdba163e7c1b57e8dceeb0a323d1fb2ff7115210cb56d209516367049251622a78cf3f3495e66204c9a66f9a6a396588b5d0b0ee
+CertUtil: -hashfile ����ɹ���ɡ�
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+Running Gradle task 'assembleDebug'...                             63.2s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           4.3s
+I/pxh123.remember( 6465): Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+I/Choreographer( 6465): Skipped 259 frames!  The application may be doing too much work on its main thread.
+D/WindowLayoutComponentImpl( 6465): Register WindowLayoutInfoListener on Context=io.github.ppxh123.remember.MainActivity@1f22f66, of which baseContext=android.app.ContextImpl@272e0c0
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/ProfileInstaller( 6465): Installing profile for io.github.ppxh123.remember
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:49395/[redacted]
+VMServiceFlutterDriver: Isolate found with number: 2979718269768863
+VMServiceFlutterDriver: Isolate 2979718269768863 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+I/flutter ( 6465): 00:00 +0: 保存一次性日期后重新打开应用，记录仍可查看
+VMServiceFlutterDriver: Connected to Flutter application.
+I/Choreographer( 6465): Skipped 44 frames!  The application may be doing too much work on its main thread.
+I/Choreographer( 6465): Skipped 32 frames!  The application may be doing too much work on its main thread.
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:42246820: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+VMServiceFlutterDriver: request_data message is taking a long time to complete...
+I/pxh123.remember( 6465): AssetManager2(0x78ae0637b678) locale list changing from [] to [en-US]
+I/pxh123.remember( 6465): Background concurrent mark compact GC freed 2412KB AllocSpace bytes, 6(116KB) LOS objects, 49% free, 2527KB/5054KB, paused 910us,13.068ms total 81.668ms
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@158b968
+I/pxh123.remember( 6465): AssetManager2(0x78ae0638aa38) locale list changing from [] to [en-US]
+I/ImeTracker( 6465): io.github.ppxh123.remember:51505473: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:2a5d7f03: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:2a5d7f03: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+I/Choreographer( 6465): Skipped 48 frames!  The application may be doing too much work on its main thread.
+I/HWUI    ( 6465): Davey! duration=835ms; Flags=0, FrameTimelineVsyncId=331986, IntendedVsync=3452077932071, Vsync=3452877932039, InputEventId=0, HandleInputStart=3452888533940, AnimationStart=3452888535970, PerformTraversalsStart=3452888536318, DrawStart=3452888715610, FrameDeadline=3452094598737, FrameStartTime=3452887565496, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=3452889238848, SyncStart=3452892608030, IssueDrawCommandsStart=3452892846452, SwapBuffers=3452895215893, FrameCompleted=3452916422805, DequeueBufferDuration=7679, QueueBufferDuration=1375795, GpuCompleted=3452916422805, SwapBuffersCompleted=3452897932858, DisplayPresentTime=0, CommandSubmissionCompleted=3452895215893, 
+I/ImeTracker( 6465): io.github.ppxh123.remember:ef0e6906: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+D/CompatChangeReporter( 6465): Compat change id reported: 395521150; UID 10226; state: ENABLED
+W/RemoteInputConnectionImpl( 6465): requestCursorUpdates on inactive InputConnection
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=io.flutter.embedding.android.FlutterActivity$1@158b968
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+I/ImeTracker( 6465): system_server:75c78f7e: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/flutter ( 6465): 00:17 +1: 公历生日和纪念日跨进程保留类别、原始日期和倒计时
+I/ImeTracker( 6465): io.github.ppxh123.remember:4de1774d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:6a0fd4a4: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:6a0fd4a4: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+W/RemoteInputConnectionImpl( 6465): getSurroundingText on inactive InputConnection
+I/ImeTracker( 6465): io.github.ppxh123.remember:4ed06475: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker( 6465): io.github.ppxh123.remember:4de1774d: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 6465): system_server:e6c50d86: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+I/ImeTracker( 6465): io.github.ppxh123.remember:1103907d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:c91cd004: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:c91cd004: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:d40d6575: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+I/ImeTracker( 6465): system_server:12f49f95: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/flutter ( 6465): 00:27 +2: 农历生日和纪念日跨进程保留原日期并按年换算
+I/ImeTracker( 6465): io.github.ppxh123.remember:de0e8ccd: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:d656ccdc: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:d656ccdc: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+W/RemoteInputConnectionImpl( 6465): getSurroundingText on inactive InputConnection
+I/ImeTracker( 6465): io.github.ppxh123.remember:9beabfe3: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+I/ImeTracker( 6465): system_server:21d12e97: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/ImeTracker( 6465): io.github.ppxh123.remember:fbf41861: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:274ea0eb: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:274ea0eb: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:a1c1512d: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+I/ImeTracker( 6465): system_server:559d24e: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/Choreographer( 6465): Skipped 43 frames!  The application may be doing too much work on its main thread.
+I/flutter ( 6465): 00:44 +3: 物品与两条入口的照片内容跨进程保存
+I/pxh123.remember( 6465): Background concurrent mark compact GC freed 2292KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2715KB/5431KB, paused 233us,11.918ms total 79.756ms
+I/ImeTracker( 6465): io.github.ppxh123.remember:4f847670: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:bcbb56da: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:bcbb56da: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:e9feabe5: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+W/RemoteInputConnectionImpl( 6465): getSurroundingText on inactive InputConnection
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+I/ImeTracker( 6465): system_server:9ab84a99: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/pxh123.remember( 6465): AssetManager2(0x78ae06369a18) locale list changing from [] to [en-US]
+I/ImeTracker( 6465): io.github.ppxh123.remember:921402ee: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:3e89bf5b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:3e89bf5b: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:d2043f77: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+I/ImeTracker( 6465): system_server:47250b9b: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/pxh123.remember( 6465): Background concurrent mark compact GC freed 908KB AllocSpace bytes, 10(2776KB) LOS objects, 49% free, 2919KB/5839KB, paused 184us,10.867ms total 95.388ms
+I/flutter ( 6465): 01:01 +4: 直接和推算到期日可保存，时区变化只重算状态
+I/pxh123.remember( 6465): AssetManager2(0x78ae06378798) locale list changing from [] to [en-US]
+I/ImeTracker( 6465): io.github.ppxh123.remember:5ec862ba: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:c8ad2c8a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:c8ad2c8a: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:f004426e: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+W/RemoteInputConnectionImpl( 6465): getSurroundingText on inactive InputConnection
+I/ImeTracker( 6465): io.github.ppxh123.remember:59db6f8: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+W/InteractionJankMonitor( 6465): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=io.github.ppxh123.remember
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+I/ImeTracker( 6465): system_server:86c84e0c: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+I/ImeTracker( 6465): system_server:65894d18: onShown
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+I/ImeTracker( 6465): io.github.ppxh123.remember:a8ac3f4e: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+I/ImeTracker( 6465): system_server:884e607d: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 6465): Missed App frame:UNKNOWN: 3, 341650, 337282487, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6465): Missed SF frame:UNKNOWN: 3, 341650, 337282487, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+I/ImeTracker( 6465): io.github.ppxh123.remember:74c509ff: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:c4ab8e8f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:c4ab8e8f: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:b8ccb4b9: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker( 6465): io.github.ppxh123.remember:b8ccb4b9: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:74c509ff: onShown
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+I/Choreographer( 6465): Skipped 34 frames!  The application may be doing too much work on its main thread.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+I/ImeTracker( 6465): io.github.ppxh123.remember:74c509ff: onShown
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+W/FrameTracker( 6465): Missed App frame:JANK_APPLICATION, 342320, 268988916, CUJ=J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+I/ImeTracker( 6465): io.github.ppxh123.remember:97bade86: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:97bade86: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:1685901d: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+D/FlutterJNI( 6465): Sending viewport metrics to the engine.
+I/ImeTracker( 6465): system_server:b50e28b9: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+W/FrameTracker( 6465): Missed App frame:JANK_APPLICATION, 342902, 90452826, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+W/FrameTracker( 6465): Missed App frame:JANK_APPLICATION, 342939, 668702812, CUJ=J<IME_INSETS_HIDE_ANIMATION::1@1@io.github.ppxh123.remember>
+I/flutter ( 6465): 01:15 +5: 备份含原始农历与照片字节，拒绝错误口令、篡改和截断
+E/FrameTracker( 6465): force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+I/flutter ( 6465): 01:20 +6: 空设备恢复实际备份并在重新打开数据库后读回记录
+E/FrameTracker( 6465): force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::0@1@io.github.ppxh123.remember>
+I/flutter ( 6465): 01:23 +7: 恢复中途写入失败后保留旧记录，随后可确认整体替换
+E/SQLiteLog( 6465): (1) statement aborts at 1: [;BEGIN] cannot start a transaction within a transaction
+I/flutter ( 6465): 01:26 +8: 系统排定年度提醒，切换时区和时间后替换计划
+I/pxh123.remember( 6465): Background concurrent mark compact GC freed 773KB AllocSpace bytes, 9(1712KB) LOS objects, 49% free, 2773KB/5546KB, paused 2.662ms,9.911ms total 75.911ms
+I/pxh123.remember( 6465): Background concurrent mark compact GC freed 2084KB AllocSpace bytes, 16(640KB) LOS objects, 49% free, 3001KB/6002KB, paused 218us,7.792ms total 63.686ms
+I/flutter ( 6465): 01:27 +9: 直填与推算到期提醒可改期、切时区并关闭
+I/pxh123.remember( 6465): AssetManager2(0x78ae063a4078) locale list changing from [] to [en-US]
+I/pxh123.remember( 6465): Background concurrent mark compact GC freed 2044KB AllocSpace bytes, 19(892KB) LOS objects, 49% free, 2765KB/5530KB, paused 147us,7.097ms total 62.039ms
+I/flutter ( 6465): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 6465): The following TestFailure was thrown running a test:
+I/flutter ( 6465): Expected: exactly one matching candidate
+I/flutter ( 6465):   Actual: _AncestorWidgetFinder:<Found 0 widgets with type "NavigationDestination" that are
+I/flutter ( 6465): ancestors of widgets with text "物品": []>
+I/flutter ( 6465):    Which: means none were found but one was expected
+I/flutter ( 6465): 
+I/flutter ( 6465): When the exception was thrown, this was the stack:
+I/flutter ( 6465): #4      _leaveDetails (file:///D:/Codex/Item/Remember/integration_test/item_reminders_test.dart:186:3)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): #5      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/item_reminders_test.dart:134:7)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): #6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): #7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): #8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): 
+I/flutter ( 6465): This was caught by the test expectation on the following line:
+I/flutter ( 6465):   file:///D:/Codex/Item/Remember/integration_test/item_reminders_test.dart line 186
+I/flutter ( 6465): The test description was:
+I/flutter ( 6465):   直填与推算到期提醒可改期、切时区并关闭
+I/flutter ( 6465): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 6465): 01:43 +9: 直填与推算到期提醒可改期、切时区并关闭 [E]
+I/flutter ( 6465):   Test failed. See exception logs above.
+I/flutter ( 6465):   The test description was: 直填与推算到期提醒可改期、切时区并关闭
+I/flutter ( 6465):   
+I/flutter ( 6465): 01:43 +9 -1: 系统接收、替换和显示本地提醒
+I/flutter ( 6465): 01:50 +10 -1: Android 四入口、日期筛选、物品到期筛选和应用偏好
+I/pxh123.remember( 6465): AssetManager2(0x78ae063b8bb8) locale list changing from [] to [en-US]
+I/pxh123.remember( 6465): NativeAlloc concurrent mark compact GC freed 1375KB AllocSpace bytes, 14(728KB) LOS objects, 49% free, 2830KB/5660KB, paused 61us,6.869ms total 63.517ms
+I/flutter ( 6465): UI_QA captured 01-date-home
+I/pxh123.remember( 6465): AssetManager2(0x78ae06378798) locale list changing from [] to [en-US]
+I/flutter ( 6465): UI_QA captured 02-date-create-once
+I/pxh123.remember( 6465): NativeAlloc concurrent mark compact GC freed 300KB AllocSpace bytes, 15(1484KB) LOS objects, 49% free, 2794KB/5588KB, paused 88us,10.864ms total 69.210ms
+I/flutter ( 6465): UI_QA captured 05-date-create-birthday
+I/pxh123.remember( 6465): AssetManager2(0x78ae06391ab8) locale list changing from [] to [en-US]
+I/ImeTracker( 6465): io.github.ppxh123.remember:6017203f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:1eee393a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:1eee393a: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:c6e39a25: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+I/ImeTracker( 6465): system_server:337337a5: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/flutter ( 6465): UI_QA captured date-share
+I/pxh123.remember( 6465): Background concurrent mark compact GC freed 1258KB AllocSpace bytes, 18(1296KB) LOS objects, 49% free, 2930KB/5860KB, paused 167us,11.278ms total 69.990ms
+I/flutter ( 6465): UI_QA captured 03-items-grid
+I/pxh123.remember( 6465): AssetManager2(0x78ae063ba198) locale list changing from [] to [en-US]
+I/ImeTracker( 6465): io.github.ppxh123.remember:1ec71325: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+D/InsetsController( 6465): Setting requestedVisibleTypes to -1 (was -9)
+I/ImeTracker( 6465): io.github.ppxh123.remember:ae6cc1a3: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+D/InsetsController( 6465): show(ime(), fromIme=false)
+I/ImeTracker( 6465): io.github.ppxh123.remember:ae6cc1a3: onCancelled at PHASE_CLIENT_REPORT_REQUESTED_VISIBLE_TYPES
+D/InputConnectionAdaptor( 6465): The input method toggled cursor monitoring on
+I/ImeTracker( 6465): io.github.ppxh123.remember:78601603: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+D/InsetsController( 6465): hide(ime(), fromIme=false)
+W/WindowOnBackDispatcher( 6465): sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@fac5d34
+D/InsetsController( 6465): Setting requestedVisibleTypes to -9 (was -1)
+I/ImeTracker( 6465): system_server:82937085: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+I/flutter ( 6465): UI_QA captured 04-item-create
+I/pxh123.remember( 6465): NativeAlloc concurrent mark compact GC freed 897KB AllocSpace bytes, 13(1448KB) LOS objects, 49% free, 2814KB/5628KB, paused 116us,10.365ms total 53.774ms
+I/flutter ( 6465): UI_QA captured 06-vault-locked
+I/flutter ( 6465): UI_QA captured 07-vault-unlocked
+I/flutter ( 6465): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 6465): The following StateError was thrown running a test:
+I/flutter ( 6465): Bad state: No element
+I/flutter ( 6465): 
+I/flutter ( 6465): When the exception was thrown, this was the stack:
+I/flutter ( 6465): #0      Iterable.single (dart:core/iterable.dart:694:25)
+I/flutter ( 6465): #1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+I/flutter ( 6465): #2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+I/flutter ( 6465): #3      _tap (file:///D:/Codex/Item/Remember/integration_test/ui_redesign_test.dart:355:16)
+I/flutter ( 6465): #4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/ui_redesign_test.dart:296:13)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): #5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): #6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): #7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): 
+I/flutter ( 6465): The test description was:
+I/flutter ( 6465):   Android 四入口、日期筛选、物品到期筛选和应用偏好
+I/flutter ( 6465): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 6465): 02:29 +10 -1: Android 四入口、日期筛选、物品到期筛选和应用偏好 [E]
+I/flutter ( 6465):   Test failed. See exception logs above.
+I/flutter ( 6465):   The test description was: Android 四入口、日期筛选、物品到期筛选和应用偏好
+I/flutter ( 6465):   
+I/flutter ( 6465): 02:29 +10 -2: Android 导航滑块、外观弹层及主题有可观测中间态
+I/pxh123.remember( 6465): AssetManager2(0x78ae0638aa38) locale list changing from [] to [en-US]
+I/pxh123.remember( 6465): NativeAlloc concurrent mark compact GC freed 268KB AllocSpace bytes, 14(1160KB) LOS objects, 49% free, 2830KB/5660KB, paused 1.381ms,5.154ms total 101.410ms
+I/flutter ( 6465): UI_MOTION M02 center-x: 65.67857142857143, 297.2879333496094, 345.75
+I/pxh123.remember( 6465): Background concurrent mark compact GC freed 264KB AllocSpace bytes, 23(2556KB) LOS objects, 49% free, 2806KB/5612KB, paused 774us,8.419ms total 86.549ms
+I/flutter ( 6465): UI_MOTION M05 top-y: 914.2857142857143, 629.8533959261009, 592.2857142857143
+I/pxh123.remember( 6465): NativeAlloc concurrent mark compact GC freed 332KB AllocSpace bytes, 16(1904KB) LOS objects, 49% free, 2834KB/5668KB, paused 97us,9.209ms total 77.362ms
+I/flutter ( 6465): UI_MOTION M19 background: Color(alpha: 1.0000, red: 0.9608, green: 0.9608, blue: 0.9686, colorSpace: ColorSpace.sRGB), Color(alpha: 1.0000, red: 0.6405, green: 0.6405, blue: 0.6458, colorSpace: ColorSpace.sRGB), Color(alpha: 1.0000, red: 0.0000, green: 0.0000, blue: 0.0000, colorSpace: ColorSpace.sRGB)
+I/flutter ( 6465): ══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+I/flutter ( 6465): The following assertion was thrown running a test:
+I/flutter ( 6465): The timeDilation was changed and not reset by the test.
+I/flutter ( 6465): 
+I/flutter ( 6465): When the exception was thrown, this was the stack:
+I/flutter ( 6465): #0      SchedulerBinding.debugAssertNoTimeDilation.<anonymous closure> (package:flutter/src/scheduler/binding.dart:717:9)
+I/flutter ( 6465): #1      SchedulerBinding.debugAssertNoTimeDilation (package:flutter/src/scheduler/binding.dart:720:6)
+I/flutter ( 6465): #2      TestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:1993:12)
+I/flutter ( 6465): #3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1973:7)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): #4      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+I/flutter ( 6465): <asynchronous suspension>
+I/flutter ( 6465): 
+I/flutter ( 6465): The test description was:
+I/flutter ( 6465):   Android 导航滑块、外观弹层及主题有可观测中间态
+I/flutter ( 6465): ════════════════════════════════════════════════════════════════════════════════════════════════════
+I/flutter ( 6465): 03:02 +10 -2: Android 导航滑块、外观弹层及主题有可观测中间态 [E]
+I/flutter ( 6465):   Test failed. See exception logs above.
+I/flutter ( 6465):   The test description was: Android 导航滑块、外观弹层及主题有可观测中间态
+I/flutter ( 6465):   
+I/flutter ( 6465): 03:03 +10 -3: (tearDownAll)
+I/flutter ( 6465): 03:03 +11 -3: Some tests failed.
+Failure Details:
+Failure in method: 直填与推算到期提醒可改期、切时区并关闭
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _AncestorWidgetFinder:<Found 0 widgets with type
+"NavigationDestination" that are ancestors of widgets with text
+"物品": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      _leaveDetails (file:///D:/Codex/Item/Remember/integration_test/item_reminders_test.dart:186:3)
+<asynchronous suspension>
+#5      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/item_reminders_test.dart:134:7)
+<asynchronous suspension>
+#6      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+This was caught by the test expectation on the following line:
+  file:///D:/Codex/Item/Remember/integration_test/item_reminders_test.dart line 186
+The test description was:
+  直填与推算到期提醒可改期、切时区并关闭
+═════════════════════════════════════════════════════════════════
+
+end of failure 1
+
+
+Failure in method: Android 四入口、日期筛选、物品到期筛选和应用偏好
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      _tap (file:///D:/Codex/Item/Remember/integration_test/ui_redesign_test.dart:355:16)
+#4      main.<anonymous closure> (file:///D:/Codex/Item/Remember/integration_test/ui_redesign_test.dart:296:13)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+The test description was:
+  Android 四入口、日期筛选、物品到期筛选和应用偏好
+═════════════════════════════════════════════════════════════════
+
+end of failure 2
+
+
+Failure in method: Android 导航滑块、外观弹层及主题有可观测中间态
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞═════════════════
+The following assertion was thrown running a test:
+The timeDilation was changed and not reset by the test.
+
+When the exception was thrown, this was the stack:
+#0      SchedulerBinding.debugAssertNoTimeDilation.<anonymous closure> (package:flutter/src/scheduler/binding.dart:717:9)
+#1      SchedulerBinding.debugAssertNoTimeDilation (package:flutter/src/scheduler/binding.dart:720:6)
+#2      TestWidgetsFlutterBinding._verifyInvariants (package:flutter_test/src/binding.dart:1993:12)
+#3      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1973:7)
+<asynchronous suspension>
+#4      TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1706:12)
+<asynchronous suspension>
+
+The test description was:
+  Android 导航滑块、外观弹层及主题有可观测中间态
+═════════════════════════════════════════════════════════════════
+
+end of failure 3
+
+
+
+Leaving the application running.

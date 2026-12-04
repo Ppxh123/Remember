@@ -1,0 +1,157 @@
+﻿id	area	reference_contract	requirement	required_evidence	status	current_file	test	evidence_path	deviation_or_blocker
+S01-01	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	离线首次启动进入日期真实空页，不注入 demo	启动/数据库测试+截图	NOT_STARTED				
+S01-02	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	四个Tab顺序及标题辅助信息、圆形操作按钮、锁态无新增	五个状态截图	NOT_STARTED				
+S01-03	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	悬浮玻璃导航几何/滑块/图标文字/安全区	四Tab截图+M02帧	NOT_STARTED				
+S01-04	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	底部最后一行可滚到导航上方，导航不透传	小屏滚动测试	NOT_STARTED				
+S01-05	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	紧凑标题滚动阈值与返回顶部	M04帧+测试	NOT_STARTED				
+S01-06	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	独立子页三列标题居中，无Tab	详情/编辑截图+M03	NOT_STARTED				
+S01-07	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	系统返回、手势、表单取消、草稿保留	交互测试	NOT_STARTED				
+S01-08	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	全局加载/错误/重试/重复提交防护	错误注入测试	NOT_STARTED				
+S01-09	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	浅色深色系统模式和系统栏一致	跨主题截图+M19	NOT_STARTED				
+S01-10	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	窄屏、系统字体1.3/2、键盘和长文本无截断	多尺寸截图+overflow测试	NOT_STARTED				
+S01-11	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	线性图标、色彩、字体混合字重符合最终token	样式断言+局部截图	NOT_STARTED				
+S01-12	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	真实OS状态栏/导航区，无模拟手机壳	运行截图	NOT_STARTED				
+S01-13	全局	S01/S02/S03/S04; U01/U03/U06/U07/U10	可访问性触控48、语义、焦点、非纯颜色状态	semantics测试	NOT_STARTED				
+D01-01	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	header真实今日和应用时区、搜索/新增	固定时钟截图+跨日测试	NOT_STARTED				
+D01-02	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	浅色hero顶部左右、名称/数字/日期居中、右箭头不偏移中心	U01叠图+布局断言	NOT_STARTED				
+D01-03	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	有置顶取首个，无置顶取最近未来，无未来隐藏	多fixture测试	NOT_STARTED				
+D01-04	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	今天/还有/已过正确显示，无重复单位	截图+业务断言	NOT_STARTED				
+D01-05	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	搜索展开聚焦、清空关闭、过滤无匹配	交互测试+P02	NOT_STARTED				
+D01-06	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	全部/生日/纪念日/一次性筛选，hero不受筛选影响	widget测试+截图	NOT_STARTED				
+D01-07	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	置顶独立分组、没有置顶隐藏、列表不重复	widget测试	NOT_STARTED				
+D01-08	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	置顶默认剩余时间顺序、手动长按/handle拖动让位	M13帧+测试	NOT_STARTED				
+D01-09	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	手动顺序持久化、重启、删除/取消置顶一致	集成测试	NOT_STARTED				
+D01-10	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	搜索/筛选期间避免错误重排	交互测试	NOT_STARTED				
+D01-11	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	最近/最远/名称排序，右勾、取消保留	P03截图+测试	NOT_STARTED				
+D01-12	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	普通行图标、名称、日期、类型、提醒、数字、箭头	U01局部比对	NOT_STARTED				
+D01-13	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	农历原始信息不丢失	真实农历fixture测试	NOT_STARTED				
+D01-14	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	已过去默认折叠、数量、展开/收起、过去排序	P04截图+M09	NOT_STARTED				
+D01-15	日期首页	D01/D02/D03/D04/D05; U01; P01–05/P48	空数据、无匹配、全部过去和加载异常	P48及错误截图	NOT_STARTED				
+D06-01	日期详情	D06/D12; P06/P08	独立详情居中大卡、类型/历法/状态/日期	截图+布局对比	NOT_STARTED				
+D06-02	日期详情	D06/D12; P06/P08	生日年龄/生肖/星座按原始日期计算，非生日隐藏	测试+两种截图	NOT_STARTED				
+D06-03	日期详情	D06/D12; P06/P08	三快捷卡置顶、提醒、分享/存图	点击测试	NOT_STARTED				
+D06-04	日期详情	D06/D12; P06/P08	原始日期（农历闰属性）、提醒摘要、管理区	截图+数据测试	NOT_STARTED				
+D06-05	日期详情	D06/D12; P06/P08	编辑返回更新；删除确认/取消，清理提醒及置顶	集成测试	NOT_STARTED				
+D06-06	日期详情	D06/D12; P06/P08	返回保留合理滚动/筛选，不泄露草稿	交互测试	NOT_STARTED				
+D07-01	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	新建/编辑标题、取消/保存、名称大输入、三分段	U02/U05叠图	NOT_STARTED				
+D07-02	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	一次性无历法，生日纪念日显示历法/目标日期	分支截图+测试	NOT_STARTED				
+D07-03	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	历法sheet公历/农历勾选取消、草稿保持	P14+测试	NOT_STARTED				
+D07-04	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	公历7列月历首日/合法天数、前后月/跨年/返回今天	P11+测试	NOT_STARTED				
+D07-05	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	公历滚轮年月日真滚动吸附，模式互切保持值	P12+M12	NOT_STARTED				
+D07-06	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	农历1901–2100、月长/闰月校验、无效反馈	P16+既有农历测试	NOT_STARTED				
+D07-07	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	年度闰月/闰日/末日回退及原始历法保存	领域回归	NOT_STARTED				
+D07-08	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	表单名称必填、非法日期/错误/重复提交	错误测试	NOT_STARTED				
+D07-09	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	编辑已有信息正确载入、取消不写入	集成测试	NOT_STARTED				
+D07-10	日期表单与选择器	D07/D08/D09/D10; U02/U05; P10–16	保存后重算目标和提醒，重启真实持久化	集成测试	NOT_STARTED				
+D11-01	提醒	D11/I08; P07/P17	通用sheet顶部取消/完成、启用开关、默认09:00	截图	NOT_STARTED				
+D11-02	提醒	D11/I08; P07/P17	开关展开、时间选择、当天/1/3/7预设与自定义联动	M07/M08/M09/M12+测试	NOT_STARTED				
+D11-03	提醒	D11/I08; P07/P17	非负整数与业务范围校验、取消不修改	测试	NOT_STARTED				
+D11-04	提醒	D11/I08; P07/P17	表单草稿保存后调用真实通知服务	集成测试	NOT_STARTED				
+D11-05	提醒	D11/I08; P07/P17	通知权限拒绝、过去时间、失败真实反馈	native+错误注入测试	NOT_STARTED				
+D11-06	提醒	D11/I08; P07/P17	更新日期/时区、删除、清除到期日重排/撤销通知	已有集成测试+新增回归	NOT_STARTED				
+I01-01	物品首页	I01/I02/I09; U03; P18/P19/P49	总数/大标题/新增/搜索/筛选/切换按钮位置	U03叠图	NOT_STARTED				
+I01-02	物品首页	I01/I02/I09; U03; P18/P19/P49	双列等宽正方图、圆角、gap、信息与小标签	U03局部比对	NOT_STARTED				
+I01-03	物品首页	I01/I02/I09; U03; P18/P19/P49	列表模式缩略图56、名称购入日状态chevron	P19截图	NOT_STARTED				
+I01-04	物品首页	I01/I02/I09; U03; P18/P19/P49	切换网格列表有动画及偏好持久化	M14+重启测试	NOT_STARTED				
+I01-05	物品首页	I01/I02/I09; U03; P18/P19/P49	无照片占位，真实照片/损坏图处理	图片fixture测试	NOT_STARTED				
+I01-06	物品首页	I01/I02/I09; U03; P18/P19/P49	状态无到期/正常/今天/阈值内/已过期准确	五状态测试	NOT_STARTED				
+I01-07	物品首页	I01/I02/I09; U03; P18/P19/P49	预警阈值影响标签和筛选不影响通知	业务测试	NOT_STARTED				
+I01-08	物品首页	I01/I02/I09; U03; P18/P19/P49	搜索和筛选组合、无匹配、空数据	截图+测试	NOT_STARTED				
+I03-01	物品详情	I03; P20–23	独立详情照片4:3、左右箭头、点、名称购入说明	截图	NOT_STARTED				
+I03-02	物品详情	I03; P20–23	多照片PageView手势/箭头/点同步	M15帧+测试	NOT_STARTED				
+I03-03	物品详情	I03; P20–23	全屏原图缩放平移与返回同一图	M16录屏	NOT_STARTED				
+I03-04	物品详情	I03; P20–23	无图隐藏照片区域；到期优先/持有天数/无数字分支	多fixture截图	NOT_STARTED				
+I03-05	物品详情	I03; P20–23	到期/生产/保质期信息及提醒入口正确	测试	NOT_STARTED				
+I03-06	物品详情	I03; P20–23	删除确认、清理照片与提醒、返回更新	集成测试	NOT_STARTED				
+I04-01	物品表单	I04/I05/I06/I07; U04; P24–27	照片入口顶部虚线卡、名称组、购入与到期行	U04叠图	NOT_STARTED				
+I04-02	物品表单	I04/I05/I06/I07; U04; P24–27	照片来源sheet，真实拍照及多选相册，取消权限失败	P27+native测试	NOT_STARTED				
+I04-03	物品表单	I04/I05/I06/I07; U04; P24–27	已选缩略图/删除、编辑现有照片、持久化与取消	集成测试	NOT_STARTED				
+I04-04	物品表单	I04/I05/I06/I07; U04; P24–27	仅名称必填、输入验证、保存失败保留草稿	测试	NOT_STARTED				
+I04-05	物品表单	I04/I05/I06/I07; U04; P24–27	购入日期picker/清除	交互测试	NOT_STARTED				
+I04-06	物品表单	I04/I05/I06/I07; U04; P24–27	到期sheet直接设置及生产日期+保质期单位	P24/P25截图	NOT_STARTED				
+I04-07	物品表单	I04/I05/I06/I07; U04; P24–27	实时预计到期、天/月/年及月末跨年边界	已有expiry测试	NOT_STARTED				
+I04-08	物品表单	I04/I05/I06/I07; U04; P24–27	清除到期日清除提醒；取消、非法值无副作用	集成测试	NOT_STARTED				
+V01-01	保险箱	V01/V02/V03; U06/U07; P28–30/P50	锁页留白、106方形底板、居中标题说明按钮	U06叠图	NOT_STARTED				
+V01-02	保险箱	V01/V02/V03; U06/U07; P28–30/P50	进入自动认证一次，取消后留锁页可手动重试	测试	NOT_STARTED				
+V01-03	保险箱	V01/V02/V03; U06/U07; P28–30/P50	真实系统认证成功/失败/取消/无锁屏/不可用	native证据或BLOCKED	NOT_STARTED				
+V01-04	保险箱	V01/V02/V03; U06/U07; P28–30/P50	解锁header、搜索、锁和新增、分组头像账号	U07叠图	NOT_STARTED				
+V01-05	保险箱	V01/V02/V03; U06/U07; P28–30/P50	搜索服务或账号不搜索明文密码，空状态	测试+P50	NOT_STARTED				
+V01-06	保险箱	V01/V02/V03; U06/U07; P28–30/P50	切出保险箱/后台/手动锁立刻清除明文与session	安全集成测试	NOT_STARTED				
+V01-07	保险箱	V01/V02/V03; U06/U07; P28–30/P50	认证异步回调不能重新解锁已离开/后台页面	生命周期测试	NOT_STARTED				
+V01-08	保险箱	V01/V02/V03; U06/U07; P28–30/P50	应用切换器快照遮挡，测试日志无密码	native证据+日志审计	NOT_STARTED				
+V04-01	凭据详情表单	V04/V05; U08/U09; P31–33	独立详情头像75、服务名、账号密码白组、删除卡	U08叠图	NOT_STARTED				
+V04-02	凭据详情表单	V04/V05; U08/U09; P31–33	密码默认遮蔽、显示隐藏不抖动、返回即隐藏	M18+测试	NOT_STARTED				
+V04-03	凭据详情表单	V04/V05; U08/U09; P31–33	账号/密码真实复制，敏感标记按平台支持	native测试	NOT_STARTED				
+V04-04	凭据详情表单	V04/V05; U08/U09; P31–33	新增编辑三行，取消保存，遮蔽密码，真实安全提示	U09/P33截图	NOT_STARTED				
+V04-05	凭据详情表单	V04/V05; U08/U09; P31–33	凭据安全CRUD/验证/错误/删除确认	存储与会话测试	NOT_STARTED				
+V04-06	凭据详情表单	V04/V05; U08/U09; P31–33	后台或锁定销毁详情/编辑草稿，无明文残留	安全测试	NOT_STARTED				
+T01-01	设置/品牌	T01–T07; U10/U11; P34–40/P45–47	设置四组、图标底板、分割线、当前值、说明	U10叠图	NOT_STARTED				
+T01-02	设置/品牌	T01–T07; U10/U11; P34–40/P45–47	外观sheet三行勾选、取消、即时全局主题更新	U11+M19	NOT_STARTED				
+T01-03	设置/品牌	T01–T07; U10/U11; P34–40/P45–47	主题持久化、系统变化	集成测试	NOT_STARTED				
+T01-04	设置/品牌	T01–T07; U10/U11; P34–40/P45–47	时区sheet真实保存、重算倒计时和通知	P39+测试	NOT_STARTED				
+T01-05	设置/品牌	T01–T07; U10/U11; P34–40/P45–47	预警sheet1–365、默认7、保存取消验证	P40+测试	NOT_STARTED				
+T01-06	设置/品牌	T01–T07; U10/U11; P34–40/P45–47	设备安全说明、关于真实版本	P45/P46截图	NOT_STARTED				
+T01-07	设置/品牌	T01–T07; U10/U11; P34–40/P45–47	启动预览与真实资源保留橙子主体，不用Emoji	P47+资源审核	NOT_STARTED				
+T01-08	设置/品牌	T01–T07; U10/U11; P34–40/P45–47	暗色全模块及所有弹层	暗色截图集	NOT_STARTED				
+B01-01	备份恢复	B01–B04; U12/U13/U14; P41–44	独立备份管理首页两入口、说明、卡片	U12叠图	NOT_STARTED				
+B01-02	备份恢复	B01–B04; U12/U13/U14; P41–44	独立导出页面两口令、真实进度/结果	U13叠图+测试	NOT_STARTED				
+B01-03	备份恢复	B01–B04; U12/U13/U14; P41–44	校验口令空/不一致，认证独立、取消失败不导出	安全测试	NOT_STARTED				
+B01-04	备份恢复	B01–B04; U12/U13/U14; P41–44	真实 .remember 加密文件系统保存，格式兼容	文件格式/加密检查+Android导入导出回归；iOS设备互通留第二阶段	NOT_STARTED				
+B01-05	备份恢复	B01–B04; U12/U13/U14; P41–44	独立恢复页文件名/口令/校验、无示例按钮	U14叠图+测试	NOT_STARTED				
+B01-06	备份恢复	B01–B04; U12/U13/U14; P41–44	真实文件选择、版本/损坏/错误口令失败不改数据	集成测试	NOT_STARTED				
+B01-07	备份恢复	B01–B04; U12/U13/U14; P41–44	已有本机数据校验后替换确认、取消、先导出返回	P44+测试	NOT_STARTED				
+B01-08	备份恢复	B01–B04; U12/U13/U14; P41–44	整体恢复事务回滚、旧格式兼容、密钥重新保护；iOS互通列入IOS-P2	Android恢复集成测试+事务回滚证据	NOT_STARTED				
+B01-09	备份恢复	B01–B04; U12/U13/U14; P41–44	恢复后刷新列表时区提醒并重锁vault	集成测试	NOT_STARTED				
+X01-01	分享卡片	X01–X03; P08/P09	同一分享/存图编辑页，标题/重置/预览/固定底部工具栏	P08截图	NOT_STARTED				
+X01-02	分享卡片	X01–X03; P08/P09	预设四色/自定义色/相册背景、选择状态	交互测试	NOT_STARTED				
+X01-03	分享卡片	X01–X03; P08/P09	标识开关、比例1:1/4:5/9:16、重置	M21+截图	NOT_STARTED				
+X01-04	分享卡片	X01–X03; P08/P09	PNG 1080×1080/1350/1920与预览同构图、长标题/农历/背景	输出文件比对	NOT_STARTED				
+X01-05	分享卡片	X01–X03; P08/P09	真实系统分享，成功/取消/失败	native证据	NOT_STARTED				
+X01-06	分享卡片	X01–X03; P08/P09	真实保存相册、权限拒绝、错误提示、临时文件清理	native证据	NOT_STARTED				
+X01-07	分享卡片	X01–X03; P08/P09	生成中防重复、离线运行	测试	NOT_STARTED				
+R01-01	数据与工程	CODEX_TASK §5; R01–R03	真实repository/SQLite、无生产demo和假系统行为	源码审计+离线测试	NOT_STARTED				
+R01-02	数据与工程	CODEX_TASK §5; R01–R03	已有数据升级schema、新增字段默认值、旧备份兼容	迁移测试+报告	NOT_STARTED				
+R01-03	数据与工程	CODEX_TASK §5; R01–R03	原有测试未删除/降级，flutter analyze/test	日志及exit code	NOT_STARTED				
+R01-04	数据与工程	CODEX_TASK §5; R01–R03	Android模拟器与真实Android设备完整验收；本阶段不执行iOS验收	Android模拟器+真机运行证据及设备/API信息	NOT_STARTED				
+R01-05	数据与工程	CODEX_TASK §5; R01–R03	Android系统交互无法由模拟器完整验证的分支，必须在真实Android设备验证	Android真机待验清单+逐项实测证据	NOT_STARTED				
+R01-06	数据与工程	CODEX_TASK §5; R01–R03	遵循AGENTS.md及授权提交推送规范	Git/issue报告	NOT_STARTED				
+R01-07	数据与工程	CODEX_TASK §5; R01–R03	14张用户图逐张实际比对并记录差异修复	Android visual-report：14张用户图逐张实际比对与修复记录	NOT_STARTED				
+R01-08	数据与工程	CODEX_TASK §5; R01–R03	所有额外页面、分支、失败和空态覆盖	Android coverage+页面/状态截图	NOT_STARTED				
+R01-09	数据与工程	CODEX_TASK §5; R01–R03	Android真机profile实际frame timings与设备刷新率	Android motion-report+设备信息	NOT_STARTED				
+M01	动效	MOTION_CONTRACTS M01	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M02	动效	MOTION_CONTRACTS M02	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M03	动效	MOTION_CONTRACTS M03	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M04	动效	MOTION_CONTRACTS M04	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M05	动效	MOTION_CONTRACTS M05	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M06	动效	MOTION_CONTRACTS M06	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M07	动效	MOTION_CONTRACTS M07	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M08	动效	MOTION_CONTRACTS M08	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M09	动效	MOTION_CONTRACTS M09	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M10	动效	MOTION_CONTRACTS M10	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M11	动效	MOTION_CONTRACTS M11	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M12	动效	MOTION_CONTRACTS M12	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M13	动效	MOTION_CONTRACTS M13	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M14	动效	MOTION_CONTRACTS M14	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M15	动效	MOTION_CONTRACTS M15	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M16	动效	MOTION_CONTRACTS M16	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M17	动效	MOTION_CONTRACTS M17	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M18	动效	MOTION_CONTRACTS M18	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M19	动效	MOTION_CONTRACTS M19	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M20	动效	MOTION_CONTRACTS M20	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M21	动效	MOTION_CONTRACTS M21	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M22	动效	MOTION_CONTRACTS M22	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+M23	动效	MOTION_CONTRACTS M23	按对应动效完整实现（触发、时间、曲线、正反、取消/打断、减少动态效果适用项）	Android真实Flutter中间帧/录屏+定时断言，Android平台例外说明	NOT_STARTED				
+IOS-P2-01	iOS第二阶段	PHASE_GATES.md §Phase 2; SCREEN_CONTRACTS	14张用户确认截图及全部补充页面在iOS设备上的视觉复核	iOS Simulator/真机逐页截图与差异报告	DEFERRED				
+IOS-P2-02	iOS第二阶段	DESIGN_SYSTEM.md; PHASE_GATES.md	SF/苹方中文字体回退、字号字重、Dynamic Type与布局适配	iOS字体/字号/设备尺寸截图	DEFERRED				
+IOS-P2-03	iOS第二阶段	SCREEN_CONTRACTS V01/V02; MOTION M17	Face ID/Touch ID真实认证成功、取消、失败、不可用及保险箱自动锁定	iOS真机认证与生命周期证据	DEFERRED				
+IOS-P2-04	iOS第二阶段	SCREEN_CONTRACTS I04/X02	iOS相机、PhotoKit相册选择、多照片读取与保存权限	iOS真机照片权限/保存测试	DEFERRED				
+IOS-P2-05	iOS第二阶段	SCREEN_CONTRACTS B01–B04	iOS文件provider选择、导出、恢复、取消与错误处理	iOS真机文件操作及恢复证据	DEFERRED				
+IOS-P2-06	iOS第二阶段	SCREEN_CONTRACTS X01/X02	iOS原生分享面板、PNG分享、取消与失败处理	iOS真机分享面板证据	DEFERRED				
+IOS-P2-07	iOS第二阶段	SCREEN_CONTRACTS D11/I08	iOS通知授权、调度、重排、取消与系统设置变化	iOS真机通知测试	DEFERRED				
+IOS-P2-08	iOS第二阶段	SCREEN_CONTRACTS V03/V04; ADR 0002	iOS应用后台自动锁定、切换器快照遮挡、敏感内容清理	iOS真机隐私与安全测试	DEFERRED				
+IOS-P2-09	iOS第二阶段	SCREEN_CONTRACTS S03/S04; MOTION M03/M06	iOS边缘返回手势、键盘、安全区域、Home Indicator与导航行为	iPhone不同尺寸交互录屏	DEFERRED				
+IOS-P2-10	iOS第二阶段	DESIGN_SYSTEM.md; MOTION M19/M23	iOS浅深色、系统外观跟随、VoiceOver、减少动态效果与系统栏	iOS可访问性/主题测试	DEFERRED				
+IOS-P2-11	iOS第二阶段	PHASE_GATES.md §Phase 2	iOS构建、签名、权限描述、entitlements、启动页与发布配置	iOS构建日志/签名配置审计	DEFERRED				
+IOS-P2-12	iOS第二阶段	ADR 0001; SCREEN_CONTRACTS B01–B04	Android与iOS真实设备之间的加密备份双向互通	两平台导出/导入往返测试	DEFERRED				
+IOS-P2-13	iOS第二阶段	MOTION_CONTRACTS M01–M23	iOS动效时长、曲线、系统手势打断、Reduced Motion与帧性能	iOS帧序列/录屏/性能报告	DEFERRED				
+IOS-P2-14	iOS第二阶段	PHASE_GATES.md §Phase 2	iOS模拟器、真实iPhone设备及业务回归测试完整通过	iOS test/integration日志与真机报告	DEFERRED				

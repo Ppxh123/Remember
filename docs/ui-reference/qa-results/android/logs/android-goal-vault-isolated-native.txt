@@ -1,0 +1,13 @@
+Target RememberVaultQA36 on API 36
+Native Android prompt cancelled. Vault remained locked.
+Native Android device PIN unlocked the vault.
+Native authenticated add persisted one synthetic credential
+Stored credential is one binary ciphertext row; no fixture plaintext in the payload
+Credential detail starts masked and its window has FLAG_SECURE
+Recent-apps view did not expose the synthetic credential
+Returning discarded the native unlocked session
+Leaving with a native authentication prompt pending did not reopen the vault on return
+Incorrect synthetic PIN kept Android verification open and vault locked
+Correct PIN opened and decrypted the existing synthetic record
+Copy UI was invoked; shell paste did not expose its result as an editable test field
+Native authenticated delete removed the synthetic credential

@@ -1,0 +1,8 @@
+Normal entry built with flutter build apk --debug --no-pub.
+Android API 36, RememberVaultQA36 (emulator-5564). adb install -r succeeded.
+Version name 0.1.0, version code 1, minSdk 24, targetSdk 36.
+SHA-256 8c1808e079c85ebc97807f274ef8117756a92cba84134df0f0f8897db06cec8c.
+The workspace APK and the installed base APK pulled from pm path matched.
+Cold launch via io.github.ppxh123.remember/.MainActivity succeeded.
+Normal entry: item photo chooser opened with Camera and Gallery. First Android Back returned to the form. Second Android Back returned to the selected Items tab.
+The normal APK was retained at build/app/outputs/flutter-apk/app-debug.apk.

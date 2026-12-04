@@ -2,10 +2,13 @@ package io.github.ppxh123.remember
 
 import android.app.Activity
 import android.app.KeyguardManager
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
 import android.os.Build
 import android.os.CancellationSignal
+import android.os.PersistableBundle
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -38,6 +41,7 @@ internal class DeviceVault(private val activity: Activity, messenger: BinaryMess
             try {
                 when (call.method) {
                     "unlock" -> unlock(call.arguments as String, result)
+                    "usesLegacyCredentialActivity" -> result.success(usesLegacyCredentialActivity())
                     "lock" -> {
                         if (call.arguments == session) lock()
                         result.success(null)
@@ -48,6 +52,20 @@ internal class DeviceVault(private val activity: Activity, messenger: BinaryMess
                             releaseScreenProtection()
                         }
                         result.success(null)
+                    }
+                    "copySensitive" -> {
+                        if (activeKey == null || call.argument<Int>("session") != session ||
+                            !activity.hasWindowFocus()) {
+                            result.error("locked", null, null)
+                        } else {
+                            val value = requireNotNull(call.argument<String>("value"))
+                            val clip = ClipData.newPlainText("莫忘", value)
+                            clip.description.extras = PersistableBundle().apply {
+                                putBoolean("android.content.extra.IS_SENSITIVE", true)
+                            }
+                            activity.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
+                            result.success(null)
+                        }
                     }
                     "encrypt", "decrypt" -> {
                         val key = activeKey
@@ -85,7 +103,7 @@ internal class DeviceVault(private val activity: Activity, messenger: BinaryMess
         }
         pending = result
         pendingReason = reason
-        if (Build.VERSION.SDK_INT >= 30 && !prefs.getBoolean(legacyKeyName, false)) {
+        if (!usesLegacyCredentialActivity()) {
             val wrapped = wrappedKey()
             val key = wrappingKey(existing = wrapped != null, legacy = false)
             authenticateCipher(reason, cipher(key, wrapped)) { authorized ->
@@ -95,6 +113,9 @@ internal class DeviceVault(private val activity: Activity, messenger: BinaryMess
             launchLegacyAuthentication(reason)
         }
     }
+
+    private fun usesLegacyCredentialActivity(): Boolean =
+        Build.VERSION.SDK_INT < 30 || prefs.getBoolean(legacyKeyName, false)
 
     @android.annotation.TargetApi(30)
     private fun authenticateCipher(reason: String, cipher: Cipher, use: (Cipher) -> Unit) {

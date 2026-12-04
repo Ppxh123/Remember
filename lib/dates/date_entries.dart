@@ -75,3 +75,14 @@ abstract interface class DateEntries {
   Future<List<DateEntry>> read();
   Future<void> add(DateEntry entry);
 }
+
+abstract interface class ManagedDateEntries implements DateEntries {
+  Future<int> createDate(DateEntry entry);
+  Future<void> updateDate(int id, DateEntry entry);
+  Future<void> deleteDate(int id);
+  Future<DatePins> readDatePins();
+  Future<void> writeDatePins(DatePins pins);
+}
+
+typedef DatePins = ({List<int> ids, bool manual});
+const datePinsKey = 'ui_date_pins';

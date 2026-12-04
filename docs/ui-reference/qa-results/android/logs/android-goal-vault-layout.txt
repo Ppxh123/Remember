@@ -1,0 +1,7 @@
+Android API 36, RememberVaultQA36. Independent SQLite; one fictional credential via a fixture bridge.
+flutter drive --no-pub --keep-app-running -d emulator-5564 --driver=test_driver/ui_redesign_driver.dart --target=integration_test/android_vault_states_test.dart --dart-define=REMEMBER_CAPTURE_UI=true --dart-define=REMEMBER_VAULT_LAYOUT_ONLY=true
+Measured the panel, icon, button alignment, and credential detail. The test found the password mask and confirmed absence of the fixture password from the widget tree.
+I/flutter (12439): 00:00 +0: Android 保险箱锁定和凭据详情布局
+I/flutter (12439): VAULT_LAYOUT panel=430 lock=106; avatar=75/radius23; centered title=30; masked grouped credential
+I/flutter (12439): 00:07 +2: All tests passed!
+All tests passed.

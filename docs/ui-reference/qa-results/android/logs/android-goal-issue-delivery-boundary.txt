@@ -1,0 +1,4 @@
+GitHub Issue #16 (Ppxh123/Remember) was read again and is open. Its broader scope includes the platform follow-up and release acceptance.
+The simulator handoff uses the current local redesing-ui2 branch (base af4631c). Git origin is https://github.com/Ppxh123/Remember.git.
+AGENTS.md calls for reporting changes, verification, and the push target before committing and pushing a completed issue. PHASE_GATES.md requires Android real-device acceptance and user sign-off before iOS work begins.
+The simulator handoff leaves Issue #16 open. Final Issue #16 commit and push remain tied to actual issue completion. The eventual target for this branch is origin/redesing-ui2.

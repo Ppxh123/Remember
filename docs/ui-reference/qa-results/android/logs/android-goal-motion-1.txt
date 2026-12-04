@@ -1,0 +1,8 @@
+Flutter assets will be downloaded from https://storage.flutter-io.cn. Make sure you trust this source!
+00:00 +0: loading D:/Codex/Item/Remember/test/remember_motion_test.dart
+00:00 +0: M12 开关轨道为 48×28，滑块连续移动 20dp
+00:00 +1: M10 偏好写入失败显示统一提示并保留当前外观
+00:01 +2: M13 置顶拖动保存手动顺序并请求触觉反馈
+00:02 +3: M17/M18 自动认证一次，后台首帧清除已揭示密码
+00:03 +4: M21 分享比例平滑调整，标识开关和重置同步
+00:03 +5: All tests passed!
