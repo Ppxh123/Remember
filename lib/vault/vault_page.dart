@@ -314,7 +314,7 @@ class _VaultPageState extends State<VaultPage> {
 
   MaterialPageRoute<void> _subpage(
     WidgetBuilder builder, {
-    required BuildContext source,
+    BuildContext? source,
     bool detail = false,
   }) {
     final session = _session;
@@ -336,7 +336,9 @@ class _VaultPageState extends State<VaultPage> {
         ),
       ),
     );
-    return RememberZoomRoute<void>(source, builder: page);
+    return detail
+        ? RememberListDetailRoute<void>(builder: page)
+        : RememberZoomRoute<void>(source, builder: page);
   }
 
   Future<void> _pushSubpage(MaterialPageRoute<void> route) async {
@@ -392,12 +394,12 @@ class _VaultPageState extends State<VaultPage> {
     if (_formRoute == route) _formRoute = null;
   }
 
-  Future<void> _openDetails(BuildContext source, VaultRecord record) async {
+  Future<void> _openDetails(VaultRecord record) async {
     if (_session == null || _detailRoute != null || _formRoute != null) return;
     FocusManager.instance.primaryFocus?.unfocus();
     _revealed = false;
     _selected = record;
-    final route = _subpage(_buildDetails, source: source, detail: true);
+    final route = _subpage(_buildDetails, detail: true);
     _detailRoute = route;
     await _pushSubpage(route);
     if (_detailRoute == route) {
@@ -554,14 +556,12 @@ class _VaultPageState extends State<VaultPage> {
                   children: [
                     for (final (index, record) in matches.indexed) ...[
                       if (index > 0) const Divider(indent: 66, endIndent: 16),
-                      Builder(
-                        builder: (source) => ListTile(
-                          leading: _avatar(record.credential, size: 42),
-                          title: Text(record.credential.service),
-                          subtitle: Text(record.credential.account),
-                          trailing: const Icon(Icons.chevron_right, size: 18),
-                          onTap: () => _openDetails(source, record),
-                        ),
+                      ListTile(
+                        leading: _avatar(record.credential, size: 42),
+                        title: Text(record.credential.service),
+                        subtitle: Text(record.credential.account),
+                        trailing: const Icon(Icons.chevron_right, size: 18),
+                        onTap: () => _openDetails(record),
                       ),
                     ],
                   ],

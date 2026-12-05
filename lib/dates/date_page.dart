@@ -156,26 +156,26 @@ class _DatePageState extends State<DatePage> {
       entry.occurrenceFor(widget.today).difference(widget.today).inDays;
 
   Future<void> _open(
-    BuildContext source,
     DateEntry entry,
-    DatePins pins,
-  ) async {
-    final route = RememberZoomRoute<bool>(
-      source,
-      builder: (_) => _DateDetails(
-        initial: entry,
-        today: widget.today,
-        manager: _managed,
-        reminders: widget.reminders,
-        pins: pins,
-        onChanged: () {
-          if (mounted) {
-            HapticFeedback.selectionClick();
-            _reload();
-          }
-        },
-      ),
+    DatePins pins, {
+    BuildContext? cardSource,
+  }) async {
+    Widget detail(BuildContext context) => _DateDetails(
+      initial: entry,
+      today: widget.today,
+      manager: _managed,
+      reminders: widget.reminders,
+      pins: pins,
+      onChanged: () {
+        if (mounted) {
+          HapticFeedback.selectionClick();
+          _reload();
+        }
+      },
     );
+    final route = cardSource == null
+        ? RememberListDetailRoute<bool>(builder: detail)
+        : RememberZoomRoute<bool>(cardSource, builder: detail);
     final deleted = await Navigator.of(context).push(route);
     if (deleted != true) return;
     await route.completed;
@@ -445,7 +445,7 @@ class _DatePageState extends State<DatePage> {
               entry: next,
               today: widget.today,
               pinned: pinnedIds.contains(next.id),
-              onOpen: (source) => _open(source, next, pins),
+              onOpen: (source) => _open(next, pins, cardSource: source),
             ),
       rows: [
         _dateFilters(),
@@ -508,50 +508,48 @@ class _DatePageState extends State<DatePage> {
       fontWeight: FontWeight.w600,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    return Builder(
-      builder: (source) => ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-        leading: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainer,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Icon(switch (entry.type) {
-            DateEntryType.birthday => Icons.card_giftcard,
-            DateEntryType.anniversary => Icons.favorite_border,
-            DateEntryType.oneTime => Icons.event_outlined,
-          }, size: 21),
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainer,
+          borderRadius: BorderRadius.circular(12),
         ),
-        title: Text(entry.title),
-        subtitle: Text(
-          '$date · ${entry.type.label} · ${reminded ? '提醒' : '未提醒'}',
-        ),
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (days == 0)
-              Text('今天', style: count)
-            else
-              Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(text: '${days.abs()}', style: count),
-                    TextSpan(text: days > 0 ? ' 天' : ' 天前'),
-                  ],
-                ),
-                style: theme.textTheme.bodySmall,
-              ),
-            const SizedBox(width: 4),
-            if (reordering)
-              const SizedBox.square(dimension: 48)
-            else
-              const Icon(Icons.chevron_right, size: 17),
-          ],
-        ),
-        onTap: reordering ? null : () => _open(source, entry, pins),
+        child: Icon(switch (entry.type) {
+          DateEntryType.birthday => Icons.card_giftcard,
+          DateEntryType.anniversary => Icons.favorite_border,
+          DateEntryType.oneTime => Icons.event_outlined,
+        }, size: 21),
       ),
+      title: Text(entry.title),
+      subtitle: Text(
+        '$date · ${entry.type.label} · ${reminded ? '提醒' : '未提醒'}',
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (days == 0)
+            Text('今天', style: count)
+          else
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: '${days.abs()}', style: count),
+                  TextSpan(text: days > 0 ? ' 天' : ' 天前'),
+                ],
+              ),
+              style: theme.textTheme.bodySmall,
+            ),
+          const SizedBox(width: 4),
+          if (reordering)
+            const SizedBox.square(dimension: 48)
+          else
+            const Icon(Icons.chevron_right, size: 17),
+        ],
+      ),
+      onTap: reordering ? null : () => _open(entry, pins),
     );
   }
 

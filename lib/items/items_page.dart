@@ -214,7 +214,7 @@ class _ItemsPageState extends State<ItemsPage> {
     );
   }
 
-  Future<void> _open(BuildContext source, ItemEntry item) async {
+  Future<void> _open(ItemEntry item, {BuildContext? gridSource}) async {
     if (_openingItem) return;
     _openingItem = true;
     final loading = widget.entries.readItemPhotos(item.id);
@@ -248,27 +248,30 @@ class _ItemsPageState extends State<ItemsPage> {
         ModalRoute.of(context)?.isCurrent == false) {
       return;
     }
-    final route = RememberZoomRoute<bool>(
-      source.mounted ? source : null,
-      builder: (_) => _ItemDetails(
-        item: item,
-        photos: photos,
-        entries: widget.entries,
-        manager: _manager,
-        pickPhotos: widget.pickPhotos,
-        onChanged: (saved) {
-          if (!mounted) return;
-          _storeCover(item.id, _ItemCover.ready(saved.photos.firstOrNull));
-          _reload();
-        },
-        today: widget.today,
-        onUpdate: (expiry) async {
-          await widget.entries.updateItemExpiry(item.id, expiry);
-          if (mounted) _reload();
-        },
-        reminders: widget.reminders,
-      ),
+    Widget detail(BuildContext context) => _ItemDetails(
+      item: item,
+      photos: photos,
+      entries: widget.entries,
+      manager: _manager,
+      pickPhotos: widget.pickPhotos,
+      onChanged: (saved) {
+        if (!mounted) return;
+        _storeCover(item.id, _ItemCover.ready(saved.photos.firstOrNull));
+        _reload();
+      },
+      today: widget.today,
+      onUpdate: (expiry) async {
+        await widget.entries.updateItemExpiry(item.id, expiry);
+        if (mounted) _reload();
+      },
+      reminders: widget.reminders,
     );
+    final route = gridSource == null
+        ? RememberListDetailRoute<bool>(builder: detail)
+        : RememberZoomRoute<bool>(
+            gridSource.mounted ? gridSource : null,
+            builder: detail,
+          );
     final deleted = await Navigator.of(context).push(route);
     if (deleted != true || !mounted) return;
     _covers.remove(item.id);
@@ -638,7 +641,7 @@ class _ItemsPageState extends State<ItemsPage> {
               onTap: _deleting
                   ? null
                   : () => _selection.isEmpty
-                        ? _open(source, item)
+                        ? _open(item, gridSource: grid ? source : null)
                         : _toggleSelection(item.id),
               onLongPress: _deleting || _manager == null
                   ? null

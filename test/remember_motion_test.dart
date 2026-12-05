@@ -103,7 +103,7 @@ void main() {
     expect(cover.hitTestable(), findsOneWidget);
   });
 
-  testWidgets('日期卡片、列表和详情编辑使用同一种全屏缩放', (tester) async {
+  testWidgets('日期大卡片和详情编辑仍使用全屏缩放', (tester) async {
     final data = _MotionData();
     await tester.pumpWidget(
       MainApp(
@@ -119,7 +119,6 @@ void main() {
       find
           .ancestor(of: find.text('置顶 · 重点日期'), matching: find.byType(InkWell))
           .first,
-      find.widgetWithText(ListTile, '日期甲'),
     ]) {
       final origin = tester.getCenter(source);
       await tester.tap(source);
@@ -149,6 +148,60 @@ void main() {
     }
   });
 
+  testWidgets('日期列表详情双向侧滑，原列表随进度左移和变暗', (tester) async {
+    final data = _MotionData();
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: data,
+        items: data,
+        timeZones: data,
+        now: () => DateTime(2026, 12, 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final row = find.widgetWithText(ListTile, '日期甲');
+    final initial = tester.getRect(row);
+    await tester.tap(row);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 65));
+    final title = find.text('日期详情');
+    expect(
+      ModalRoute.of(tester.element(title)),
+      isA<RememberListDetailRoute<bool>>(),
+    );
+    final detail = find.byKey(const ValueKey('remember-list-push-detail'));
+    final previous = find.byKey(const ValueKey('remember-list-push-previous'));
+    final scrim = find.byKey(const ValueKey('remember-list-push-scrim'));
+    expect(
+      tester.widget<FractionalTranslation>(detail).translation.dx,
+      inExclusiveRange(0, 1),
+    );
+    expect(
+      tester.widget<FractionalTranslation>(previous).translation.dx,
+      inExclusiveRange(-.045, 0),
+    );
+    expect(tester.widget<ColoredBox>(scrim).color.a, inExclusiveRange(0, .12));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<FractionalTranslation>(detail).translation,
+      Offset.zero,
+    );
+    await tester.tap(find.byType(BackButton));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    final offset = tester.widget<FractionalTranslation>(detail).translation.dx;
+    final darkness = tester.widget<ColoredBox>(scrim).color.a;
+    await tester.pump(const Duration(milliseconds: 45));
+    expect(
+      tester.widget<FractionalTranslation>(detail).translation.dx,
+      greaterThan(offset),
+    );
+    expect(tester.widget<ColoredBox>(scrim).color.a, lessThan(darkness));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(row), initial);
+    expect(scrim, findsNothing);
+  });
+
   testWidgets('Android 返回手势移动和取消时保持当前页，提交才返回', (tester) async {
     final data = _MotionData();
     await tester.pumpWidget(
@@ -160,9 +213,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('添加日期'));
+    await tester.tap(find.widgetWithText(ListTile, '日期甲'));
     await tester.pumpAndSettle();
-    final form = find.text('新建日期');
+    final form = find.text('日期详情');
     final initial = tester.getRect(form);
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -189,12 +242,12 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
     await send('cancelBackGesture');
     await tester.pumpAndSettle();
-    expect(find.text('新建日期'), findsOneWidget);
+    expect(find.text('日期详情'), findsOneWidget);
 
     await send('startBackGesture', .02);
     await send('commitBackGesture');
     await tester.pumpAndSettle();
-    expect(find.text('新建日期'), findsNothing);
+    expect(find.text('日期详情'), findsNothing);
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
@@ -889,7 +942,7 @@ void main() {
     final pages = tester.widget<PageView>(find.byType(PageView)).controller!;
     expect(
       ModalRoute.of(tester.element(find.text('物品详情'))),
-      isA<RememberZoomRoute<bool>>(),
+      isA<RememberListDetailRoute<bool>>(),
     );
     expect(pages.page, 0);
 
@@ -962,7 +1015,7 @@ void main() {
     await tester.pumpAndSettle();
     final detail = find.text('凭据详情');
     final detailRoute = ModalRoute.of(tester.element(detail));
-    expect(detailRoute, isA<RememberZoomRoute<void>>());
+    expect(detailRoute, isA<RememberListDetailRoute<void>>());
     expect(find.text('演示口令'), findsNothing);
     await tester.tap(find.byTooltip('显示密码'));
     await tester.pump();

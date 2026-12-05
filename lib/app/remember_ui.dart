@@ -6,7 +6,11 @@ import 'remember_motion.dart';
 import 'remember_sheet.dart';
 
 export 'remember_motion.dart'
-    show RememberZoomRoute, showRememberToast, dismissRememberToast;
+    show
+        RememberListDetailRoute,
+        RememberZoomRoute,
+        showRememberToast,
+        dismissRememberToast;
 
 ThemeData rememberTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;

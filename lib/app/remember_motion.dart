@@ -8,6 +8,80 @@ const rememberMotionCurve = Cubic(.2, .78, .25, 1);
 const rememberNavigationCurve = Cubic(.2, .8, .25, 1);
 const rememberSheetCurve = Cubic(.2, .85, .25, 1);
 
+class RememberListDetailRoute<T> extends MaterialPageRoute<T> {
+  RememberListDetailRoute({required super.builder});
+
+  @override
+  Duration get transitionDuration => const Duration(milliseconds: 320);
+
+  @override
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 280);
+
+  @override
+  DelegatedTransitionBuilder get delegatedTransition => _movePreviousPage;
+
+  static Widget _movePreviousPage(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    bool allowSnapshotting,
+    Widget? child,
+  ) {
+    if (MediaQuery.disableAnimationsOf(context)) return child!;
+    return AnimatedBuilder(
+      animation: secondaryAnimation,
+      child: child,
+      builder: (context, child) {
+        final progress = rememberMotionCurve.transform(
+          secondaryAnimation.value,
+        );
+        return FractionalTranslation(
+          key: const ValueKey('remember-list-push-previous'),
+          translation: Offset(-.045 * progress, 0),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              child!,
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: ColoredBox(
+                    key: const ValueKey('remember-list-push-scrim'),
+                    color: Colors.black.withValues(alpha: .12 * progress),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  @override
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => _PredictiveBack(
+    route: this,
+    child: AnimatedBuilder(
+      animation: animation,
+      child: child,
+      builder: (context, child) {
+        final progress = MediaQuery.disableAnimationsOf(context)
+            ? 1.0
+            : rememberMotionCurve.transform(animation.value);
+        return FractionalTranslation(
+          key: const ValueKey('remember-list-push-detail'),
+          translation: Offset(1 - progress, 0),
+          child: child!,
+        );
+      },
+    ),
+  );
+}
+
 class RememberZoomRoute<T> extends MaterialPageRoute<T> {
   RememberZoomRoute(this._source, {required super.builder});
 
