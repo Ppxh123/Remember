@@ -8,6 +8,26 @@ const rememberMotionCurve = Cubic(.2, .78, .25, 1);
 const rememberNavigationCurve = Cubic(.2, .8, .25, 1);
 const rememberSheetCurve = Cubic(.2, .85, .25, 1);
 
+enum RememberHomeNavigationMotion { standard, followPage, cardZoom }
+
+class _HomeNavigationMotion extends InheritedWidget {
+  const _HomeNavigationMotion(this.motion, {required super.child});
+
+  final RememberHomeNavigationMotion motion;
+
+  @override
+  bool updateShouldNotify(_HomeNavigationMotion oldWidget) =>
+      motion != oldWidget.motion;
+}
+
+RememberHomeNavigationMotion rememberHomeNavigationMotionOf(
+  BuildContext context,
+) =>
+    context
+        .dependOnInheritedWidgetOfExactType<_HomeNavigationMotion>()
+        ?.motion ??
+    RememberHomeNavigationMotion.standard;
+
 class RememberListDetailRoute<T> extends MaterialPageRoute<T> {
   RememberListDetailRoute({required super.builder});
 
@@ -28,32 +48,35 @@ class RememberListDetailRoute<T> extends MaterialPageRoute<T> {
     Widget? child,
   ) {
     if (MediaQuery.disableAnimationsOf(context)) return child!;
-    return AnimatedBuilder(
-      animation: secondaryAnimation,
-      child: child,
-      builder: (context, child) {
-        final progress = rememberMotionCurve.transform(
-          secondaryAnimation.value,
-        );
-        return FractionalTranslation(
-          key: const ValueKey('remember-list-push-previous'),
-          translation: Offset(-.045 * progress, 0),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              child!,
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: ColoredBox(
-                    key: const ValueKey('remember-list-push-scrim'),
-                    color: Colors.black.withValues(alpha: .12 * progress),
+    return _HomeNavigationMotion(
+      RememberHomeNavigationMotion.followPage,
+      child: AnimatedBuilder(
+        animation: secondaryAnimation,
+        child: child,
+        builder: (context, child) {
+          final progress = rememberMotionCurve.transform(
+            secondaryAnimation.value,
+          );
+          return FractionalTranslation(
+            key: const ValueKey('remember-list-push-previous'),
+            translation: Offset(-.045 * progress, 0),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                child!,
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: ColoredBox(
+                      key: const ValueKey('remember-list-push-scrim'),
+                      color: Colors.black.withValues(alpha: .12 * progress),
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 
@@ -83,16 +106,37 @@ class RememberListDetailRoute<T> extends MaterialPageRoute<T> {
 }
 
 class RememberZoomRoute<T> extends MaterialPageRoute<T> {
-  RememberZoomRoute(this._source, {required super.builder});
+  RememberZoomRoute(
+    this._source, {
+    required super.builder,
+    this.homeCard = false,
+  });
 
   RememberZoomRoute.fromDismissedSource(
     this._launchRect, {
     required super.builder,
-  }) : _source = null;
+  }) : _source = null,
+       homeCard = false;
 
   final BuildContext? _source;
+  final bool homeCard;
   Rect? _launchRect;
   Rect? _returnRect;
+
+  @override
+  DelegatedTransitionBuilder? get delegatedTransition =>
+      homeCard ? _cardNavigation : super.delegatedTransition;
+
+  static Widget _cardNavigation(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    bool allowSnapshotting,
+    Widget? child,
+  ) => _HomeNavigationMotion(
+    RememberHomeNavigationMotion.cardZoom,
+    child: child!,
+  );
 
   static Rect? captureSource(BuildContext source) =>
       _sourceRect(source, Navigator.maybeOf(source));

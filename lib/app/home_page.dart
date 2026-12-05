@@ -240,6 +240,7 @@ class _HomePageState extends State<HomePage> {
   Widget _routeNavigation(bool reduceMotion) {
     final transition =
         ModalRoute.of(context)?.secondaryAnimation ?? kAlwaysDismissedAnimation;
+    final motion = rememberHomeNavigationMotionOf(context);
     return AnimatedBuilder(
       animation: transition,
       child: RememberNavigation(
@@ -254,7 +255,17 @@ class _HomePageState extends State<HomePage> {
         final value = transition.value.clamp(0.0, 1.0);
         final hidden =
             value > 0 || transition.status != AnimationStatus.dismissed;
-        final position = rememberNavigationCurve.transform(value);
+        final (opacity, offset) = switch (motion) {
+          _ when reduceMotion => (hidden ? 0.0 : 1.0, 0.0),
+          RememberHomeNavigationMotion.followPage => (1.0, 0.0),
+          RememberHomeNavigationMotion.cardZoom
+              when transition.status == AnimationStatus.reverse =>
+            _cardNavigationReturn(value),
+          _ => (
+            (1 - value * 1.12).clamp(0.0, 1.0),
+            95 * rememberNavigationCurve.transform(value),
+          ),
+        };
         // Keep the home viewport stable while an opaque page covers it.
         return IgnorePointer(
           ignoring: hidden,
@@ -262,17 +273,24 @@ class _HomePageState extends State<HomePage> {
             excluding: hidden,
             child: Opacity(
               key: const ValueKey('remember-navigation-visibility'),
-              opacity: reduceMotion
-                  ? (hidden ? 0 : 1)
-                  : (1 - value * 1.12).clamp(0, 1),
+              opacity: opacity,
               child: Transform.translate(
-                offset: Offset(0, reduceMotion ? 0 : 95 * position),
+                key: const ValueKey('remember-navigation-position'),
+                offset: Offset(0, offset),
                 child: child,
               ),
             ),
           ),
         );
       },
+    );
+  }
+
+  (double, double) _cardNavigationReturn(double value) {
+    final progress = ((.60 - value) / .60).clamp(0.0, 1.0);
+    return (
+      Curves.easeInOutCubic.transform(progress),
+      82 * (1 - Curves.easeOutCubic.transform(progress)),
     );
   }
 }

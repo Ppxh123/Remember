@@ -175,7 +175,7 @@ class _DatePageState extends State<DatePage> {
     );
     final route = cardSource == null
         ? RememberListDetailRoute<bool>(builder: detail)
-        : RememberZoomRoute<bool>(cardSource, builder: detail);
+        : RememberZoomRoute<bool>(cardSource, builder: detail, homeCard: true);
     final deleted = await Navigator.of(context).push(route);
     if (deleted != true) return;
     await route.completed;

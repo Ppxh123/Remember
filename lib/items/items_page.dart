@@ -271,6 +271,7 @@ class _ItemsPageState extends State<ItemsPage> {
         : RememberZoomRoute<bool>(
             gridSource.mounted ? gridSource : null,
             builder: detail,
+            homeCard: true,
           );
     final deleted = await Navigator.of(context).push(route);
     if (deleted != true || !mounted) return;

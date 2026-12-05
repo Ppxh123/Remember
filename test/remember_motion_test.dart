@@ -161,6 +161,25 @@ void main() {
     await tester.pumpAndSettle();
     final row = find.widgetWithText(ListTile, '日期甲');
     final initial = tester.getRect(row);
+    final nav = find.byType(NavigationBar);
+    final navOrigin = tester.getCenter(nav);
+    final navOpacity = find.byKey(
+      const ValueKey('remember-navigation-visibility'),
+    );
+    final navPosition = find.byKey(
+      const ValueKey('remember-navigation-position'),
+    );
+    void expectNoIndependentTabMotion() {
+      expect(tester.widget<Opacity>(navOpacity).opacity, 1);
+      expect(
+        tester.widget<Transform>(navPosition).transform.getTranslation().y,
+        0,
+      );
+      final position = tester.getCenter(nav);
+      expect(position.dy, closeTo(navOrigin.dy, .01));
+      expect(position.dx, lessThan(navOrigin.dx));
+    }
+
     await tester.tap(row);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 65));
@@ -181,6 +200,7 @@ void main() {
       inExclusiveRange(-.045, 0),
     );
     expect(tester.widget<ColoredBox>(scrim).color.a, inExclusiveRange(0, .12));
+    expectNoIndependentTabMotion();
     await tester.pumpAndSettle();
     expect(
       tester.widget<FractionalTranslation>(detail).translation,
@@ -191,15 +211,71 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     final offset = tester.widget<FractionalTranslation>(detail).translation.dx;
     final darkness = tester.widget<ColoredBox>(scrim).color.a;
+    expectNoIndependentTabMotion();
     await tester.pump(const Duration(milliseconds: 45));
     expect(
       tester.widget<FractionalTranslation>(detail).translation.dx,
       greaterThan(offset),
     );
     expect(tester.widget<ColoredBox>(scrim).color.a, lessThan(darkness));
+    expectNoIndependentTabMotion();
     await tester.pumpAndSettle();
     expect(tester.getRect(row), initial);
+    expect(tester.getCenter(nav), navOrigin);
     expect(scrim, findsNothing);
+  });
+
+  testWidgets('日期大卡片和物品网格返回时底栏在收尾阶段平滑升起', (tester) async {
+    tester.view.physicalSize = const Size(430, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final data = _MotionData();
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: data,
+        items: data,
+        timeZones: data,
+        now: () => DateTime(2026, 12, 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final (tab, source) in [
+      ('日期', find.text('置顶 · 重点日期')),
+      ('物品', find.text('相机')),
+    ]) {
+      await tester.tap(find.widgetWithText(NavigationDestination, tab));
+      await tester.pumpAndSettle();
+      await tester.tap(source);
+      await tester.pumpAndSettle();
+      final back = find.byType(BackButton);
+      expect(
+        ModalRoute.of(tester.element(back)),
+        isA<RememberZoomRoute<bool>>(),
+      );
+      await tester.tap(back);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 85));
+      final opacity = find.byKey(
+        const ValueKey('remember-navigation-visibility'),
+      );
+      final position = find.byKey(
+        const ValueKey('remember-navigation-position'),
+      );
+      double alpha() => tester.widget<Opacity>(opacity).opacity;
+      double height() =>
+          tester.widget<Transform>(position).transform.getTranslation().y;
+      expect(alpha(), 0);
+      final start = height();
+      expect(start, greaterThan(0));
+      await tester.pump(const Duration(milliseconds: 100));
+      final middle = alpha();
+      expect(middle, inExclusiveRange(0, 1));
+      expect(height(), inExclusiveRange(0, start));
+      await tester.pumpAndSettle();
+      expect(alpha(), 1);
+      expect(height(), 0);
+    }
   });
 
   testWidgets('Android 返回手势移动和取消时保持当前页，提交才返回', (tester) async {
