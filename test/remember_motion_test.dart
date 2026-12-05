@@ -6,15 +6,92 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:remember/app/remember_ui.dart';
 import 'package:remember/app/remember_app.dart';
+import 'package:remember/backup/backup_exporter.dart';
+import 'package:remember/backup/backup_importer.dart';
+import 'package:remember/backup/backup_snapshot.dart';
 import 'package:remember/calendar/app_time_zone.dart';
 import 'package:remember/dates/date_entries.dart';
 import 'package:remember/dates/date_picker_sheet.dart';
 import 'package:remember/dates/date_share_page.dart';
 import 'package:remember/items/item_entries.dart';
 import 'package:remember/items/items_page.dart';
+import 'package:remember/storage/remember_database.dart';
 import 'package:remember/vault/credential_vault.dart';
 
 void main() {
+  testWidgets('设置和备份的六个全屏列表入口使用侧滑，底栏留在设置首页', (tester) async {
+    tester.view.physicalSize = const Size(430, 1060);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final data = _MotionData();
+    const database = RememberDatabase();
+    const vault = CredentialVault(database);
+    await tester.pumpWidget(
+      MainApp(
+        dateEntries: data,
+        items: data,
+        timeZones: data,
+        backupExporter: const BackupExporter(
+          source: BackupSource('unused.db'),
+          vault: vault,
+        ),
+        backupImporter: const BackupImporter(
+          databaseName: 'unused.db',
+          vault: vault,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(NavigationDestination, '设置'));
+    await tester.pumpAndSettle();
+
+    Future<void> open(String label, {required bool fromSettings}) async {
+      await tester.tap(find.widgetWithText(ListTile, label));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 65));
+      final title = find.widgetWithText(AppBar, label);
+      expect(
+        ModalRoute.of(tester.element(title)),
+        isA<RememberListDetailRoute>(),
+      );
+      final nav = find.byKey(const ValueKey('remember-navigation-visibility'));
+      if (fromSettings) {
+        expect(tester.widget<Opacity>(nav).opacity, 1);
+        final position = find.byKey(
+          const ValueKey('remember-navigation-position'),
+        );
+        expect(
+          tester.widget<Transform>(position).transform.getTranslation().y,
+          0,
+        );
+      } else {
+        expect(nav, findsNothing);
+      }
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> back() async {
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+    }
+
+    for (final label in ['设备身份保护', '关于莫忘', '启动画面预览']) {
+      await open(label, fromSettings: true);
+      await back();
+    }
+    await open('备份与恢复', fromSettings: true);
+    for (final label in ['导出加密备份', '从备份恢复']) {
+      await open(label, fromSettings: false);
+      await back();
+    }
+    await back();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      3,
+    );
+  });
+
   testWidgets('日期新建页从图标位置展开并保持表单状态', (tester) async {
     final data = _MotionData();
     await tester.pumpWidget(

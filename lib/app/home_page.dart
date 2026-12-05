@@ -125,9 +125,8 @@ class _HomePageState extends State<HomePage> {
     if (_openingBackup) return;
     setState(() => _openingBackup = true);
     try {
-      final restored = await Navigator.of(context).push<bool>(
-        RememberZoomRoute(
-          source,
+      final restored = await Navigator.of(source).push<bool>(
+        RememberListDetailRoute(
           builder: (context) => BackupHomePage(
             exporter: exporter,
             importer: widget.backupImporter,

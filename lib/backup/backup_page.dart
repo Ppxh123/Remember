@@ -22,14 +22,9 @@ class BackupHomePage extends StatelessWidget {
     RememberZoomRoute.fromDismissedSource(source, builder: _exportPage),
   );
 
-  Future<void> _restore(
-    BuildContext context,
-    BuildContext source,
-    BackupImporter importer,
-  ) async {
+  Future<void> _restore(BuildContext context, BackupImporter importer) async {
     final restored = await Navigator.of(context).push<bool>(
-      RememberZoomRoute(
-        source,
+      RememberListDetailRoute(
         builder: (_) => RestorePage(
           importer: importer,
           openExport: _openExportFromConfirmation,
@@ -77,27 +72,23 @@ class BackupHomePage extends StatelessWidget {
               const SizedBox(height: 18),
               SurfaceGroup(
                 children: [
-                  Builder(
-                    builder: (source) => ListTile(
-                      leading: const Icon(Icons.upload_outlined),
-                      title: const Text('导出加密备份'),
-                      subtitle: const Text('保存为 .remember 文件'),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => Navigator.of(source).push<void>(
-                        RememberZoomRoute(source, builder: _exportPage),
-                      ),
-                    ),
+                  ListTile(
+                    leading: const Icon(Icons.upload_outlined),
+                    title: const Text('导出加密备份'),
+                    subtitle: const Text('保存为 .remember 文件'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.of(
+                      context,
+                    ).push<void>(RememberListDetailRoute(builder: _exportPage)),
                   ),
                   if (importer case final available?) ...[
                     const Divider(indent: 54, endIndent: 16),
-                    Builder(
-                      builder: (source) => ListTile(
-                        leading: const Icon(Icons.folder_open_outlined),
-                        title: const Text('从备份恢复'),
-                        subtitle: const Text('选择文件并验证备份口令'),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => _restore(context, source, available),
-                      ),
+                    ListTile(
+                      leading: const Icon(Icons.folder_open_outlined),
+                      title: const Text('从备份恢复'),
+                      subtitle: const Text('选择文件并验证备份口令'),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => _restore(context, available),
                     ),
                   ],
                 ],

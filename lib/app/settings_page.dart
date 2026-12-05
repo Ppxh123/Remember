@@ -145,8 +145,7 @@ class SettingsPage extends StatelessWidget {
                 icon: Icons.image_outlined,
                 title: '启动画面预览',
                 onTap: (source) => Navigator.of(source).push<void>(
-                  RememberZoomRoute(
-                    source,
+                  RememberListDetailRoute(
                     builder: (_) => const _LaunchPreview(),
                   ),
                 ),
@@ -166,8 +165,7 @@ class SettingsPage extends StatelessWidget {
     required String description,
     bool brand = false,
   }) => Navigator.of(source).push<void>(
-    RememberZoomRoute(
-      source,
+    RememberListDetailRoute(
       builder: (context) => Scaffold(
         appBar: AppBar(title: Text(title)),
         body: SafeArea(
